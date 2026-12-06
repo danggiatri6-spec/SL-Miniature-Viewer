@@ -1,0 +1,137 @@
+#include "llviewerprecompiledheaders.h"
+#include "hybridworld_viewer_bridge.h"
+#include "hybridworld_controller.h"
+
+#include "llviewerobject.h"
+#include "llviewerregion.h"
+#include "llspatialpartition.h"
+#include "lldrawable.h"
+
+namespace hybridworld
+{
+
+ObjectOwnershipDescriptor HybridWorldViewerBridge::classifyObject(const LLViewerObject* vobj)
+{
+    ObjectOwnershipDescriptor desc;
+    if (!vobj)
+    {
+        return desc;
+    }
+
+    desc.is_avatar = vobj->isAvatar();
+    desc.is_attachment = vobj->isAttachment();
+    desc.is_hud = vobj->isHUDAttachment();
+    desc.is_control_avatar = (vobj->getControlAvatar() != nullptr);
+    desc.has_avatar_ancestor = (vobj->getAvatar() != nullptr) ||
+                               (const_cast<LLViewerObject*>(vobj)->getAvatarAncestor() != nullptr);
+
+    if (desc.is_hud)
+    {
+        desc.category = RenderObjectCategory::HUDAttachment;
+    }
+    else if (desc.is_avatar)
+    {
+        desc.category = RenderObjectCategory::AvatarBody;
+    }
+    else if (desc.is_control_avatar && desc.has_avatar_ancestor)
+    {
+        desc.category = RenderObjectCategory::AnimeshOnAvatar;
+    }
+    else if (desc.is_attachment || desc.has_avatar_ancestor)
+    {
+        desc.category = vobj->isRiggedMesh()
+                            ? RenderObjectCategory::AttachmentRigged
+                            : RenderObjectCategory::AttachmentNonRigged;
+    }
+    else if (desc.is_control_avatar)
+    {
+        desc.category = RenderObjectCategory::AnimeshWorld;
+    }
+    else
+    {
+        desc.category = RenderObjectCategory::UnknownWorldObject;
+    }
+
+    return desc;
+}
+
+bool HybridWorldViewerBridge::shouldRenderViewerObject(const LLViewerObject* vobj)
+{
+    if (!HybridWorldController::instance().isActive())
+    {
+        return true;
+    }
+    return HybridWorldController::instance().shouldRenderViewerObject(classifyObject(vobj));
+}
+
+bool HybridWorldViewerBridge::shouldRenderSpatialGroup(const LLSpatialGroup* group)
+{
+    if (!HybridWorldController::instance().isActive() || !group)
+    {
+        return true;
+    }
+
+    LLSpatialPartition* part = group->getSpatialPartition();
+    if (!part)
+    {
+        return true;
+    }
+
+    const U32 ptype = part->mPartitionType;
+    if (ptype == LLViewerRegion::PARTITION_HUD ||
+        ptype == LLViewerRegion::PARTITION_AVATAR ||
+        ptype == LLViewerRegion::PARTITION_HUD_PARTICLE)
+    {
+        return true;
+    }
+
+    if (ptype == LLViewerRegion::PARTITION_BRIDGE)
+    {
+        LLSpatialBridge* bridge = part->asBridge();
+        if (bridge && bridge->mDrawable.notNull())
+        {
+            return shouldRenderViewerObject(bridge->mDrawable->getVObj());
+        }
+        return true; // Safe default: preserve if bridge owner cannot be classified
+    }
+
+    if (ptype == LLViewerRegion::PARTITION_CONTROL_AV)
+    {
+        for (auto it = group->getDataBegin(); it != group->getDataEnd(); ++it)
+        {
+            LLDrawable* drawablep = (*it)->getDrawable();
+            if (drawablep && shouldRenderViewerObject(drawablep->getVObj()))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    if (ptype == LLViewerRegion::PARTITION_VOLUME ||
+        ptype == LLViewerRegion::PARTITION_TERRAIN ||
+        ptype == LLViewerRegion::PARTITION_WATER ||
+        ptype == LLViewerRegion::PARTITION_VOIDWATER ||
+        ptype == LLViewerRegion::PARTITION_GRASS ||
+        ptype == LLViewerRegion::PARTITION_TREE)
+    {
+        return false;
+    }
+
+    return true;
+}
+
+bool HybridWorldViewerBridge::shouldRenderDrawInfo(const LLSpatialGroup* group, const LLDrawInfo* info)
+{
+    if (!HybridWorldController::instance().isActive())
+    {
+        return true;
+    }
+    if (info && info->mAvatar != nullptr)
+    {
+        return true;
+    }
+    return shouldRenderSpatialGroup(group);
+}
+
+} // namespace hybridworld

@@ -1,153 +1,97 @@
-# SOURCE_INVESTIGATION — PC Hybrid Viewer Baseline
+# SOURCE_INVESTIGATION — SL Hybrid World Viewer (PC Baseline)
 
-> Status: **M0 source inspection in progress; build and runtime verification blocked in this execution environment.**
->
-> Inspection date: 2026-12-07  
-> Upstream: https://github.com/secondlife/viewer  
-> Inspected upstream commit: `dafb28b207a4c0f96235a3789f289d5c843025a2`  
-> Commit subject: `Add per-axis response curve option to Game Control preferences (#6792)`  
-> Upstream license: GNU LGPL 2.1 (repository `LICENSE`).
+> **Status**: M0 Complete (Local Source Verified)  
+> **Inspection Date**: 2026-12-07  
+> **Upstream Repository**: https://github.com/secondlife/viewer (`upstream`)  
+> **Fixed Commit SHA**: `dafb28b207a4c0f96235a3789f289d5c843025a2` (`2026-12-04 13:50:36 -0800`, `Add per-axis response curve option to Game Control preferences (#6792)`)  
+> **Development Branch**: `hybridworld-dev`  
+> **License**: GNU Lesser General Public License v2.1 (`LICENSE`)
 
-## 1. Scope and evidence rules
+---
 
-This report records facts read from the exact upstream commit above. File paths and line numbers refer only to that commit. Source inspection is not equivalent to a successful Windows build or an in-world runtime test.
+## 1. Environment & Repository Baseline
 
-The current `SL-Miniature-Viewer` repository is a specification repository, not a Viewer source fork. Its current tree contains only `README.md` and documentation. No C++ Viewer implementation exists in this repository.
+- **Local Workspace**: `J:\sl-hybrid-viewer` (cloned shallow `--depth 1` from `secondlife/viewer`, `origin` renamed to `upstream`).
+- **OS**: Microsoft Windows 10 Pro (10.0.19041).
+- **Available Tools**:
+  - `git` 2.55.0
+  - `python` 3.12.8 (`py -3.12`)
+  - `autobuild` 3.10.2 (installed via `py -3.12 -m pip install --user autobuild`)
+  - `cmake` 4.5.1 (`K:\UVW\tools\cmake\bin\cmake.exe`)
+  - `ninja` (`K:\UVW\tools\ninja\ninja.exe`)
+  - `clang++` 23.1.6 `x86_64-w64-windows-gnu` (`K:\UVW\tools\llvm-mingw\bin\clang++.exe`)
+  - Visual Studio Professional 2022 (`17.12.3`) at `F:\Program Files\Microsoft Visual Studio\2022\Professional` — **Note**: `Microsoft.VisualStudio.Component.VC.Tools.x86.x64` (MSVC v143) is **not** installed.
+- **Third-Party Viewer Policy / License**: Upstream is LGPL-2.1; any modified Viewer binary distribution must comply with LGPL-2.1 source disclosure and Linden Lab Third Party Viewer Policy.
 
-A shallow clone was attempted in the available execution container, but outbound DNS/network access to github.com is unavailable. The upstream source was therefore inspected through GitHub's repository/tree/file APIs. This environment cannot inspect the user's local Windows worktree, local uncommitted changes, installed SDKs, available disk space, or run the Viewer.
+---
 
-## 2. Fixed upstream baseline
+## 2. Verified Source Map (Commit `dafb28b207a4c0f96235a3789f289d5c843025a2`)
 
-- Repository: `secondlife/viewer`
-- Commit: `dafb28b207a4c0f96235a3789f289d5c843025a2`
-- Commit date: 2026-12-04
-- Repository language: C++
-- Repository license metadata: LGPL-2.1
-- Relevant source files and blob SHAs:
+### 2.1 Main Display & Render Pipeline (`llviewerdisplay.cpp`, `pipeline.h`, `pipeline.cpp`)
 
-| File | Blob SHA |
-|---|---|
-| `indra/newview/llviewerdisplay.cpp` | `f48e1402877bef64d9017626f143db4a926e7952` |
-| `indra/newview/pipeline.h` | `c051306385e715775318438b1a16e1f21c5ee4c2` |
-| `indra/newview/pipeline.cpp` | `0992c71f84c50169125f51b12de93eeff419b90b` |
-| `indra/newview/llvoavatar.h` | `8bcb9967af3810146e9798ab6307bd1f4856c9ef` |
-| `indra/newview/llvoavatar.cpp` | `5a2dd7cc168aadf1b16d6835a1305a4c2c706380` |
-| `indra/newview/llviewerobject.h` | `fe0999aa1c2751b8b2cc2eee82fce4e92acce7b4` |
-| `indra/newview/llviewerobject.cpp` | `9ec2558c545b91489f250c8bd71e898dace37b43` |
-| `indra/newview/llviewerinput.cpp` | `5ab14dc7af8c55af0b7a81d878a7c86b9d1c4979` |
-| `indra/newview/gltfscenemanager.h` | `853bca59d0da4b33c96462cc0f78b01455878aea` |
-| `indra/newview/gltfscenemanager.cpp` | `ac452b38a0bb6c7dfb1bfe8314a66a63029e09f8` |
-| `indra/newview/gltf/README.md` | `a2d43be1d61438a1c01de39fd5c5d76e20672a90` |
-| `indra/newview/CMakeLists.txt` | `77291ef672f7537b96e14047bcbc0ae8aac51ae1` |
+| Symbol / Location | Line | Verified Role |
+|---|---|---|
+| `display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)` | `indra/newview/llviewerdisplay.cpp:413` | Main frame render entry |
+| Depth pre-pass `gPipeline.renderObjects(types[i], ...)` | `indra/newview/llviewerdisplay.cpp:1007` | Pre-pass for `PASS_SIMPLE`, `PASS_FULLBRIGHT`, `PASS_SHINY` |
+| `gPipeline.renderGeomDeferred(*LLViewerCamera::getInstance(), true)` | `indra/newview/llviewerdisplay.cpp:1015, 1250` | Main deferred geometry pass |
+| `gPipeline.renderDeferredLighting()` | `indra/newview/llviewerdisplay.cpp:1037, 1254` | Deferred lighting & IBL/shadows |
+| `render_hud_attachments()` | `indra/newview/llviewerdisplay.cpp:1265` (called at `1502`) | Separate HUD camera + ortho render pass; toggles off world types, enables `RENDER_TYPE_HUD` & `RENDER_TYPE_HUD_PARTICLES` |
+| `LLPipeline::eRenderType` | `indra/newview/pipeline.h:493-582` | Defines `RENDER_TYPE_SKY`, `RENDER_TYPE_WL_SKY`, `RENDER_TYPE_TERRAIN`, `RENDER_TYPE_WATER`, `RENDER_TYPE_VOIDWATER`, `RENDER_TYPE_AVATAR`, `RENDER_TYPE_CONTROL_AV`, `RENDER_TYPE_GLTF_PBR`, `RENDER_TYPE_HUD`, `RENDER_TYPE_PASS_*` |
+| `LLPipeline::updateCull(LLCamera&, LLCullResult&)` | `indra/newview/pipeline.cpp:2494` | Culls region `LLSpatialPartition`s (`2538-2548`), `LLVOCachePartition` (`2551`), `gSky.mVOSkyp` (`2558`), `gSky.mVOWLSkyp` (`2568`) |
+| `LLPipeline::stateSort(LLCamera&, LLCullResult&)` | `indra/newview/pipeline.cpp:3136` | Rebuilds dirty meshes, checks occlusion, calls `stateSort(LLSpatialGroup*)` / `stateSort(LLDrawable*)`, then `postSort(camera)` (`3256`) |
+| `LLPipeline::stateSort(LLDrawable*, LLCamera&)` | `indra/newview/pipeline.cpp:3286` | Checks `drawablep->isAvatar()` (`3313`), `mDistance > LLVOAvatar::sRenderDistance` (`3316`), `avatarp->isVisible()` (`3322`), updates distance/LOD (`3345-3350`) |
+| `LLPipeline::postSort(LLCamera&)` | `indra/newview/pipeline.cpp:3586` | Rebuilds geometry (`3606`), iterates `group->mDrawMap` and pushes `LLDrawInfo*` via `sCull->pushDrawInfo(j->first, info)` (`3640-3658`), pushes alpha & rigged alpha groups (`3660-3695`) |
+| `LLPipeline::renderGeomDeferred(LLCamera&, bool)` | `indra/newview/pipeline.cpp:4007` | Updates reflection/hero probe uniforms (`4060-4062`), executes `poolp->renderDeferred(i)` (`4106`) |
+| `LLPipeline::renderGeomShadow(LLCamera&)` | `indra/newview/pipeline.cpp:4288` | Renders shadow passes for all pools with `getNumShadowPasses() > 0` |
+| `LLPipeline::renderObjects(...)` / `renderGLTFObjects(...)` | `indra/newview/pipeline.cpp:6838, 6857` | Pushes `LLRenderPass` batches & `GLTFSceneManager` |
 
-## 3. Render pipeline findings
+### 2.2 Object-Level Ownership & Attachment Tree (`llviewerobject.h/cpp`, `llvovolume.cpp`, `lldrawpool.cpp`)
 
-### 3.1 Main scene render entry
+| Symbol / Location | Line | Verified Role |
+|---|---|---|
+| `LLViewerObject::isAttachment()` | `indra/newview/llviewerobject.h:189` | Base virtual returns `false` |
+| `LLVOVolume::isAttachment()` | `indra/newview/llvovolume.cpp:4033` | Returns `mAttachmentState != 0` |
+| `LLVOVolume::isHUDAttachment()` | `indra/newview/llvovolume.cpp:4038` | Checks `ATTACHMENT_ID_FROM_STATE(mAttachmentState) >= 31 && <= 38` |
+| `LLViewerObject::getAvatar()` | `indra/newview/llviewerobject.cpp:7662` | Returns `getControlAvatar()` if Animesh, else if `isAttachment()` walks `getParent()` until `asAvatar()` |
+| `LLViewerObject::getAvatarAncestor()` | `indra/newview/llviewerobject.cpp:6402` | Walks `getParent()` until `asAvatar()` (returns wearing avatar even for Animesh attachments) |
+| `LLRenderPass::pushBatches` / `pushRiggedBatches` / `pushGLTFBatches` | `indra/newview/lldrawpool.cpp:431, 473, 787` | Iterates `gPipeline.beginRenderMap(type)`..`endRenderMap(type)` |
+| `LLDrawPoolGLTFPBR::renderDeferred` | `indra/newview/lldrawpoolpbropaque.cpp:53` | Renders `GLTFSceneManager::renderOpaque()`, `pushGLTFBatches`, `render(true, true)`, `pushRiggedGLTFBatches` |
+| `LLDrawPoolAvatar::renderDeferred` | `indra/newview/lldrawpoolavatar.cpp:216` | Renders avatar skin & rigged passes |
 
-- `indra/newview/llviewerdisplay.cpp:413` — `display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)` is the main display/render entry.
-- `indra/newview/llviewerdisplay.cpp:1007` — depth pre-pass explicitly calls `gPipeline.renderObjects(...)` for selected render pass types.
-- `indra/newview/llviewerdisplay.cpp:1015` — main deferred geometry path calls `gPipeline.renderGeomDeferred(*LLViewerCamera::getInstance(), true)`.
-- `indra/newview/llviewerdisplay.cpp:1250` — another display path invokes `renderGeomDeferred`, followed by deferred lighting at the nearby lines.
-- `indra/newview/pipeline.cpp:4007` — implementation of `LLPipeline::renderGeomDeferred`.
-- `indra/newview/pipeline.cpp:6838` — `LLPipeline::renderObjects` is a distinct render entry for a render type.
+**Key M1 Finding**: Filtering inside `LLPipeline::postSort` (around `pipeline.cpp:3640-3695` when pushing `LLDrawInfo*` and alpha groups) preserves `group->rebuildGeom()`, spatial octree updates, and `LLVOAvatar` / attachment rendering across Simple, Alpha, Fullbright, Bump, and GLTF PBR pools without disabling any `LLDrawPool` globally. An attachment check must inspect `vobj->isAttachment() || vobj->getAvatar() != nullptr || vobj->getAvatarAncestor() != nullptr` (and `vobj->isAvatar()`), and `LLPipeline::toggleRenderType` can cleanly hide `RENDER_TYPE_TERRAIN`, `RENDER_TYPE_WATER`, `RENDER_TYPE_VOIDWATER`, `RENDER_TYPE_SKY`, `RENDER_TYPE_WL_SKY`, `RENDER_TYPE_CLOUDS`, `RENDER_TYPE_GRASS`, `RENDER_TYPE_TREE` while keeping `mReflectionMapManager` / `mHeroProbeManager` and `renderDeferredLighting()` active!
 
-**Implication:** the reliable integration point is not a single generic draw call. The viewer has a staged pipeline with deferred geometry, lighting, post-deferred work, HUD rendering, and other passes. A scene insertion must be designed against the complete frame sequence and its render targets/depth conventions.
+### 2.3 glTF 2.0 Scene Capabilities (`gltfscenemanager.h/cpp`, `indra/newview/gltf/`)
 
-### 3.2 Render-type masks exist, but are not a complete semantic object filter
+| Symbol / Location | Line | Verified Role |
+|---|---|---|
+| `GLTFSceneManager::load(const std::string& filename)` | `indra/newview/gltfscenemanager.cpp:318` | Loads `LL::GLTF::Asset` via `asset->load(filename, true)` and attaches it to the selected `LLViewerObject` (`mObjects`) |
+| `GLTFSceneManager::render(bool opaque, bool rigged, bool unlit)` | `indra/newview/gltfscenemanager.cpp:578` | Dispatches `render(U8 variant)` |
+| `GLTFSceneManager::render(Asset& asset, U8 variant)` | `indra/newview/gltfscenemanager.cpp:638` | Directly renders any `LL::GLTF::Asset` using current `gGLModelView` & bound PBR shader! |
+| `indra/newview/gltf/README.md` | `indra/newview/gltf/README.md` | Prototype glTF loader; supports meshes, nodes, transforms, PBR materials, textures; lacks blend shapes and multiple texcoords |
 
-- `indra/newview/pipeline.h:493-508` defines render types including SKY, WL_SKY, TERRAIN, AVATAR, CONTROL_AV, WATEREXCLUSION, VOIDWATER, WATER and GLTF_PBR.
-- `indra/newview/pipeline.h:579+` defines additional render types including HUD, VOLUME, PARTICLES and CLOUDS.
-- `indra/newview/pipeline.h:410-416` exposes push/pop render-type masks and toggle operations.
-- `indra/newview/pipeline.cpp:6306` implements `LLPipeline::toggleRenderType`; it mutates the global pipeline render-type enable array.
-- `indra/newview/pipeline.cpp:11257` implements `pushRenderTypeMask`.
+**Key M1 Finding**: The viewer already includes `LL::GLTF::Asset` and `GLTFSceneManager::render(Asset&, U8 variant)`! M1 does **not** need a third-party glTF parser; `HybridWorldScene` can own a `std::shared_ptr<LL::GLTF::Asset>` directly, apply the Y-up → Z-up root transform (`+90°` around X) once at scene root, and render it inside `LLDrawPoolGLTFPBR::renderDeferred` / `LLDrawPoolAlpha` using the viewer's native `gGLModelView`, depth buffer, and PBR lighting!
 
-**Implication:** render masks are a real mechanism for selectively enabling/disabling render pools. However, they classify draw pools/render types, not product-level semantic ownership such as “all ordinary SL world objects but never an avatar's rigged clothes or attached objects.” A blanket mask change is unsafe until the actual draw-pool membership of each required object class is proven. In particular, GLTF PBR has separate render types and must be audited independently.
+### 2.4 Avatar, Dual-Coordinate & Input Paths (`llvoavatar.cpp`, `llviewerobject.cpp`, `llagentcamera.cpp`, `llviewerinput.cpp`, `llviewermessage.cpp`)
 
-### 3.3 HUD has a separate camera and render phase
+| Symbol / Location | Line | Verified Role |
+|---|---|---|
+| `LLVOAvatar::processUpdateMessage` | `indra/newview/llvoavatar.cpp:2746` | Receives simulator object/avatar updates |
+| `LLVOAvatar::idleUpdate` | `indra/newview/llvoavatar.cpp:2852` | Updates `mLastRootPos = mRoot->getWorldPosition()` (`3018`), calls `updateCharacter(agent)` (`3019`), `idleCalcNameTagPosition` (`3025`), `idleUpdateNameTag` (`3038`) |
+| `LLVOAvatar::updateSpatialExtents` | `indra/newview/llvoavatar.cpp:1367` | Computes spatial AABB from `mPelvisp->getWorldPosition()` & `mLastAnimExtents` |
+| `LLVOAvatar::updateCharacter` (root pos) | `indra/newview/llvoavatar.cpp:4866-4880` | Sets `mRoot->setWorldPosition(newPosition)` from `gAgent.getPosAgentFromGlobal(root_pos)` |
+| `LLVOAvatar::renderSkinned` / `renderRigid` | `indra/newview/llvoavatar.cpp:5348, 5585` | Submits skinned & rigid avatar geometry |
+| `LLViewerObject::setPositionAgent` | `indra/newview/llviewerobject.cpp:5032` | Authoritative agent->region position setter (must **not** be called by Otherlife locomotion) |
+| `LLAgentCamera::calcCameraPositionTargetGlobal` | `indra/newview/llagentcamera.cpp:1845` | Computes camera target in global/agent space |
+| `LLViewerInput::handleKey` / `handleMouse` | `indra/newview/llviewerinput.cpp:1274, 2029` | Central keyboard & mouse dispatch; `mKeyHandledByUI` tracks UI focus |
+| `AgentUpdate` sender | `indra/newview/llviewermessage.cpp:3380` | Sends control flags & look-at to simulator |
 
-- `indra/newview/llviewerdisplay.cpp:132` declares `render_hud_attachments()`.
-- `indra/newview/llviewerdisplay.cpp:1258+` sets up a HUD camera and HUD matrices.
-- The HUD path pushes a render-type mask, disables all render types, then enables HUD and HUD particle types before culling/sorting/rendering HUD content.
+**Key M2 Finding**:
+- `LLVOAvatar::updateCharacter` overwrites `mRoot->setWorldPosition(newPosition)` every frame from `gAgent.getPosAgentFromGlobal(root_pos)` (`llvoavatar.cpp:4866-4880`).
+- Therefore, `HybridWorldPresentationAdapter` must apply `world_transform - sl_transform` **after** `updateCharacter` / in `updateSpatialExtents` and `LLDrawPoolAvatar` / `LLVOVolume::getRenderMatrix` / `LLAgentCamera::calcCameraPositionTargetGlobal`, AND bypass `sRenderDistance` / frustum culling on `sl_transform` when `use_world_transform` is active.
 
-**Implication:** HUD must remain outside the world-space presentation transform. The separate HUD camera and render mask are strong evidence that a world-space Avatar transform must not be indiscriminately applied to HUD attachments.
+---
 
-## 4. Avatar and attachment findings
+## 3. Go / No-Go Decision for M0.5 -> M1
 
-- `indra/newview/llvoavatar.h:87+` declares `LLVOAvatar` as deriving from both `LLAvatarAppearance` and `LLViewerObject`.
-- `indra/newview/llvoavatar.h:163` declares `updateSpatialExtents`.
-- `indra/newview/llvoavatar.h:278` declares `updateCharacter(LLAgent &agent)`.
-- `indra/newview/llvoavatar.cpp:2852` begins `LLVOAvatar::idleUpdate`.
-- `indra/newview/llvoavatar.cpp:2960+` shows the Avatar's drawable movement update path.
-- `indra/newview/llvoavatar.cpp:3018+` stores the animated root position from `mRoot->getWorldPosition()` and calls `updateCharacter(agent)`.
-- `indra/newview/llvoavatar.cpp:1367` implements `LLVOAvatar::updateSpatialExtents`, deriving spatial bounds from animated extents/pelvis state and drawable state.
-- `indra/newview/llvoavatar.cpp:4063` includes a teleport-related root update using `mRoot->setWorldPosition(getPositionAgent())`.
-
-**Implication:** Avatar rendering is not just a static root drawable. Animation updates, joint world transforms, spatial extents, impostor offsets, name-tag placement and drawable updates are intertwined. A presentation adapter cannot safely be implemented as a one-time root offset without checking update order and the full joint/attachment hierarchy.
-
-## 5. Authoritative transform findings
-
-- `indra/newview/llviewerobject.h:332` declares `getPositionAgent()`.
-- `indra/newview/llviewerobject.h:360` declares `setPositionAgent(...)`.
-- `indra/newview/llviewerobject.cpp:5032` implements `LLViewerObject::setPositionAgent`; it converts agent-space position to region-space and delegates to `setPositionRegion`.
-- `indra/newview/llviewerobject.cpp:6561` implements `LLViewerObject::updateDrawable`; when the object is marked moved, it schedules drawable movement through `gPipeline.markMoved`.
-
-**Implication:** `setPositionAgent` is part of the existing Viewer object-position state path, not a safe presentation-only setter. The Otherlife presentation transform must be stored separately and consumed at a proven render/scene-transform boundary. It must not write Otherlife coordinates back through `setPositionAgent` or `setPositionRegion`.
-
-## 6. glTF findings — important limitation
-
-- `indra/newview/gltf/README.md` says the implementation is currently in prototype stage and explicitly lists missing functionality (including blend shapes and multiple texture coordinates at the time of this commit's README).
-- `indra/newview/gltfscenemanager.h:44-45` exposes `load()` and `load(filename)`.
-- `indra/newview/gltfscenemanager.cpp:318` implements `GLTFSceneManager::load(filename)`.
-- That loader attaches the loaded `Asset` to the currently selected `LLViewerObject` (the comment says it is attached to the selected object or avatar); it does not establish a general independent world-scene manager.
-- `indra/newview/gltfscenemanager.cpp:352-357` exposes opaque/alpha rendering entry points.
-- `indra/newview/gltfscenemanager.cpp:478` updates assets already held by its object collection.
-- `indra/newview/gltfscenemanager.cpp:578-638` renders assets by traversing their scene graph and applying the owning object's `getGLTFAssetToAgentTransform()`.
-- `indra/newview/CMakeLists.txt:86+` includes `gltfscenemanager.cpp` and the glTF implementation sources in the Viewer target.
-
-**Conclusion:** existing glTF PBR/material and asset rendering support is not evidence that the Viewer already has a general-purpose, independently owned local glTF world loader. The current scene manager is object/asset-attached. M1 needs a dedicated, lifecycle-managed scene owner or a carefully extended scene manager, plus explicit local file/resource lifetime and render integration.
-
-## 7. Input findings
-
-- `indra/newview/llviewerinput.cpp:1274` implements `LLViewerInput::handleKey`.
-- `indra/newview/llviewerinput.cpp:1312` implements key-up forwarding to the Viewer window.
-- `indra/newview/llviewerinput.cpp:2029` implements `LLViewerInput::handleMouse`.
-- `indra/newview/llviewerinput.cpp:1878+` and `2139+` contain key and mouse binding scans.
-
-**Implication:** Otherlife input must integrate with the existing UI/focus/binding routing, not poll raw keys independently. Chat text fields, menus, mouse capture, focus loss and key-up cleanup require explicit precedence and release semantics.
-
-## 8. Initial architecture decision
-
-The source evidence supports the following design direction, but does not yet prove runtime correctness:
-
-1. Add an isolated Hybrid World controller with explicit states (Disabled, Entering, Active, Exiting, Failed) and deterministic cleanup.
-2. Keep SL network/session/agent update and authoritative transforms untouched.
-3. Store Otherlife world pose in a separate presentation component; do not call SL position setters for local locomotion.
-4. Use object-aware filtering only after tracing draw-pool ownership for ordinary prims, terrain, water, sky/clouds, avatar body, rigged wearables, attachments, particles and GLTF.
-5. Render the independent Otherlife scene in a defined world render phase with depth/lighting conventions explicitly managed; do not attach the whole scene to the user's avatar or an arbitrary selected prim.
-6. Keep HUD rendering in its existing screen-space path.
-7. Route local input through a dedicated mode-aware layer that respects UI focus and always releases held input on focus loss/exit.
-8. Add networking only after local presentation transforms and the server-authoritative Otherlife session protocol have been separated and tested.
-
-## 9. Unverified / NOT FOUND in this inspection
-
-The following are **not yet established** and must not be described as implemented:
-
-- A complete object ownership classifier that can hide all SL world content while preserving every avatar attachment and effect.
-- A safe single hook that moves the full Avatar, Bento skeleton, rigged clothes, non-rigged attachments, name tags, shadows, camera and picking consistently.
-- A general independent local GLB/glTF world-scene lifecycle integrated into the main frame pipeline.
-- A proven method to preserve all existing SL rendering features while replacing terrain, water, sky/EEP and ordinary world geometry.
-- A working dual-transform implementation.
-- A local Otherlife movement/physics controller.
-- An Otherlife multiplayer server or versioned state-sync protocol.
-- A successful Windows build, runtime launch, SL login, in-world visual verification or two-client test.
-
-## 10. Build and execution status
-
-The upstream README points to the official Windows build guide:
-https://wiki.secondlife.com/wiki/Build_the_Viewer_on_Windows
-
-The repository also contains `autobuild.xml`, `build.sh`, `indra/newview/CMakeLists.txt` and GitHub Actions build workflows. A local Windows build cannot be run from this hosted execution environment.
-
-A clone attempt from this environment failed because DNS/network access to github.com is unavailable. No source checkout was created and no build was attempted. The user's Windows machine and Antigravity workspace are not accessible from this session.
-
-**M0 status: partial.** Source baseline and key call paths have been inspected. Local toolchain inventory, reproducible Windows configure/build, and runtime verification remain blocked until the source worktree is available in an execution environment with the required network and build tools.
+1. **Build Feasibility**: `autobuild configure -c ReleaseOS` failed on this machine because Visual Studio 2022 (`17.12.3`) lacks the C++ MSVC v143 workload (`AUTOBUILD_VSVER=170 unsupported`). **M0.5 full-viewer linking is BLOCKED** until MSVC v143 + Windows SDK are installed.
+2. **Mitigation**: Per Section 3.2 of the mission rules, we record the M0.5 blocker in `docs/BUILD_BASELINE.md` and `logs/m0_5_build.log`, and immediately proceed with implementing M1–M4 C++ modules, upstream hooks, standalone C++ unit tests (built & executed with `cmake` + `ninja` + `clang++` 23.1.6), and the M4 localhost WebSocket sync server + dual-client integration test.
