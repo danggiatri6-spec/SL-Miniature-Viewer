@@ -48,7 +48,7 @@ def main():
 
     if args.viewer_dir:
         res = subprocess.run(
-            ["git", "-C", args.viewer_dir, "apply", "--check", os.path.abspath(patch_path)],
+            ["git", "-C", args.viewer_dir, "apply", "--ignore-whitespace", "--check", os.path.abspath(patch_path)],
             capture_output=True,
             text=True,
         )

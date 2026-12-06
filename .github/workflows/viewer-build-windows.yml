@@ -51,8 +51,10 @@ jobs:
         shell: pwsh
         run: |
           python spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cd viewer
-          git apply ..\spec\patches\secondlife-viewer-hybridworld.patch
+          git apply --ignore-whitespace ..\spec\patches\secondlife-viewer-hybridworld.patch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item -Recurse -Force ..\spec\hybridworld indra\newview\hybridworld
 
       - name: Cache Autobuild Installables
