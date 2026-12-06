@@ -228,3 +228,10 @@ M0–M3 首先验证单机本地 glTF 场景和本地控制，不要求云端服
 - [Otherlife 与 UVW 战略定位](OTHERLIFE_UVW_STRATEGIC_POSITIONING.md)
 - [PC 端 M0–M4 连续执行任务](ANTIGRAVITY_TASK_FULL_PC_M0_M4.md)
 - [源码调查报告](SOURCE_INVESTIGATION.md)
+
+
+## 14. Otherlife 核心系统架构规范
+
+双模客户端、独立账号、SL 无密码身份绑定、土地/LI 权限、跨世界替身、AVsitter/HUD、Web/PWA、PC Companion + Mobile WebGPU，以及 SL 断联预案的统一目标架构见 [Otherlife 核心系统架构规范](OTHERLIFE_CORE_ARCHITECTURE_SPEC.md)。
+
+该规范属于目标架构，不代表功能已实现。当前 PC 开发仍以 M0–M4 任务和本总纲中的验收条件为准；后续可行性调查由 [Antigravity Otherlife 架构任务](ANTIGRAVITY_TASK_OTHERLIFE_ARCHITECTURE.md) 驱动。发生冲突时，先记录源码/平台证据，再修订架构，不得为迎合文档而伪造实现状态。
