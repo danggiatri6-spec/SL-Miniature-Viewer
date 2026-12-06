@@ -1,4 +1,4 @@
-﻿diff --git a/indra/newview/CMakeLists.txt b/indra/newview/CMakeLists.txt
+diff --git a/indra/newview/CMakeLists.txt b/indra/newview/CMakeLists.txt
 index 77291ef..89f1252 100644
 --- a/indra/newview/CMakeLists.txt
 +++ b/indra/newview/CMakeLists.txt

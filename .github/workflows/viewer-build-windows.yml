@@ -1,0 +1,70 @@
+name: SL Hybrid Viewer Full Windows Build (ReleaseOS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-viewer-windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      AUTOBUILD_ADDRSIZE: "64"
+      AUTOBUILD_CONFIGURATION: "ReleaseOS"
+      AUTOBUILD_VSVER: "170"
+      AUTOBUILD_INSTALLABLE_CACHE: ${{ github.workspace }}\viewer\.autobuild-installables
+      AUTOBUILD_VARIABLES_FILE: ${{ github.workspace }}\viewer\.build-variables\variables
+      LL_SKIP_REQUIRE_SYSROOT: "1"
+
+    steps:
+      - name: Checkout HybridWorld Spec & Patch Repo
+        uses: actions/checkout@v4
+        with:
+          path: spec
+
+      - name: Checkout Official Second Life Viewer (Pinned Baseline)
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/viewer
+          ref: dafb28b207a4c0f96235a3789f289d5c843025a2
+          path: viewer
+
+      - name: Checkout build-variables
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/build-variables
+          ref: master
+          path: viewer/.build-variables
+
+      - name: Checkout master-message-template
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/master-message-template
+          path: viewer/.master-message-template
+
+      - name: Apply HybridWorld Patch & Copy Module
+        shell: pwsh
+        run: |
+          cd viewer
+          git apply --check ..\spec\patches\secondlife-viewer-hybridworld.patch
+          git apply ..\spec\patches\secondlife-viewer-hybridworld.patch
+          Copy-Item -Recurse -Force ..\spec\hybridworld indra\newview\hybridworld
+
+      - name: Setup Python 3.11 & Autobuild
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install autobuild & llsd
+        run: pip install autobuild llsd
+
+      - name: Configure Viewer (ReleaseOS)
+        shell: pwsh
+        run: |
+          cd viewer
+          autobuild configure -c ReleaseOS -- -DENABLE_SIGNING:BOOL=FALSE
+
+      - name: Build Viewer (ReleaseOS)
+        shell: pwsh
+        run: |
+          cd viewer
+          autobuild build -c ReleaseOS --no-configure
