@@ -119,3 +119,48 @@ WebGPU 必须做能力检测与 WebGL/低画质降级。对 20–30Hz、帧大�
 - 对应决策状态标签。
 
 **不得把文档完成当作功能完成。不得把单客户端模拟当作多人同步通过。不得把隐藏窗口当作 Headless 通过。不得把内存清零当作资产防复制或合规证明。**
+
+
+---
+
+## 扩展任务：逐条落地新增架构决策
+
+以 OTHERLIFE_CORE_ARCHITECTURE_SPEC.md 第 12–17 节为依据，继续补齐以下可验证交付；不得将这些后续工作混入当前 Viewer M0–M4 的完成状态。
+
+### A. 土地与权限 PoC
+
+- 建立 Mainland / Private Estate 两类测试矩阵，记录 Parcel 面积、owner/group、LI 上限、对象计数、跨 Parcel 可见/聊天设置。
+- 对每个 LSL 函数建立官方文档链接、权限前提、事件上下文、返回值、失败行为和真实测试记录。
+- 先实现只读 LI/房间状态监控；未证明能安全识别对象 UUID、owner 和创建顺序前，不得自动退回超额对象。
+- 证明 Pass List 授权与撤销不会破坏土地所有者已有权限；禁止把 Reset Pass List 用作无差别清理。
+- 输出：OTHERLIFE_LAND_PERMISSION_MATRIX.md、测试脚本和测试 Parcel 记录。
+
+### B. Anchor Policy 与房间路由契约
+
+- 定义 shared / independent 的状态机、进入/退出条件、锚点健康状态、跨锚点用户确认和降级行为。
+- 明确同锚点不等于 Avatar 一定可见；通过两个以上真实 SL 账号测量更新距离、附件加载、网络状态和人数影响。
+- 输出：OTHERLIFE_INTERFACE_CONTRACTS.md 中的 Anchor/Room schema 与状态迁移图。
+
+### C. PC Companion 与移动端边界
+
+- 首先实现桌面 Viewer 与本地 Companion 的 IPC 原型，不实现 SL 资产转码或跨端推送。
+- 只允许传输 Otherlife Presence/Transform/MotionState 和自有/授权资产 manifest。
+- 分阶段测试最小化、隐藏窗口、停止呈现、图形上下文保留和真正 headless；记录 CPU/GPU/内存、会话稳定性和温度/功耗代理指标。
+- 输出：PC_COMPANION_FEASIBILITY.md、IPC 协议草案和测量脚本。
+
+### D. Web/PWA 与自有资产管线
+
+- 先建立独立 Otherlife 登录、房间、Presence 和资产目录接口，不复用 SL 登录凭证。
+- 对 WebGPU、WebGL fallback、PWA 缓存、设备内存和断线恢复建立浏览器兼容矩阵。
+- KTX2、Basis、Meshopt、Draco 只用于 Otherlife 自有/授权资产，并分别验证解码器、许可和 CPU/GPU 成本。
+- 输出：OTHERLIFE_WEB_CLIENT_PLAN.md 与资产许可元数据 Schema。
+
+### E. 兼容性与资产权利矩阵
+
+- 将 SL Avatar 本地呈现、Otherlife 原生替身、SL 家具本地表现、Otherlife Pose Slot、SL AO 与 Otherlife 动画分别列为独立能力。
+- 每项记录数据来源、运行进程、目标设备、权利状态、是否可同步、是否可持久化和失败回退。
+- 输出：OTHERLIFE_ASSET_COMPATIBILITY_MATRIX.md。
+
+### F. 最终验收纪律
+
+所有新增交付均标记 VERIFIED / PROPOSED / BLOCKED / REJECTED / DEFERRED。只有有官方依据、源码证据或可复现实验结果的项目才可标 VERIFIED。文档存在、静态代码桩、单客户端模拟和理论带宽计算均不能代替运行验收。
