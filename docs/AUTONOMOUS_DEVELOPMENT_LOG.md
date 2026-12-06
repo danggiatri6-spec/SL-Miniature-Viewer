@@ -31,3 +31,8 @@
 - Reset `mOutgoingSeq = 0` on `exitHybridWorld()` and `onSLDisconnect()` in `HybridWorldController`.
 - Added existing-peer state snapshot on `join` in `services/otherlife_sync/server.py` and verified it in `test_two_clients.py`.
 - Added `verify-upstream-patch` job to `.github/workflows/ci.yml` to check out `secondlife/viewer@dafb28b207a4c0f96235a3789f289d5c843025a2` and run `verify_patch.py` on every PR.
+
+### [01:54] Verification & Finalization
+- GitHub Actions CI (`pull_request` Run `47681843705` and `push` Run `47681839831` on `d2023b6`) passed both `windows-standalone-and-sync` and `verify-upstream-patch`.
+- Added `patches/README.md` with step-by-step upstream verification, application, and `ReleaseOS` build instructions.
+- Synced and committed clean checkpoints in both `J:\SL-Miniature-Viewer` (`feat/hybrid-viewer-core`) and `J:\sl-hybrid-viewer` (`hybridworld-dev`).
