@@ -1,194 +1,49 @@
-# SL Miniature Viewer
+# SL Hybrid World Viewer
 
-A Second Life Viewer research project for creating a locally rendered miniature environment on a parcel, while keeping the simulator's authoritative world state unchanged.
+> **项目转型说明**：本仓库原规划为 `SL-Miniature-Viewer`（微缩渲染方案），现已正式冻结原有微缩方向（历史文档保留于 Git 记录中），全面转向 **SL Hybrid World Viewer**。在阶段一至阶段二技术验证完成前，暂不重命名仓库。
 
-> **Status: design / research stage.** This repository is currently a project specification, not a working viewer fork. No claim is made that avatar scaling, rigged-mesh compatibility, miniature-world interaction, or land-impact reduction has been implemented.
+## 项目定位
 
-## Product goal
+**保留 Second Life 的人物与社交生态，用自研 3D 世界接管地图、光照、物理与多人玩法。**
 
-Build an optional miniature mode for a parcel selected by the user:
+本项目计划在开源 Second Life Viewer 内部构建表现层适配与场景替换机制，让玩家在继续使用 SL 账号、好友关系、Bento 骨骼、Mesh 服装与受支持动画能力的同时，进入由 Otherlife 技术栈提供的独立 3D 世界。Otherlife 场景不受 SL 地块面积、Land Impact 或 Region 边界作为自身世界尺寸约束；但 SL 原生会话、资产权限、网络可见性和平台规则仍然适用。
 
-- Keep land, terrain, parcel boundaries, region coordinates, and simulator state at their normal scale.
-- Apply local rendering transforms to eligible avatars and objects inside the selected parcel.
-- Reorganize the local visual arrangement to use parcel space more effectively (layout mode B).
-- Restore normal rendering immediately when the viewer leaves the authorized parcel or loses reliable parcel context.
-- Keep the experience local to this viewer. Do not silently move or resize simulator objects.
+本项目目前处于源码调查与可行性验证阶段。文档中的类名、函数名和渲染池名称均须以选定的上游源码版本核实，不代表已经存在可用的扩展接口。
 
-The feature must be opt-in, reversible, previewable, and safe by default.
+---
 
-## Non-negotiable invariants
+## 核心职责边界
 
-1. **Land is never scaled.** Terrain, parcel boundaries, region origin, and the simulator coordinate system always use identity transforms.
-2. **No server-side mutation for visual mode.** Local miniature transforms must never be sent as object edits, avatar edits, or movement updates.
-3. **Parcel isolation.** Objects outside the selected parcel are not transformed. Cross-parcel or ambiguously owned objects are excluded by default.
-4. **Fail open to normal view.** On parcel uncertainty, teleport, region change, disconnect, missing object data, or internal error, clear miniature transforms and render at 100%.
-5. **HUD stays screen-sized.** HUD attachments are excluded from avatar/world scaling.
-6. **Animation data is not rewritten.** Do not modify animation assets, keyframes, AO timing, movement cycles, Bento facial animation, or eye tracking to achieve visual scale.
-7. **Visual scale is not Land Impact optimization.** Client-side scaling does not reduce server LI or create simulator capacity.
+| 能力模块 | 归属系统 | 说明 |
+| :--- | :--- | :--- |
+| **身份与社交** | SL 原生 | 登录认证、UUID、好友列表、IM 私聊、群组及原生背包能力 |
+| **角色与穿搭** | SL 原生 | 身体、Bento 骨骼、Mesh 头/衣/发/鞋、附件、BoM 烘焙、HUD、受支持的原生动画 |
+| **3D 世界场景** | 自研里世界 | 外部 glTF/GLB 场景、地形、海洋、建筑、天空与现代 PBR 光照 |
+| **移动与物理** | 自研里世界 | 独立角色控制器、重力与碰撞；成熟后再评估 Jolt Physics |
+| **多人状态同步** | 自研同步服 | 轻量 WebSocket 同步里世界坐标、朝向、移动状态与交互状态 |
 
-## Scope
+上述边界是目标架构，不意味着 SL 的所有身份、外观、动画或社交能力都能脱离 SL 会话独立工作。必须通过源码调查和双客户端测试逐项验证。
 
-### In scope
+---
 
-- Parcel-scoped miniature mode.
-- Local-only avatar and object render transforms.
-- Avatar coverage research: body, skeleton, mesh head, mesh body, rigged clothing, hair, eyes, lashes, brows, teeth, tongue, jewelry, and attachments.
-- HUD exclusion.
-- Building / room / furniture hierarchy analysis.
-- Local miniature layout preview, manual grouping, pinning, exclusion, and reset.
-- Coordinate mapping research for camera, picking, navigation, sitting, and object interaction.
-- A separate, evidence-based Land Impact inspection and optimization advisory module.
+## 工程红线与合规约束
 
-### Out of scope for the first prototype
+1. **不导出或中转未获授权的 SL 资产**：项目不得自行提取、复制、持久化、上传或转发创作者的 Mesh、贴图、骨骼、动画或声音文件。SL 资产仅在符合平台规则与资产权限的 SL Viewer 会话中使用。上游 Viewer 自身的缓存机制不由本项目擅自改变；必须遵守其现行规则和许可要求。
+2. **不篡改 SL 服务端权威状态**：禁止伪造网络包或绕过 SL 服务端逻辑。SL 锚点位置、必要的网络心跳（包括适用的 AgentUpdate 流程）与资产更新循环必须保持有效；具体消息行为以源码和运行测试为准。
+3. **可恢复回退**：任何异常状态或手动关闭里世界开关时，都必须能够恢复 SL 原生世界渲染与控制。不得未经测试宣称“100% 无损”或“原子级瞬时回退”；验收须覆盖资源释放、显存、相机、渲染状态和会话状态。
+4. **核心业务解耦**：里世界同步服与账号/世界资产体系保持独立于 SL 运行，确保未来可衔接 Otherlife 独立端。
+5. **遵守上游许可与平台政策**：修改版 Viewer 的分发、商标、资产使用和第三方 Viewer 政策须在发布前核对当时有效的官方规则及许可义务。
 
-- Changing simulator-side object sizes or positions automatically.
-- Bypassing parcel permissions, region limits, or Land Impact accounting.
-- Promising full interaction compatibility before coordinate mapping has been demonstrated.
-- Requiring creators to provide source meshes or special miniature-ready content.
-- Replacing third-party mesh bodies, heads, clothing, or attachments.
+---
 
-## Two distinct transforms
+## MVP 开发路线图
 
-Keep these concepts separate in code and persisted settings:
+- [ ] **阶段 0：源码调研（当前）** — 执行 `docs/ANTIGRAVITY_TASK_001.md`，产出 `docs/SOURCE_INVESTIGATION.md`，核实上游 Viewer 的渲染池、附件归属、glTF 场景接入与双坐标切入点。
+- [ ] **阶段 1：单机世界替换** — 在客户端渲染阶段隐藏 SL 地形/水面/天空/普通世界物体，尽可能完整保留 SL Avatar（含 Mesh 衣服、头发、附件与 HUD），在场景中渲染本地 glTF 环境，并验证可恢复切回 SL。
+- [ ] **阶段 2：双坐标验证** — 保持 SL 服务端权威位置独立，仅通过独立 `World Transform` 驱动本地表现位置，验证不拉回、不脱节、相机与 HUD 正常。
+- [ ] **阶段 3：本地移动与物理** — 实现本地角色控制器（走、跑、跳、坡面与碰撞）；确认换装、背包和 IM 等 SL 原生功能正常后，再评估 Jolt Physics。
+- [ ] **阶段 4：双人同屏验证** — 两个 SL 账号驻留同一锚点会话空间，通过 WebSocket 同步服实现里世界实时同屏走动、动作状态同步与断线降级。
 
-- **ObjectScale** — scales an object's rendered geometry around a defined pivot.
-- **LayoutTransform** — changes the object's local visual position and orientation in the miniature presentation.
-- **AvatarScale** — avatar-specific render transform, validated against skeleton, rigged mesh, attachments, and animation.
-- **LandTransform** — always identity; land is not part of the miniature transform graph.
+## 当前开发原则
 
-For a point P scaled around pivot C by factor s:
-
-    P_scaled = C + s * (P - C)
-
-A layout transform is applied separately; do not multiply the region's authoritative coordinates by the miniature scale.
-
-## Layout mode B: shrink and rearrange
-
-The preferred presentation is not merely to shrink objects in place. The local layout engine should:
-
-1. Discover candidate objects and their parent/link relationships.
-2. Infer building, room, and furniture groups conservatively.
-3. Treat a building as a hierarchy: exterior, walls, doors, windows, floors, stairs, rooms, and interior furnishings.
-4. Scale a building group consistently, preserving internal spatial relationships.
-5. Reposition building groups in the parcel's miniature presentation.
-6. Optionally optimize furniture within its inferred room, without changing room membership.
-7. Show a preview and allow manual group, lock, exclude, and reset operations.
-
-Inference is not guaranteed for arbitrary third-party content. When hierarchy is uncertain, keep the group in place or ask for manual grouping rather than guessing.
-
-## Avatar requirements
-
-The intended result is a coherent miniature avatar, not just a smaller root prim. The investigation must cover:
-
-- Avatar root and skeleton transforms.
-- Skinned / rigged mesh and non-rigged attachments.
-- Mesh head and body, clothing, hair, eyes, lashes, brows, teeth, tongue, jewelry, and body attachments.
-- Attachments mounted at different skeleton joints.
-- HUD attachments excluded from scaling.
-- Stand, walk, run, dance, sit, and other AO-driven animations.
-- Bento fingers, facial expressions, and eye tracking.
-
-The implementation must be located in the final render-transform path where possible. It must not rewrite animation keyframes or simulator movement. Each attachment/render path must be inspected; applying one root matrix and assuming universal compatibility is not acceptable.
-
-## The dual-world problem
-
-The simulator owns authoritative positions, collision, movement, and object state. The miniature presentation has local visual positions. These are not interchangeable.
-
-A future interaction adapter may need to map between:
-
-- simulator/world coordinates;
-- miniature presentation coordinates;
-- camera and picking rays;
-- avatar navigation targets;
-- sit targets and interaction points;
-- object selection and edit handles.
-
-Until this mapping is implemented and tested, the prototype must label miniature rearrangement as **visual presentation only**. It must not imply that a user can physically walk into a locally relocated room or sit on locally relocated furniture when the simulator still evaluates the original coordinates.
-
-## Parcel safety
-
-- Identify parcel context from authoritative viewer parcel data, not from a stale cached position alone.
-- Track parcel identity and region identity.
-- Re-evaluate on movement, parcel crossing, teleport, region transition, and parcel-data updates.
-- Apply transforms only to objects whose parcel membership can be established safely.
-- Clear transforms on exit, uncertainty, disconnect, or failure.
-- Add boundary hysteresis only to prevent flicker; it must not delay restoration after a confirmed exit.
-- Never affect neighboring parcels or public land by default.
-
-## Land Impact advisory (separate feature)
-
-The viewer may inspect available object/mesh information and provide optimization suggestions, such as LOD review, physics-shape simplification, duplicate-geometry review, and replacement candidates.
-
-Important distinctions:
-
-- Local rendering scale does not change server Land Impact.
-- Mesh download/streaming, physics, and server weights can behave differently.
-- A suggested optimization is not a confirmed LI reduction.
-- Only simulator-recalculated values after a permitted upload or object replacement can confirm the result.
-- Region object bonus / parcel capacity is governed by simulator and estate permissions, not by a viewer-side bypass.
-
-## Development plan
-
-### P0 — Repository and viewer baseline
-- Confirm upstream viewer revision, build instructions, supported platforms, and license obligations.
-- Establish a reproducible build before changing rendering code.
-- Record baseline login, parcel crossing, avatar rendering, and attachment behavior.
-
-### P1 — Parcel scope prototype
-- Detect parcel/region transitions.
-- Add a diagnostic overlay showing current parcel identity and whether miniature mode is eligible.
-- Prove that transforms are always cleared on exit and on uncertain state.
-
-### P2 — Avatar render-transform spike
-- Prototype one configurable avatar scale in the final render path.
-- Test third-party mesh head/body/clothing/hair/attachments.
-- Test AO, walk/run/dance/sit, Bento hands, face, and eye tracking.
-- Do not proceed to broad implementation until the compatibility matrix is documented.
-
-### P3 — Object rendering scale
-- Scale eligible objects locally without server edits.
-- Validate pivots, linked objects, child prims, mesh objects, and attachments.
-
-### P4 — Local hierarchy and layout preview
-- Infer building/room/furniture groups.
-- Add manual grouping, locking, exclusion, preview, and reset.
-- Keep the first version visual-only.
-
-### P5 — Coordinate mapping and interaction
-- Investigate camera, picking, navigation, sitting, and interaction adapters.
-- Enable interactive miniature mode only for workflows that pass end-to-end tests.
-
-### P6 — Land Impact advisory
-- Report measurable source values and confidence.
-- Separate estimates from simulator-confirmed LI results.
-
-## Engineering rules for contributors and coding agents
-
-1. Inspect the current upstream source before naming classes, methods, or insertion points. Do not invent APIs.
-2. Prefer a small, testable technical spike over a large speculative implementation.
-3. Keep server state and local presentation state separate in types and APIs.
-4. Every transform must have an owner, scope, lifecycle, and guaranteed reset path.
-5. Add tests for parcel entry, parcel exit, teleport, region crossing, missing data, and exceptions.
-6. Do not claim support for an avatar component until it has been tested in-world.
-7. Document unsupported cases and fail safely.
-8. Keep the upstream merge/rebase path manageable; isolate the feature behind a setting or feature flag.
-
-## First engineering deliverable
-
-Before implementing miniature scaling, produce a source investigation report for the selected upstream Second Life Viewer revision:
-
-- repository revision and build status;
-- parcel identity / crossing event path;
-- avatar root, skeleton, rigged mesh, attachment, and HUD render paths;
-- object and linked-object render paths;
-- camera, picking, navigation, and sit-target paths;
-- proposed insertion points with exact source file and symbol references;
-- a minimal P1/P2 prototype plan and test matrix.
-
-Do not start a broad refactor until this report is reviewed.
-
-## Upstream
-
-The project is intended to be based on the open-source Second Life Viewer:
-
-https://github.com/secondlife/viewer
+先验证完整 Avatar 的渲染和双坐标边界，再开发物理与多人玩法。不得把同一 Region 等同于无限网络可见范围；锚点空间、Avatar 更新距离、人数限制及服务端行为必须实测。第一阶段不实现经济系统、任务系统或资产迁移。
