@@ -164,3 +164,68 @@ WebGPU 必须做能力检测与 WebGL/低画质降级。对 20–30Hz、帧大�
 ### F. 最终验收纪律
 
 所有新增交付均标记 VERIFIED / PROPOSED / BLOCKED / REJECTED / DEFERRED。只有有官方依据、源码证据或可复现实验结果的项目才可标 VERIFIED。文档存在、静态代码桩、单客户端模拟和理论带宽计算均不能代替运行验收。
+
+
+---
+
+## 扩展任务 G：SL Marketplace → Otherlife 双端资产权益交付（独立后续工作流）
+
+> **优先级：M0–M4 之后；状态：PROPOSED。** 本任务不改变当前 PC Viewer M0–M4，不要求在 Viewer 内实现支付或交易逻辑。目标是为 Otherlife 自有/明确授权的双端商品建立安全的购买核验、权益授予和原生 glTF 交付流程。
+
+### G1. 建立交易与资产映射
+
+- 定义 Merchant、Marketplace ItemID、内部 SKU、Otherlife Asset ID、资产版本和许可范围。
+- 建立交易事件、权益账本、待领取权益、身份绑定、核销尝试和审计记录的数据模型。
+- 以 Merchant + TransactionID + Location/订单行为 Marketplace 幂等键；单独定义重复购买、礼物订单、付款者与接收者的权益归属。
+- 不使用 SL UUID + SKU 作为唯一交易键。
+
+### G2. Marketplace ANS/SLM 接收器 PoC
+
+- 调查并记录当前 ANS/SLM 的实际通知格式、字段、校验方式、重投行为和商家配置步骤。
+- 按当前真实规范校验 X-ANS-Verify-Hash 与商家 Salt Code；不要混用旧版 ANS/XS 的 VerifyKey 方案。
+- 先持久化并入队，再异步处理；校验失败、未知 SKU、重复/乱序通知必须拒绝授予并留下审计。
+- 在真实测试商品上验证购买、礼物、重复通知、通知延迟和服务不可用恢复。
+- 明确记录：ANS 相关文档/接口不是 Linden Lab 官方支持承诺，不能写成永久稳定 API。
+
+### G3. LSL 游戏内核销器安全 PoC
+
+- 调查 llHTTPRequest、llDetectedKey(0)、llGetOwner、请求头和 URL 生命周期的实际行为。
+- 分离记录对象 owner、当前触摸者和请求来源上下文。
+- 不把 X-SecondLife-Shard、X-SecondLife-Owner-Key 或脚本自报 UUID 当作不可伪造的身份认证。
+- 不在发给所有买家的 LSL 脚本中嵌入静态 HMAC 私钥。
+- 建立一次性 challenge/nonce、短时有效期、重放防护、限流、并发消费和脚本复制攻击测试。
+- **关键验收门槛：** 必须证明请求背后存在可验证的游戏内购买/交付凭证。若做不到，LSL 通道只能用于领取入口、身份绑定和状态查询，不得直接授予 glTF 资产。
+
+### G4. 统一 Entitlement Service
+
+- ANS 与 LSL 入口只能调用统一权益服务，不得各自直接写用户资产库。
+- 服务端完成 SKU 校验、交易幂等、账户映射、Pending Entitlements、授予/撤销和审计。
+- 已绑定用户即时获得权益；未绑定用户只获得待领取记录，完成一次性、用户确认的 SL UUID 控制权绑定后再消费待领取记录。
+- 下载链接使用短时、限定用户/资产版本的授权，不向 LSL 或聊天文本暴露永久 URL。
+
+### G5. 资产授权和创作者接入
+
+- 首期只用官方自有或明确获得 Otherlife 再分发授权的源资产。
+- SL 版与 Otherlife glTF 版分别导出；视觉同款不代表运行时、骨架、材质和交互代码相同。
+- 互动床等家具在 SL 侧保留 SL 原生脚本/AVsitter 机制，在 Otherlife 侧使用自有 Pose Slot、状态机和授权动画。
+- 第三方创作者必须签署清晰的资产托管、分发、下载、复制/转赠、更新、撤销和争议条款。
+- Copy/No-Transfer 作为商品策略评估，不作为购买真实性证明或后端防刷的唯一措施。
+
+### G6. 安全与业务验收矩阵
+
+必须覆盖：
+- ANS 签名/校验失败、字段缺失、未知 SKU、重复/乱序/延迟通知；
+- 礼物订单、重复购买、退款/人工撤销、资产版本升级；
+- LSL 伪造请求头、脚本复制、请求重放、nonce 并发消费、所有者与触摸者不一致；
+- UUID 未绑定、重复绑定、账号冲突、解绑/恢复；
+- 资产下载授权过期、跨账户访问、撤销后再次下载；
+- 接收器超时、数据库不可用、消息队列重复投递和恢复。
+
+所有测试需记录证据并标记 VERIFIED / PROPOSED / BLOCKED / REJECTED / DEFERRED。不能证明游戏内购买凭证时，G3 的“自动发放”验收必须标记 BLOCKED，不得用演示成功替代安全证明。
+
+### G7. 隔离规则
+
+- 该任务属于 Otherlife 商业服务的后续独立工作流，不进入当前 PC M0–M4。
+- 不向 SL Viewer 增加支付、Marketplace ANS、LSL 核销或资产发放代码。
+- 先完成设计、平台调查和 PoC；只有通过安全评审后才实现生产服务。
+- 本任务不得削弱现有 SL 资产不导出/不转发红线；只交付 Otherlife 自有或明确授权的 glTF 资产。
