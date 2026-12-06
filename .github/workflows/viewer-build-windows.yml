@@ -2,6 +2,12 @@ name: SL Hybrid Viewer Full Windows Build (ReleaseOS)
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "hybridworld/**"
+      - "patches/**"
+      - ".github/workflows/viewer-build-windows.yml"
 
 jobs:
   build-viewer-windows:

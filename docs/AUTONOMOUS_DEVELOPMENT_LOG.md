@@ -36,3 +36,9 @@
 - GitHub Actions CI (`pull_request` Run `47681843705` and `push` Run `47681839831` on `d2023b6`) passed both `windows-standalone-and-sync` and `verify-upstream-patch`.
 - Added `patches/README.md` with step-by-step upstream verification, application, and `ReleaseOS` build instructions.
 - Synced and committed clean checkpoints in both `J:\SL-Miniature-Viewer` (`feat/hybrid-viewer-core`) and `J:\sl-hybrid-viewer` (`hybridworld-dev`).
+
+### [02:00] Full Viewer Integration Audit & Cloud PR Build Enablement
+- Verified `b981a37` CI passed on both `push` (`47681965736`) and `pull_request` (`47681968509`).
+- Audited MSVC precompiled headers (`llviewerprecompiledheaders.h` / `llwin32headers.h`): added `"llviewershadermgr.h"` to `hybridworld_scene.cpp` and guarded `<winsock2.h>` with `#ifndef _WINSOCK2API_` + `llviewerprecompiledheaders.h` in `hybridworld_sync_client.cpp`.
+- Enabled `pull_request` trigger on `.github/workflows/viewer-build-windows.yml` for `hybridworld/**` and `patches/**` changes.
+- Created `docs/GUI_ACCEPTANCE_CHECKLIST.md` separating automated checks from real GUI Viewer validation.
