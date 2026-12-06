@@ -42,3 +42,7 @@
 - Audited MSVC precompiled headers (`llviewerprecompiledheaders.h` / `llwin32headers.h`): added `"llviewershadermgr.h"` to `hybridworld_scene.cpp` and guarded `<winsock2.h>` with `#ifndef _WINSOCK2API_` + `llviewerprecompiledheaders.h` in `hybridworld_sync_client.cpp`.
 - Enabled `pull_request` trigger on `.github/workflows/viewer-build-windows.yml` for `hybridworld/**` and `patches/**` changes.
 - Created `docs/GUI_ACCEPTANCE_CHECKLIST.md` separating automated checks from real GUI Viewer validation.
+
+### [04:28] Cloud Viewer ReleaseOS Build Fixes
+- Diagnosed and fixed `ci_47682920012`: `../` relative paths for `indra/newview` headers in `hybridworld_scene.cpp`, `hybridworld_sync_client.cpp`, and `hybridworld_viewer_bridge.cpp`.
+- Diagnosed and fixed `ci_47692933384` (only 1 error in entire Viewer compile): `LLSpatialGroup` non-const methods & `LLDrawable*` cast + `bridge->mDrawable != nullptr` in `hybridworld_viewer_bridge.cpp`.
