@@ -416,3 +416,95 @@ Web Standalone 只连接 Otherlife 身份、房间、Presence、同步和资产 
 | 12–24 个月完全独立 | 战略目标，按可验证里程碑推进 |
 
 
+
+
+---
+
+## 18. SL Marketplace → Otherlife 双端资产权益交付（PROPOSED / SECURITY REVIEW REQUIRED）
+
+> 本节仅记录商业流程构想，不是当前 M0–M4 开发任务。目标是让用户购买官方或入驻创作者的 SL 商品后，获得对应的 Otherlife 原生 glTF 资产权益。两端可以是同款设计，但 SL 与 Otherlife 的模型、材质、骨架、动画和交互实现应分别按各自许可与运行时制作。
+
+### 18.1 双通道核销模型
+
+| 通道 | 触发时机 | 适用范围 | 限制 |
+|---|---|---|---|
+| A：Marketplace ANS/SLM | SL Marketplace 网页订单产生后，Marketplace 向商家配置的外部 ANS Processor 发送交易记录 | 网页商城购买；记录包含商品和订单行信息 | 不覆盖 SL 游戏内实体店购买；ANS 是非官方支持接口，稳定性与未来可用性不能视为保证 |
+| B：SL 商品内 LSL 核销器 | 用户在 SL 中触摸/使用随商品交付的核销器或 HUD | 可作为游戏内商店购买后的领取入口，也可作为 ANS 未完成时的补充入口 | LSL HTTP 请求的身份与来源校验必须单独设计；不能把客户端脚本内自报字段当作权威购买证明 |
+
+两条通道最终只能调用同一个后端权益服务（Entitlement Service）。不得由 ANS 接收器或 LSL 脚本直接决定资产所有权。
+
+### 18.2 SKU 与权益账本
+
+后端维护版本化映射表，例如：
+
+| SL 商品标识 | Otherlife 资产标识 | 权益规则 |
+|---|---|---|
+| Marketplace ItemID / 商家内部 SKU | Otherlife Asset ID | 永久拥有、限期许可、版本升级或其他明确规则 |
+
+建议至少保存：
+- 商家/创作者 ID、SL Merchant UUID、Marketplace ItemID、Otherlife Asset ID 和映射版本；
+- ANS 的 TransactionID、Location（订单行标识）、PayerKey、ReceiverKey、Type、金额/币种及原始通知摘要；
+- 游戏内核销事件的 SL UUID、商品 SKU、核销器/对象标识、请求时间、验证结果；
+- 权益授予、撤销、退款/争议处理和管理员操作的审计记录。
+
+权益唯一键应以可信交易标识为核心，例如 Marketplace 的 MerchantKey + TransactionID + Location；不能只用“SL UUID + SKU”作为唯一交易键，否则同一用户合法重复购买可能被错误吞并。另设用户/商品层的重复授予规则：同一权益是否可重复购买、堆叠或升级，由商品策略明确决定。
+
+ANS 的交易记录区分 PayerKey（付款购买者）与 ReceiverKey（接收者）。必须明确礼物订单的权益归属策略：默认可选择授予 ReceiverKey，并把 PayerKey 保留为付款审计信息；不能不加区分地把 PayerKey 当成最终收件人。
+
+### 18.3 ANS/SLM 验证与适用边界
+
+Second Life Wiki 的 ANS 文档说明，ANS/SLM 可向外部网站发送 Marketplace 交易记录，且覆盖 Magic Box 与 Direct Delivery；记录包含 PayerKey、ReceiverKey、TransactionID、ItemID、Location 等字段。该文档同时明确指出，ANS API/文档并非 Linden Lab 提供或支持，Linden Lab 不保证其按文档工作。
+
+ANS/SLM 的验证方式不是脚本自带 HMAC：文档描述的是请求头 X-ANS-Verify-Hash，与商家配置的 Salt Code 及查询字符串计算出的 SHA-1 值进行比对；VerifyKey 在 ANS/SLM 中为空，Region 字段为 SLM。实现时必须严格按当前实际收到的请求格式和商家配置页面验证，不能照搬旧 ANS/XS 的 VerifyKey 流程。
+
+接收端要求：
+1. HTTPS 接收端只接受预期的 ANS/SLM 请求格式；
+2. 按当前 ANS/SLM 规范验证 X-ANS-Verify-Hash、商家 Salt Code 和完整查询字符串；
+3. 检查 MerchantKey、Region、ItemID、交易类型和必需字段；
+4. 将原始通知安全留档，先完成验签/校验，再进入异步处理；
+5. 以交易/订单行标识幂等处理重复通知，并处理 Redelivery 与重复投递；
+6. 对不合法、字段缺失、签名不匹配或映射不存在的请求拒绝发放并告警。
+
+ANS 文档属于社区维护的非官方接口说明，部署前必须在真实商家账户上做端到端验证，并监控通知延迟、失败率和字段变化。不能将“秒级到账”作为 SLA 保证。
+
+### 18.4 LSL 核销器与身份字段
+
+Second Life 的 llHTTPRequest 文档列出了模拟器添加的请求头，包括 X-SecondLife-Shard、X-SecondLife-Owner-Key、X-SecondLife-Object-Key 等。它们可用于识别请求所携带的 SL 环境和对象/所有者上下文，但不能简单表述为“外部无法伪造的密码学签名”。
+
+特别注意：
+- X-SecondLife-Owner-Key 表示发起 HTTP 请求的对象所有者上下文，不必然等于当前触摸者；对象 Deed 给 Group 时还可能体现群组所有权。
+- 脚本应在 touch_start 等事件中读取 llDetectedKey(0)，并在需要时要求触摸者等于 llGetOwner()；后端分别记录对象 owner 与触摸者，不可混为一人。
+- HTTP 请求头是可被普通 HTTP 客户端自行构造的字段。除非额外建立了可验证的信任机制，否则后端不能仅凭 X-SecondLife-Shard 或 X-SecondLife-Owner-Key 就认定请求绝对来自真实 SL 模拟器。
+- 将静态 HMAC 密钥嵌入发给所有买家的 LSL 脚本，不能形成可靠的服务端秘密；脚本分发后，不能把该密钥视为只有服务器知道的凭据。时间戳也不能代替一次性 nonce、重放检测和交易核验。
+
+因此，LSL 通道当前应标记为 **需要安全 PoC**。在验证出可抵抗外部伪造和重放的方案前，LSL 请求最多用于启动领取流程或提供候选身份线索，不得单独作为高价值资产发放的最终购买凭证。应评估一次性挑战、短时令牌、对象实例绑定、速率限制、风控和人工争议处理；任何方案都必须说明攻击者能否复制脚本/对象、读取配置、重放请求或从外部直接调用 API。
+
+### 18.5 绑定、待领取权益与用户引导
+
+- 已绑定 Otherlife 的 SL UUID：后端在交易核验成功后，按权益规则写入该 Otherlife 账户的资产库，并通过客户端推送/轮询提示新资产入库。
+- 尚未绑定 Otherlife 的 SL UUID：先写入 Pending Entitlements，不发放可下载资产 URL；用户完成 Otherlife 注册后，通过独立的 SL 身份绑定流程证明对该 UUID 的控制权，再把待领取权益迁移到其账户。
+- 引导链接应使用短时、一次性、不含密码或长期 bearer token 的深链；页面显示待领取商品摘要，绑定成功后由服务端原子消费待领取记录。
+- 绑定流程必须支持撤销、账号恢复、重复绑定冲突处理和审计；不得把“知道一个 SL UUID”当作控制该账号的证明。
+
+### 18.6 权限、退款与创作者规则
+
+- Copy / No-Transfer 可降低商品被转送给其他 SL 账号后重复领取的风险，但不能单独证明购买事实，也不能阻止同一所有者复制/多次使用核销器；后端必须幂等并按交易/权益规则判定。
+- No-Transfer 是产品权限策略，不应被写成 Linden Lab 强制要求。不同商品的 Copy/Modify/Transfer 组合应由创作者和商品类型决定，并在 Marketplace 实际权限设置中核验。
+- ANS 网页订单可用交易记录验证；游戏内实体店没有 Marketplace ANS 订单记录，必须另行设计可靠的购买凭证。不能假设一个公开 LSL HTTP 接口天然知道用户是否实际付款。
+- 对人工退款、欺诈争议或订单撤销，应保留交易与资产版本的关联。撤销权益前需检查用户是否已合法获得更新/衍生权益、是否涉及转售或消费记录；操作应可审计，并按条款提供申诉路径。
+- 第三方创作者接入前必须签署资产权利与再分发授权，明确 glTF 版是否允许修改、下载、复制、转赠、交易、撤销和下架。平台不能仅凭 SL 商品上架事实推定创作者拥有 Otherlife 版本的全部权利。
+
+### 18.7 样板商品与商业验证
+
+首批可考虑少量官方双端旗舰款（例如互动床、基础服装/发型），用一份合法拥有的源资产分别产出 SL 版和 Otherlife 原生版。环境类资产若在 Hybrid 模式中本来就被遮罩或不需要 SL 侧呈现，不必为了“双端同款”重复上传和占用 LI。
+
+互动家具两端可以保持视觉一致，但 SL 版使用其原生脚本/AVsitter 机制，Otherlife 版使用自有 Pose Slot、状态机和授权动画；不能把 SL 脚本或第三方动画资产直接复制到独立端。
+
+第三方创作者工具链的目标是“一份源文件、两套经过授权的导出产物”，但需提供许可声明、导出配置、SKU 映射、测试验证和收益/权益审计。首批样板完成真实购买、核销、绑定、重复通知、礼物订单、退款和攻击测试后，再考虑开放给入驻创作者。
+
+### 18.8 当前状态
+
+本节全部为 **PROPOSED / UNVERIFIED**。ANS 的字段与验证方式有社区文档依据，但接口非 Linden Lab 官方支持；LSL 请求头可作为上下文信息，不能直接等同于不可伪造的签名。尤其是游戏内购买的权威证明仍是未解决的安全设计问题。
+
+不进入当前 PC M0–M4 范围。未来若启动，应单独建立 Marketplace ANS 接收器 PoC、LSL 核销器 PoC、威胁模型、端到端交易测试和创作者授权规范。
+
