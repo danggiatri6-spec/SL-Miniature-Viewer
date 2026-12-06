@@ -46,3 +46,5 @@
 ### [04:28] Cloud Viewer ReleaseOS Build Fixes
 - Diagnosed and fixed `ci_47682920012`: `../` relative paths for `indra/newview` headers in `hybridworld_scene.cpp`, `hybridworld_sync_client.cpp`, and `hybridworld_viewer_bridge.cpp`.
 - Diagnosed and fixed `ci_47692933384` (only 1 error in entire Viewer compile): `LLSpatialGroup` non-const methods & `LLDrawable*` cast + `bridge->mDrawable != nullptr` in `hybridworld_viewer_bridge.cpp`.
+- **Milestone Achieved**: GitHub Actions `SL Hybrid Viewer Full Windows Build (ReleaseOS)` Run `47697792727` (commit `5cc3f7ae9372b6810a62614895725fa113d761e9`) **PASSED**, linking `secondlife-bin.exe` (`logs/ci_47697792727.log`).
+- Updated `docs/BUILD_BASELINE.md`, `docs/HYBRID_DEVELOPMENT_STATUS.md`, and `docs/TEST_MATRIX.md`; GUI runtime items remain `NOT TESTED` in `docs/GUI_ACCEPTANCE_CHECKLIST.md`.
