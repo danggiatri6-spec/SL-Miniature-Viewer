@@ -92,6 +92,7 @@ void HybridWorldController::exitHybridWorld()
 
     mInputRouter.setHybridModeActive(false);
     mSyncProvider->disconnect();
+    mOutgoingSeq = 0;
     mSceneProvider->unloadScene();
     mState.clearAvatars();
     mState.completeExit();
@@ -109,6 +110,7 @@ void HybridWorldController::onSLDisconnect()
 {
     mInputRouter.setHybridModeActive(false);
     mSyncProvider->disconnect();
+    mOutgoingSeq = 0;
     mSceneProvider->unloadScene();
     mState.resetToDisabled();
 }

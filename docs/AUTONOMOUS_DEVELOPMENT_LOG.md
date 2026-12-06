@@ -25,3 +25,9 @@
 - Added `scripts/verify_patch.py` and wired it into both `ci.yml` and `viewer-build-windows.yml` (verified 23 referenced `hybridworld/` files and BOM-free patch format).
 - Expanded `test_hybridworld.cpp` & `test_cpp_sync_client.cpp` with monotonic sequence rejection, non-zero `timestamp_ms`, provider swap while `Active`, and non-blocking connect cancellation on closed port (`<1500ms`).
 - Synced updated `hybridworld/` files back to `J:\sl-hybrid-viewer\indra\newview\hybridworld\`.
+
+### [01:58] Phase 5 — Input Case Normalization, Peer Join Snapshot & Upstream Patch CI Job
+- Fixed `HybridWorldInputRouter::handleMovementKey` to normalize lowercase `'w'/'a'/'s'/'d'` via `std::toupper`.
+- Reset `mOutgoingSeq = 0` on `exitHybridWorld()` and `onSLDisconnect()` in `HybridWorldController`.
+- Added existing-peer state snapshot on `join` in `services/otherlife_sync/server.py` and verified it in `test_two_clients.py`.
+- Added `verify-upstream-patch` job to `.github/workflows/ci.yml` to check out `secondlife/viewer@dafb28b207a4c0f96235a3789f289d5c843025a2` and run `verify_patch.py` on every PR.

@@ -126,7 +126,11 @@ static void testM3InputRoutingAndCharacterController()
     HybridWorldInputRouter router;
     router.setHybridModeActive(true);
 
-    // Chat UI focus must block movement and clear held keys
+    // Chat UI focus must block movement and clear held keys (also verify lowercase 'w' support)
+    assert(router.handleMovementKey('w', true) == InputRouteResult::HandledByHybridWorld);
+    assert(router.getMovementInput().forward);
+    assert(router.handleMovementKey('w', false) == InputRouteResult::HandledByHybridWorld);
+    assert(!router.getMovementInput().forward);
     assert(router.handleMovementKey('W', true) == InputRouteResult::HandledByHybridWorld);
     assert(router.getMovementInput().forward);
     router.setUIFocusActive(true);

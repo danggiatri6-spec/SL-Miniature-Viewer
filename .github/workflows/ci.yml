@@ -35,3 +35,21 @@ jobs:
 
       - name: Run Python Two-Client Protocol Test
         run: python services/otherlife_sync/test_two_clients.py
+
+  verify-upstream-patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SL-Miniature-Viewer
+        uses: actions/checkout@v4
+        with:
+          path: spec
+
+      - name: Checkout Pinned Upstream Viewer Baseline
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/viewer
+          ref: dafb28b207a4c0f96235a3789f289d5c843025a2
+          path: viewer
+
+      - name: Verify Patch Applies Cleanly on Upstream Baseline
+        run: python3 spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer
