@@ -41,13 +41,21 @@ jobs:
           repository: secondlife/master-message-template
           path: viewer/.master-message-template
 
-      - name: Apply HybridWorld Patch & Copy Module
+      - name: Verify & Apply HybridWorld Patch + Copy Module
         shell: pwsh
         run: |
+          python spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer
           cd viewer
-          git apply --check ..\spec\patches\secondlife-viewer-hybridworld.patch
           git apply ..\spec\patches\secondlife-viewer-hybridworld.patch
           Copy-Item -Recurse -Force ..\spec\hybridworld indra\newview\hybridworld
+
+      - name: Cache Autobuild Installables
+        uses: actions/cache@v4
+        with:
+          path: viewer/.autobuild-installables
+          key: windows-64-ReleaseOS-${{ hashFiles('viewer/autobuild.xml') }}
+          restore-keys: |
+            windows-64-ReleaseOS-
 
       - name: Setup Python 3.11 & Autobuild
         uses: actions/setup-python@v5
@@ -61,10 +69,23 @@ jobs:
         shell: pwsh
         run: |
           cd viewer
-          autobuild configure -c ReleaseOS -- -DENABLE_SIGNING:BOOL=FALSE
+          autobuild configure -c ReleaseOS -- -DENABLE_SIGNING:BOOL=FALSE 2>&1 | Tee-Object -FilePath configure.log
+          exit $LASTEXITCODE
 
       - name: Build Viewer (ReleaseOS)
         shell: pwsh
         run: |
           cd viewer
-          autobuild build -c ReleaseOS --no-configure
+          autobuild build -c ReleaseOS --no-configure 2>&1 | Tee-Object -FilePath build.log
+          exit $LASTEXITCODE
+
+      - name: Upload Build Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viewer-windows-build-logs
+          path: |
+            viewer/configure.log
+            viewer/build.log
+            viewer/build-vc170-64/CMakeFiles/*.log
+          if-no-files-found: ignore

@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify Patch Format & File Manifest
+        run: python scripts/verify_patch.py --repo-root .
+
       - name: Configure C++ Standalone Tests
         run: cmake -S hybridworld/tests -B build-ci -A x64
 
