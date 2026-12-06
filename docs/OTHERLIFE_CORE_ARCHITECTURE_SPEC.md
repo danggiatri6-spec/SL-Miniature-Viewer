@@ -245,3 +245,134 @@ WebSocket/WSS、WebRTC DataChannel 和局域网连接应根据 NAT、浏览器�
 - **DEFERRED**：有意推迟，不进入当前里程碑。
 
 任何性能、容量、兼容率、零残留或无损切换承诺，必须附基准环境、测量方法和原始结果。
+
+
+---
+
+## 12. 土地分区与 LI 运营模型（PROPOSED）
+
+本节把产品设想转成可验证工程约束。以下面积、LI 和容量仅为初始模型，不构成 Linden Lab 对特定土地的容量承诺。
+
+### 12.1 Zone A / Zone B
+
+- **Zone A：公共锚点大厅**，负责说明、体验引导和用户自愿进入 Otherlife 的入口。
+- **Zone B：隐私空间池**，用于预约房间、专属房和 BYOL 接入。
+- 跨 Parcel 可见、聊天、语音、对象交互等隐私设置必须逐项检查。不能把一个 UI 开关描述为能够自动关闭所有跨地块通信。
+
+### 12.2 三类土地供给
+
+| 类型 | 初始规划参数 | 必须验证的事项 |
+|---|---|---|
+| 临时隐私空间池 | 4m × 4m 微格；每格拟部署 1 LI 控制器 | 最小 Parcel 面积、切分权限、控制器 LI、Pass List API、脚本 URL 生命周期、并发和回收 |
+| 专属房间 | 16m × 16m 房间；目标 100 LI 互动家具额度；建筑/环境优先使用 Otherlife 自有 glTF | Parcel 实际 LI 分配、owner/group/deed、对象计数口径、房间间隔离和房主权限 |
+| BYOL | 用户自有/获授权土地部署最小接入组件 | 土地所有者授权、脚本权限、撤销/卸载、对用户既有土地设置的最小影响 |
+
+4096–8192m² Region、1406–2812 LI、100 LI/房间、同一 owner/group 下 LI 是否共享等数字，必须以目标土地类型、Region 配置和当时 SL 规则实测；不得由面积简单线性推算。
+
+### 12.3 Pass List 与自动清理安全规则
+
+- llRequestURL、llAddToLandPassList、llEjectFromLand、llResetLandPassList、llGetParcelPrimCount、llReturnObjectsByID 等函数只作为调查清单；逐项核实当前 LSL 文档、权限、事件上下文、参数和运行限制。
+- 禁止以 llResetLandPassList 作为常规回收动作，除非证明不会清除房主已有或其他业务需要的授权。优先只撤销本系统创建且可追踪的授权。
+- llGetParcelPrimCount() 返回计数不等于得到对象 UUID、创建时间或“最新超额对象”。在没有可靠对象清单与权限证明前，不得自动退回对象。
+- 100 LI Watchdog 的 MVP 顺序为：只读监控 → 告警 → 房主确认清理 → 经实测后才考虑有限自动化。必须有 dry-run、审计、紧急停用和误操作恢复方案。
+- 每个控制器只管理明确登记的 Parcel/房间；不能接受任意用户传入目标 UUID 后执行越权操作。
+
+### 12.4 Set to Group 与 Deed to Group
+
+产品 UI 必须把对象设组、Parcel 设组和土地 Deed 给 Group 分开呈现。任何自动化均不得执行土地 Deed 或改变产权。部署文档须列明土地 owner、group、对象 owner/group、LI 计数和回收责任。
+
+## 13. Anchor Policy 与跨世界路由（PROPOSED）
+
+每个 Otherlife 房间可配置：
+
+- shared：房间关联一个明确的 SL 锚点会话。只有在参与者处于同一锚点、SL 会话有效且真实测试证明 Avatar 可见性满足要求时，才允许只切换 Otherlife 房间状态。跨锚点必须走用户可见、遵守 SL 原生规则的传送流程。
+- independent：房间不要求统一 SL 锚点。无 SL 用户使用 Otherlife 原生 Avatar；Hybrid 用户可以保持 SL 会话并在本地 Viewer 内呈现，或退出 SL 会话后进入 Standalone。
+
+同锚点房间切换、1–3 秒切换时间、静默 TP 和人数上限均为待测目标，不是服务保证。不同锚点无法证明 SL Avatar 网络可见性时，远端应显示 Otherlife 原生替身或占位状态。
+
+## 14. Avatar、家具与脚本的边界细化
+
+### 14.1 SL Avatar 与 Otherlife 替身
+
+- SL Avatar、Mesh、贴图、附件和 AO 在 Hybrid 模式中仅按 SL Viewer 会话及平台规则使用。
+- Standalone/Web/PWA/手机端默认只接收 Otherlife 自有或明确授权的 Avatar、网格、贴图和动画。
+- 不得把 SL 资产转换为 KTX2、简化 Mesh、烘焙 BoM 或生成 Asset Hash List 后转发给未登录 SL 的客户端。压缩、降采样、加密、短时内存和禁止落盘都不会自动产生资产授权。
+- 用户可主动选择并维护独立 Otherlife 替身；身份绑定不代表外观自动同步。
+
+### 14.2 动画与物理
+
+- SL AO/动画 UUID 的本地播放只表示当前 Viewer 会话内的播放能力，不等于独立端可取得动画内容或自动同步。
+- Otherlife 动画管线只处理自有或明确授权的 BVH/glTF/VRM 动画，并通过版本化 Rig Retarget Map 适配。
+- Jolt（如最终选用）负责 Otherlife Runtime 的物理状态；不得将本地物理结果写回 SL 服务端权威坐标。
+- Bento 表情、手指、坐姿偏移和弹簧骨分别建立能力矩阵，不以“骨架映射完成”代替动作质量验收。
+
+### 14.3 SL 家具、AVsitter 与 HUD
+
+- SL 原生家具、AVsitter 菜单、动态 Rez 子对象和蓝框交互首先限定在 SL Viewer 会话内。
+- 本地 Viewer 可研究 Linkset 的渲染白名单与表现坐标映射，但白名单只影响本地呈现，不构成资产导出或跨世界复制许可。
+- Otherlife 独立家具采用自有 Pose Slot、家具状态机和授权动画。不能假设任意 SL 蓝框菜单可无损转换为通用 JSON 菜单。
+- HUD 的显示、输入、脚本事件和服务器动作分别测试；不能用“HUD 仍显示”推导“HUD 完整兼容”。
+
+### 14.4 脚本运行时
+
+- SL LSL 脚本继续由 SL 平台原生执行；Otherlife 不实现 LSL 兼容虚拟机。
+- Otherlife MVP 使用受限预设组件与 JSON Schema。只有完成威胁模型、资源配额、权限模型和沙箱逃逸测试后，才评估 Luau 等通用脚本运行时。
+- AVpos/记事卡导入器只能导入用户有权使用且格式已确认的参数/姿态数据；导入不应隐式提取动画或资产字节。
+
+## 15. PC Companion、Web 与手机端的分阶段路线
+
+### 15.1 允许的数据类型
+
+PC Companion 与手机之间默认只交换：
+- 配对会话、短时授权和设备状态；
+- Otherlife Presence、位置/朝向、动作语义和经授权的交互事件；
+- Otherlife 自有或明确授权资产的 manifest/hash 与下载许可。
+
+默认禁止交换 SL 私有缓存、SL 资产字节、可重建的 SL 衍生 Mesh/贴图/动画、未授权资产 UUID 清单。
+
+### 15.2 计算管线边界
+
+原设想中的 JPEG2000 解码、BoM 烘焙、SL Mesh 减面、KTX2 转码和手机端 SL Avatar 实时渲染，不能作为默认实施管线。只有资产权利、SL 平台政策和端到端数据流均获得明确审查结论后，才能单独提交变更提案；在此之前，相关计算只可用于 Otherlife 自有/授权资产。
+
+对于允许的 Otherlife 资产，可评估：
+- KTX2/Basis Universal 编码；
+- Meshopt/Draco 压缩和顶点量化；
+- LOD、材质合批与 Draw Call 优化；
+- 由 PC Companion 辅助预处理，但 CDN 发布仍由 Otherlife 资产服务控制。
+
+### 15.3 Headless 验证阶梯
+
+关闭 SwapChain 不代表 0 GPU，也不证明 SL Viewer 可作为无头服务运行。验证顺序：
+1. 正常桌面 Viewer + 本地 IPC；
+2. 最小化/隐藏窗口并测量 CPU、GPU、内存和会话稳定性；
+3. 保留图形上下文但停止呈现，确认网络/Avatar/动画生命周期；
+4. 评估真正 headless 或独立 Companion 进程的必要条件。
+
+如果 SL Viewer 依赖图形上下文，则接受低功耗隐藏窗口或把不涉及 SL 资产的计算抽离为独立进程；不得为实现“无 GPU”而伪造 SL 协议客户端。
+
+### 15.4 Web/PWA
+
+Web Standalone 只连接 Otherlife 身份、房间、Presence、同步和资产 CDN。WebGPU 需做 feature detection，并提供 WebGL/低画质/不支持设备降级。PWA 缓存策略仅针对 Otherlife 自有/授权资产；不得以禁用 IndexedDB/CacheStorage 作为 SL 资产转发的合规依据。
+
+## 16. 身份、隐私与运营安全补充
+
+- 绑定 challenge 必须有一次性消费、过期、限流、失败锁定、审计、撤销和用户确认；6 位码不是高熵凭证，不能单独作为强认证。
+- ECDH + AES-GCM 需要认证密钥交换、KDF、唯一 nonce、重放防护、密钥轮换/销毁和设备撤销；加密不能替代授权。
+- 内存清零属于纵深防御，不等于零残留或防复制保证；GPU Buffer、截图、调试器和系统转储仍可能暴露已渲染内容。
+- DMCA/版权投诉入口、证据留存、通知/反通知、重复侵权者政策与下架 SLA 必须按实际司法辖区和平台规则审查。24 小时可作为内部目标，不应表述为普遍法定时限。
+- 12–24 个月独立化是业务目标，不是固定交付承诺。通过 feature flag、独立身份/社交/房间/资产服务和定期断联演练降低 SL 依赖。
+
+## 17. 对原始方案的关键冲突裁决
+
+| 原始设想 | 当前架构裁决 |
+|---|---|
+| Dummy Region 作为 Standalone 启动捷径 | 不作为默认方案；先隔离 Runtime 并证明依赖 |
+| SL 资产瘦身后通过 PC 推送手机 | 默认禁止；手机使用 Otherlife 自有/授权替身与资产 |
+| 关闭 SwapChain 即 0 GPU Headless | 不成立；必须按 Headless 阶梯测量 |
+| LI 监控器发现最新超额对象并自动退回 | 未证明可获得对象 UUID/创建顺序前禁止自动退回 |
+| llResetLandPassList 作为每次房间回收 | 默认禁止；仅撤销本系统可追踪授权 |
+| 100 LI/房间与 Region 总 LI 推算 | 待目标土地实测，不视为固定配额 |
+| AVsitter 蓝框菜单 100% 跨世界透传 | 仅在本地 Viewer 会话内研究；独立家具走 Otherlife 自有 Pose Slot |
+| 不落盘 + AES-GCM = 资产无法复制 | 不成立；只作为传输与内存保护的一部分 |
+| 不重启无缝脱壳 | 待 Viewer 生命周期实验，允许先采用安全重启/重新初始化 |
+| 12–24 个月完全独立 | 战略目标，按可验证里程碑推进 |
