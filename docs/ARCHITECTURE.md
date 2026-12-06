@@ -196,3 +196,10 @@ MVP 使用受限的预设交互组件与 JSON Schema；后续再评估 Luau 或 
 ### 9.5 不可作为既定事实的容量和可靠性承诺
 
 “单包小于 150 字节”“2 核 4G 支持数百人”“100% 原子回退”等只能作为实验目标，必须经过协议测量、负载测试和故障注入验证后才能对外声明。未经测试不得写成保证。
+
+
+## 10. Otherlife 双模产品架构补充
+
+本文件描述 Viewer 内部的 SL/Otherlife 技术边界。完整的双模客户端、身份绑定、土地权限、跨世界资产、Web/PWA、PC Companion 与移动端路线，统一以 [Otherlife 核心系统架构规范](OTHERLIFE_CORE_ARCHITECTURE_SPEC.md) 为准。
+
+新增架构条款不得覆盖当前 PC M0–M4 的范围约束。Dummy Region、LSL 自动土地管理、真正 Headless、手机端接收 SL 衍生资产等均为待验证或禁止默认实施的事项。具体审计任务见 [Otherlife 架构落地与可行性验证任务](ANTIGRAVITY_TASK_OTHERLIFE_ARCHITECTURE.md)。
