@@ -235,3 +235,99 @@ M0–M3 首先验证单机本地 glTF 场景和本地控制，不要求云端服
 双模客户端、独立账号、SL 无密码身份绑定、土地/LI 权限、跨世界替身、AVsitter/HUD、Web/PWA、PC Companion + Mobile WebGPU，以及 SL 断联预案的统一目标架构见 [Otherlife 核心系统架构规范](OTHERLIFE_CORE_ARCHITECTURE_SPEC.md)。
 
 该规范属于目标架构，不代表功能已实现。当前 PC 开发仍以 M0–M4 任务和本总纲中的验收条件为准；后续可行性调查由 [Antigravity Otherlife 架构任务](ANTIGRAVITY_TASK_OTHERLIFE_ARCHITECTURE.md) 驱动。发生冲突时，先记录源码/平台证据，再修订架构，不得为迎合文档而伪造实现状态。
+
+
+---
+
+## 15. SL Marketplace → Otherlife 双端资产交付开发工作流（FUTURE WORKSTREAM）
+
+> 独立商业功能工作流；不属于当前 Viewer PC M0–M4，不得阻塞或改变 M0–M4 的验收顺序。启动前须完成 ANS/LSL 安全 PoC、平台政策核查和资产授权审查。
+
+### 15.1 目标与范围
+
+实现“购买 SL 商品后，获得对应 Otherlife 原生 glTF 资产权益”。首期只支持官方自有或已取得明确双端分发授权的旗舰商品。SL 版与 Otherlife 版可保持同款视觉设计，但分别使用各自运行时、模型/材质管线和交互实现。
+
+首期候选：一件基础服装和一件互动家具（例如床）。环境资产不作为双端 SKU 默认范围；若 Hybrid 模式中 SL 环境本来被遮罩，则不为重复展示而消耗 SL 上传费或 LI。
+
+### 15.2 服务端模块边界
+
+后端建议拆分为以下独立模块，避免将交易逻辑塞入 Viewer：
+
+- **ANS Receiver**：接收 Marketplace ANS/SLM 通知，验证商家配置的校验字段，保存原始通知并返回快速确认；后续异步处理。
+- **In-World Redemption Gateway**：接收 LSL 核销器请求。未完成可信购买凭证设计前，只允许创建领取会话/候选记录，不得单独授予高价值资产。
+- **SKU Catalog**：维护商家、Marketplace ItemID、内部 SKU、Otherlife Asset ID、版本和权益规则。
+- **Entitlement Service**：统一执行购买验证、权益判定、幂等授予、待领取、撤销和审计。
+- **SL Identity Link**：通过独立、用户确认的绑定流程证明 SL UUID 控制权；UUID 本身不是认证凭证。
+- **Asset Delivery**：仅在权益确认后签发短时下载授权；不得把永久 CDN URL 或资产字节放进 LSL 通知。
+- **Creator Portal / API（后续）**：创作者注册、权利声明、SKU 映射、商品配置、交付统计和撤销审计。
+
+### 15.3 必须落实的数据模型
+
+至少定义以下实体及迁移：
+
+- merchant_accounts：Otherlife 商家与 SL Merchant 身份关联；
+- sl_marketplace_products：Marketplace ItemID、内部 SKU、商家、权限元数据和启停状态；
+- asset_catalog：Otherlife 原生资产 ID、版本、哈希、许可范围、下载策略；
+- purchase_events：来源通道、交易标识、付款者、接收者、订单行、金额/币种、原始通知摘要和验证状态；
+- entitlements：账户/SL UUID 归属、资产版本、授予依据、状态和幂等键；
+- pending_entitlements：尚未完成身份绑定的待领取权益；
+- identity_links：SL UUID 与 Otherlife 用户的授权绑定、验证时间、撤销状态；
+- redemption_attempts：LSL 对象上下文、触摸者线索、challenge/nonce、速率与风控结果；
+- audit_events：授予、重复通知、人工处理、退款撤销和争议操作的审计记录。
+
+唯一交易键应使用可信 Marketplace 交易标识（例如 Merchant + TransactionID + Location/订单行）；不得简单使用 SL UUID + SKU 作为唯一购买键，否则会误伤合法重复购买。商品权益是否堆叠、升级或只授予一次，由 SKU 策略定义。
+
+### 15.4 双通道流程
+
+**通道 A：Marketplace ANS/SLM**
+
+1. 商家配置 ANS Processor URL 与专属 Salt Code。
+2. Receiver 校验当前 ANS/SLM 请求格式及 X-ANS-Verify-Hash；验证算法和字段以部署时的实际平台文档/真实请求为准，不能混用旧版 ANS/XS 的 VerifyKey 流程。
+3. 持久化原始通知，按交易/订单行幂等入队。
+4. 核实 Merchant、ItemID、交易类型、PayerKey、ReceiverKey、Location 等字段和礼物订单归属规则。
+5. Entitlement Service 按 SKU 映射授予权益；未绑定者进入 Pending Entitlements。
+
+**通道 B：SL 游戏内 LSL 核销**
+
+1. LSL 核销器通过 llHTTPRequest 发起领取会话；llDetectedKey(0) 仅在适用触摸事件上下文读取。
+2. 后端记录请求对象、对象 owner、触摸者线索、Shard 等上下文；不能将请求头或脚本自报 UUID 当作密码学认证。
+3. 静态 HMAC 密钥不得嵌入分发给买家的脚本并被当作服务端秘密；时间戳不能替代一次性 nonce 和重放防护。
+4. 只有在证明可靠的游戏内购买凭证（例如可验证的商家交易/交付记录或经安全评审的等价机制）后，才允许进入权益授予。公开 HTTP 端点收到一次点击，不等于用户购买过商品。
+5. 如果暂时无法证明购买事实，通道 B 只能做导流、账号绑定和领取状态查询；不得免费发放资产。
+
+两条通道进入同一个 Entitlement Service。ANS 和 LSL 接收器不得各自维护独立资产所有权逻辑。
+
+### 15.5 身份绑定、待领取与资产下载
+
+- 已绑定 SL UUID：交易核验成功后，授予关联 Otherlife 账户。
+- 未绑定：按 SL UUID 保存 Pending Entitlements，不提供可下载资产 URL；用户注册后必须完成一次性、短时、用户确认的 SL 控制权证明。
+- 绑定成功时原子消费待领取权益，处理重复绑定、冲突账号、撤销和恢复。
+- 下载使用短时签名授权；授权范围限定到具体用户、资产版本和时效。
+- 不把 SL 密码、Otherlife 密码或长期 bearer token 放入 LSL、聊天消息或 URL。
+
+### 15.6 安全、权限与争议处理
+
+- Copy/No-Transfer 可作为商品策略降低转送风险，但不能证明购买事实，也不能替代后端交易核验；不得将 No-Transfer 写成所有双端商品的强制平台要求。
+- 所有授予操作幂等；重复通知、并发领取、重放、礼物订单、重复购买和绑定竞争必须有自动化测试。
+- ANS 通知需验签/校验、限流、原始记录留存、异常告警和重投处理。
+- LSL 接口需挑战/响应、一次性 nonce、短时有效期、重放检测、速率限制和攻击面审查；请求头只作辅助上下文。
+- 退款、人工撤销、欺诈争议和资产下架必须保留审计记录及申诉流程；撤销权益按已公布条款执行。
+- 第三方创作者必须明确授权 Otherlife 版本的托管、分发、下载、复制/转赠规则、更新和撤销；SL Marketplace 上架本身不证明其拥有 glTF 再分发权。
+
+### 15.7 分阶段验收与状态
+
+| 阶段 | 交付 | 通过条件 |
+|---|---|---|
+| C0 | 平台/政策/字段调查 | ANS 当前格式、通知字段、LSL 请求行为均有官方/实测证据；标明非官方接口风险 |
+| C1 | ANS Receiver PoC | 真实测试订单端到端收到、校验、持久化；重复/乱序通知幂等 |
+| C2 | SKU 与权益账本 | 商品映射、交易键、重复购买/礼物规则、审计和 Pending Entitlements 通过测试 |
+| C3 | SL 身份绑定 | 一次性 challenge、用户确认、过期、重放、撤销和账号冲突测试通过 |
+| C4 | LSL 核销安全 PoC | 证明购买凭证来源可信；若不能证明，则明确将游戏内自动发放标为 BLOCKED，只保留引导/查询 |
+| C5 | 资产交付闭环 | 授权 glTF 资产可入库、短时授权下载、重复领取/退款撤销按规则工作 |
+| C6 | 创作者接入 | 权利声明、SKU 配置、标准脚本、测试沙箱和审计工具齐备后再开放第三方 |
+
+所有阶段使用 VERIFIED / PROPOSED / BLOCKED / REJECTED / DEFERRED。ANS 是非 Linden Lab 官方支持的接口，必须监控变更和可用性；不得承诺秒级 SLA。任何安全门槛未通过，不得以产品演示代替验收。
+
+### 15.8 与当前 M0–M4 的隔离
+
+该商业工作流由 Otherlife 后端/运营服务承担，不应在当前 Viewer M0–M4 中加入 Marketplace 网络请求、支付逻辑、LSL 核销或 glTF 自动发放代码。Viewer 只在未来通过稳定、版本化的 Otherlife 资产目录/账户接口消费已授权资产。当前 M0–M4 继续按既有 PC 任务书执行。
