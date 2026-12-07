@@ -119,8 +119,8 @@ void renderAssetPrimitives(LL::GLTF::Asset& asset, bool convert_y_up_to_z_up, bo
         {
             continue;
         }
-        const auto& mesh = asset.mMeshes[node.mMesh];
-        for (const auto& primitive : mesh.mPrimitives)
+        auto& mesh = asset.mMeshes[node.mMesh];
+        for (auto& primitive : mesh.mPrimitives)
         {
             if (primitive.mVertexBuffer.isNull() || primitive.getVertexCount() == 0 || primitive.getIndexCount() == 0)
             {
