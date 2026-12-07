@@ -415,3 +415,26 @@ Otherlife 的世界可以远大于 SL 用户入口所在的小块土地，但世
 性能预算按低/中/高设备分档，并以同一 Viewer 的 SL-only 基线计算 Otherlife 增量开销。首轮暂定目标分别为 30/45/60 FPS；对应增量预算、三角形、Draw Calls、显存、Avatar 和测试口径均以 [Otherlife 客户端性能预算与大型世界渲染规范](OTHERLIFE_CLIENT_PERFORMANCE_BUDGET.md) 为准。所有数字都是待真实设备校准的工程假设，不是当前性能声明或 SLA。
 
 必须建立 Ocean、Forest、Commercial City、Avatar Gathering、Streaming Stress、Long Session 和 Enter/Exit Recovery 基准测试；性能仪表化、按需加载、资源释放和低档回退属于发布前验收项。详细规则见独立性能规范。
+
+
+---
+
+## 补充：Otherlife 的 LSL 兼容运行时（PROPOSED）
+
+Otherlife 的长期规划应包含一个独立的 LSL Compatibility Runtime，使经授权的 SL 脚本内容能够在 Otherlife 世界内运行。此能力属于未来阶段，不属于当前 PC Viewer M0–M4 已实现范围。
+
+### 架构原则
+
+- LSL 在 Otherlife 服务端沙箱中运行，不要求 SL Region 持续在线；SL 原生会话仍由 SL 自身权威管理。
+- Otherlife 原生交互继续采用 Otherlife Interaction API；LSL 兼容层是可选迁移/互操作能力，不把 Otherlife 新内容绑定到 SL。
+- 兼容层至少包含语言/字节码前端、脚本 VM、LSL API 适配层、Otherlife 对象/Avatar/物理/权限适配器、资源治理与兼容测试框架。
+- 不承诺完整兼容。API 逐项标记支持、部分支持、不支持或因安全原因禁用；优先验证互动家具、Sit、动画、菜单、Linkset 和多人姿势。
+- LSL 脚本只看到稳定的局部坐标与单位语义；Otherlife 独立维护世界坐标和显示坐标。空间映射比例不得放大脚本单位、家具尺寸、Avatar 身高或 SitTarget 相对位置。
+- 脚本运行必须有多租户隔离、CPU/内存/事件/网络/对象操作配额、最小权限、审计、暂停和撤销机制；不得访问宿主文件系统、秘密或任意内部服务。
+- 脚本兼容不授予模型、贴图、动画、脚本等资产的跨平台复制或分发权，必须分别验证许可。
+
+### 实施顺序
+
+先盘点 LSL 函数和真实家具脚本样本，再做语言核心 PoC、对象 API PoC、单人家具 PoC、多人 AVsitter 工作流 PoC，最后按需求扩展世界服务 API。所有结果必须可复现，不能将规划写成已实现能力。
+
+此路线与当前 Viewer M0–M4 分离；完整兼容性任务须在后续 Otherlife Runtime 里程碑立项。
