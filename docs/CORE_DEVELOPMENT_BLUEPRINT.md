@@ -230,3 +230,213 @@ M0–M3 首先验证单机本地 glTF 场景和本地控制，不要求云端服
 - [Otherlife 与 UVW 战略定位](OTHERLIFE_UVW_STRATEGIC_POSITIONING.md)
 - [PC 端 M0–M4 连续执行任务](ANTIGRAVITY_TASK_FULL_PC_M0_M4.md)
 - [源码调查报告](SOURCE_INVESTIGATION.md)
+
+
+## 14. Otherlife 核心系统架构规范
+
+双模客户端、独立账号、SL 无密码身份绑定、土地/LI 权限、跨世界替身、AVsitter/HUD、Web/PWA、PC Companion + Mobile WebGPU，以及 SL 断联预案的统一目标架构见 [Otherlife 核心系统架构规范](OTHERLIFE_CORE_ARCHITECTURE_SPEC.md)。
+
+该规范属于目标架构，不代表功能已实现。当前 PC 开发仍以 M0–M4 任务和本总纲中的验收条件为准；后续可行性调查由 [Antigravity Otherlife 架构任务](ANTIGRAVITY_TASK_OTHERLIFE_ARCHITECTURE.md) 驱动。发生冲突时，先记录源码/平台证据，再修订架构，不得为迎合文档而伪造实现状态。
+
+
+---
+
+## 15. SL Marketplace → Otherlife 双端资产交付开发工作流（FUTURE WORKSTREAM）
+
+> 独立商业功能工作流；不属于当前 Viewer PC M0–M4，不得阻塞或改变 M0–M4 的验收顺序。启动前须完成 ANS/LSL 安全 PoC、平台政策核查和资产授权审查。
+
+### 15.1 目标与范围
+
+实现“购买 SL 商品后，获得对应 Otherlife 原生 glTF 资产权益”。首期只支持官方自有或已取得明确双端分发授权的旗舰商品。SL 版与 Otherlife 版可保持同款视觉设计，但分别使用各自运行时、模型/材质管线和交互实现。
+
+首期候选：一件基础服装和一件互动家具（例如床）。环境资产不作为双端 SKU 默认范围；若 Hybrid 模式中 SL 环境本来被遮罩，则不为重复展示而消耗 SL 上传费或 LI。
+
+### 15.2 服务端模块边界
+
+后端建议拆分为以下独立模块，避免将交易逻辑塞入 Viewer：
+
+- **ANS Receiver**：接收 Marketplace ANS/SLM 通知，验证商家配置的校验字段，保存原始通知并返回快速确认；后续异步处理。
+- **In-World Redemption Gateway**：接收 LSL 核销器请求。未完成可信购买凭证设计前，只允许创建领取会话/候选记录，不得单独授予高价值资产。
+- **SKU Catalog**：维护商家、Marketplace ItemID、内部 SKU、Otherlife Asset ID、版本和权益规则。
+- **Entitlement Service**：统一执行购买验证、权益判定、幂等授予、待领取、撤销和审计。
+- **SL Identity Link**：通过独立、用户确认的绑定流程证明 SL UUID 控制权；UUID 本身不是认证凭证。
+- **Asset Delivery**：仅在权益确认后签发短时下载授权；不得把永久 CDN URL 或资产字节放进 LSL 通知。
+- **Creator Portal / API（后续）**：创作者注册、权利声明、SKU 映射、商品配置、交付统计和撤销审计。
+
+### 15.3 必须落实的数据模型
+
+至少定义以下实体及迁移：
+
+- merchant_accounts：Otherlife 商家与 SL Merchant 身份关联；
+- sl_marketplace_products：Marketplace ItemID、内部 SKU、商家、权限元数据和启停状态；
+- asset_catalog：Otherlife 原生资产 ID、版本、哈希、许可范围、下载策略；
+- purchase_events：来源通道、交易标识、付款者、接收者、订单行、金额/币种、原始通知摘要和验证状态；
+- entitlements：账户/SL UUID 归属、资产版本、授予依据、状态和幂等键；
+- pending_entitlements：尚未完成身份绑定的待领取权益；
+- identity_links：SL UUID 与 Otherlife 用户的授权绑定、验证时间、撤销状态；
+- redemption_attempts：LSL 对象上下文、触摸者线索、challenge/nonce、速率与风控结果；
+- audit_events：授予、重复通知、人工处理、退款撤销和争议操作的审计记录。
+
+唯一交易键应使用可信 Marketplace 交易标识（例如 Merchant + TransactionID + Location/订单行）；不得简单使用 SL UUID + SKU 作为唯一购买键，否则会误伤合法重复购买。商品权益是否堆叠、升级或只授予一次，由 SKU 策略定义。
+
+### 15.4 双通道流程
+
+**通道 A：Marketplace ANS/SLM**
+
+1. 商家配置 ANS Processor URL 与专属 Salt Code。
+2. Receiver 校验当前 ANS/SLM 请求格式及 X-ANS-Verify-Hash；验证算法和字段以部署时的实际平台文档/真实请求为准，不能混用旧版 ANS/XS 的 VerifyKey 流程。
+3. 持久化原始通知，按交易/订单行幂等入队。
+4. 核实 Merchant、ItemID、交易类型、PayerKey、ReceiverKey、Location 等字段和礼物订单归属规则。
+5. Entitlement Service 按 SKU 映射授予权益；未绑定者进入 Pending Entitlements。
+
+**通道 B：SL 游戏内 LSL 核销**
+
+1. LSL 核销器通过 llHTTPRequest 发起领取会话；llDetectedKey(0) 仅在适用触摸事件上下文读取。
+2. 后端记录请求对象、对象 owner、触摸者线索、Shard 等上下文；不能将请求头或脚本自报 UUID 当作密码学认证。
+3. 静态 HMAC 密钥不得嵌入分发给买家的脚本并被当作服务端秘密；时间戳不能替代一次性 nonce 和重放防护。
+4. 只有在证明可靠的游戏内购买凭证（例如可验证的商家交易/交付记录或经安全评审的等价机制）后，才允许进入权益授予。公开 HTTP 端点收到一次点击，不等于用户购买过商品。
+5. 如果暂时无法证明购买事实，通道 B 只能做导流、账号绑定和领取状态查询；不得免费发放资产。
+
+两条通道进入同一个 Entitlement Service。ANS 和 LSL 接收器不得各自维护独立资产所有权逻辑。
+
+### 15.5 身份绑定、待领取与资产下载
+
+- 已绑定 SL UUID：交易核验成功后，授予关联 Otherlife 账户。
+- 未绑定：按 SL UUID 保存 Pending Entitlements，不提供可下载资产 URL；用户注册后必须完成一次性、短时、用户确认的 SL 控制权证明。
+- 绑定成功时原子消费待领取权益，处理重复绑定、冲突账号、撤销和恢复。
+- 下载使用短时签名授权；授权范围限定到具体用户、资产版本和时效。
+- 不把 SL 密码、Otherlife 密码或长期 bearer token 放入 LSL、聊天消息或 URL。
+
+### 15.6 安全、权限与争议处理
+
+- Copy/No-Transfer 可作为商品策略降低转送风险，但不能证明购买事实，也不能替代后端交易核验；不得将 No-Transfer 写成所有双端商品的强制平台要求。
+- 所有授予操作幂等；重复通知、并发领取、重放、礼物订单、重复购买和绑定竞争必须有自动化测试。
+- ANS 通知需验签/校验、限流、原始记录留存、异常告警和重投处理。
+- LSL 接口需挑战/响应、一次性 nonce、短时有效期、重放检测、速率限制和攻击面审查；请求头只作辅助上下文。
+- 退款、人工撤销、欺诈争议和资产下架必须保留审计记录及申诉流程；撤销权益按已公布条款执行。
+- 第三方创作者必须明确授权 Otherlife 版本的托管、分发、下载、复制/转赠规则、更新和撤销；SL Marketplace 上架本身不证明其拥有 glTF 再分发权。
+
+### 15.7 分阶段验收与状态
+
+| 阶段 | 交付 | 通过条件 |
+|---|---|---|
+| C0 | 平台/政策/字段调查 | ANS 当前格式、通知字段、LSL 请求行为均有官方/实测证据；标明非官方接口风险 |
+| C1 | ANS Receiver PoC | 真实测试订单端到端收到、校验、持久化；重复/乱序通知幂等 |
+| C2 | SKU 与权益账本 | 商品映射、交易键、重复购买/礼物规则、审计和 Pending Entitlements 通过测试 |
+| C3 | SL 身份绑定 | 一次性 challenge、用户确认、过期、重放、撤销和账号冲突测试通过 |
+| C4 | LSL 核销安全 PoC | 证明购买凭证来源可信；若不能证明，则明确将游戏内自动发放标为 BLOCKED，只保留引导/查询 |
+| C5 | 资产交付闭环 | 授权 glTF 资产可入库、短时授权下载、重复领取/退款撤销按规则工作 |
+| C6 | 创作者接入 | 权利声明、SKU 配置、标准脚本、测试沙箱和审计工具齐备后再开放第三方 |
+
+所有阶段使用 VERIFIED / PROPOSED / BLOCKED / REJECTED / DEFERRED。ANS 是非 Linden Lab 官方支持的接口，必须监控变更和可用性；不得承诺秒级 SLA。任何安全门槛未通过，不得以产品演示代替验收。
+
+### 15.8 与当前 M0–M4 的隔离
+
+该商业工作流由 Otherlife 后端/运营服务承担，不应在当前 Viewer M0–M4 中加入 Marketplace 网络请求、支付逻辑、LSL 核销或 glTF 自动发放代码。Viewer 只在未来通过稳定、版本化的 Otherlife 资产目录/账户接口消费已授权资产。当前 M0–M4 继续按既有 PC 任务书执行。
+
+
+---
+
+## Otherlife 独立世界与世界网络（核心产品决策）
+
+**Otherlife 不采用统一的全球地理地图。每一个用户空间都是一个独立世界（Independent World），多个世界通过世界目录、访问权限和 Gateway 连接，构成世界网络。** 世界之间不需要地理相邻，不共享一个强制的全局坐标系，也不要求使用同一张地形地图。
+
+### 产品原则
+
+1. **一个空间，一个世界。** Resident 私人住宅、森林岛屿、海洋度假空间和 Commercial 城市都是独立世界，拥有自己的边界、地形、环境、季节、场景内容、权限和运行状态。
+2. **地图属于世界，不属于平台。** 每个世界可以有自己的局部地图、导航图或地形编辑器；Otherlife 平台不需要一张把所有世界拼接起来的总地图。
+3. **世界通过入口连接。** 用户通过世界链接、好友邀请、收藏、传送门或世界目录进入另一个世界。跨世界访问是会话/场景切换，不是沿全球地图行走到相邻岛屿。
+4. **世界数据永久保存，运行实例按需生成。** 世界定义、地址、建造成果、资产引用、权限和成员关系持久保存；运行实例可按需加载、休眠、恢复和卸载。无人时释放计算资源，不得删除用户世界或内容。
+5. **逻辑独立，基础设施共享。** 每个世界拥有独立的逻辑状态和安全边界，但多个世界可以由共享多租户集群承载，不要求一世界一台物理服务器。
+
+### Resident 与 Commercial
+
+- **Resident** 拥有独立私人世界，可选择 Ocean、Grassland、Forest、Desert、Farmland 等经典景观模板及季节/环境配置，在指定活动和建造区域布置住宅、家具、花园及获授权商品。模板是共享基础资产和生成规则，不是共享的全球地图；用户的世界配置、内容实例、权限和状态必须隔离。
+- **Commercial** 拥有独立商业世界，可按权限自由设计地形、道路、建筑、商店、俱乐部、度假村和活动区域。
+- **Resident 升级 Commercial** 时保留原世界 ID、地址、场景内容、资产实例、成员关系和访问链接；升级改变权限、编辑工具和资源配额，不要求搬迁重建。
+
+### 世界内部的空间层级
+
+世界可按自身需要设置完整互动区、可探索区和纯景观区。三者的面积比例由世界设计者决定，不设平台统一比例。远景可以使用低精度地形、程序化植被、实例化和 LOD；需要真实移动、碰撞、物理和交互的区域才启用相应实时计算。
+
+### 建议的核心对象
+
+- **WorldDefinition**：持久化世界配置、模板/Seed、局部地形、环境/季节、访问地址和权限策略。
+- **WorldContent**：建筑、家具、装饰、商品实例及其持久状态。
+- **WorldRuntimeInstance**：按需创建/休眠/恢复/卸载的运行实例。
+- **WorldMembership**：用户在世界中的成员身份和角色权限。
+- **WorldGateway**：目录解析、访问授权、传送、会话建立和客户端路由。
+
+### 工程验收要求
+
+- 多个世界可在共享集群运行，同时保持数据、权限、对象和通信隔离。
+- 世界可独立加载、休眠、恢复和卸载，且卸载不删除用户数据。
+- 跨世界访问不依赖全球地图坐标或 SL Region 邻接。
+- Resident 升级 Commercial 后保持原 world_id 和原有世界内容。
+- 不得把 SL prim/LI 数量直接当作 Otherlife 世界面积、计算成本或资源配额。
+
+本节为产品与目标架构决策，不代表服务端功能已实现；实现状态必须另以 VERIFIED/PROPOSED/BLOCKED 等标签和可复现测试记录。
+
+
+## Resident 土地改造权与自然环境资源预算（PROPOSED）
+
+Resident 的可使用土地必须提供真实的环境改造权，而不只是家具摆放权。用户可在授权范围内改变地形、植被、道路、水体、建筑和装饰；初始森林、草原、海岸或其他景观是可持续改造的起点。改造结果必须持久化，并在世界休眠、卸载和恢复后保留。
+
+产品与工程必须区分三类空间：
+1. **Editable Land**：用户可按权限编辑地形、植被和建筑。
+2. **Protected Landscape**：受保护或有限编辑的景观区域。
+3. **Background Environment**：不可编辑的视觉背景，可采用 AI 全景图/视频、程序化天空或低成本背景渲染。
+
+环境植被不得简单按每棵树/每株草折算为用户 prim。自动生成植被采用独立 Environment Instances 资源预算；用户创建和管理的对象采用 User World Objects 配额。GPU Instancing、LOD、Impostor 和合并网格用于降低渲染开销，但不代表实例没有 GPU、显存、物理或存储成本。
+
+即使树木通过 GPU Instancing 批量绘制，也必须保留稳定实例 ID 和可编辑数据，使用户能够在权限范围内单独选择、种植、移动、移除和替换植被，并持久化变更。远景只有在不可编辑且不需要真实探索/视差时才可使用全景背景；可改造土地中的近景与中景必须保持真实空间关系。
+
+详细架构约束、权限边界、数据模型和验收要求见 [Otherlife 核心系统架构规范](OTHERLIFE_CORE_ARCHITECTURE_SPEC.md) 第 17 节。
+
+
+### 创作者优先的 Background Environment（PROPOSED）
+
+Otherlife 的定位是用户创造并持续发展的世界，不是平台包办内容。背景全景图/视频必须是用户可创作、导入、替换、移除、保存、版本化和按权限分享的环境资产，而不能成为只能从平台固定模板中选择的封闭背景库。
+
+- 平台可提供默认示例和基础素材，但用户可导入自己制作或合法获得的全景图/360°视频。
+- 用户可使用外部 AI 工具或未来 Otherlife 创作工具生成背景；AI 是可选创作手段，不是唯一渠道或运行依赖。
+- 提供预览、方向/地平线调整、循环区间、播放速度、色调等基础设置；更高级的图层组合和 AI 创作工具分阶段开发。
+- 替换背景不得影响用户可改造土地中的地形、植被、建筑和物品。
+- 环境资产保留作者、来源、许可、版本和共享权限；未来可支持创作者发布与交易。
+- Runtime 通过统一 Environment Asset Package/接口加载资源，不绑定单一 AI 服务商或单一媒体格式。
+
+MVP 优先交付用户上传、预览、调整和自由替换；随后再增加 AI 生成接入、环境编辑器、协作创作和创作者市场。AI 生成内容须通过全景投影、接缝、时间稳定性、循环和性能验证。背景仍是不可交互的视觉层，不可替代真实可编辑土地。
+
+详细产品原则和验收要求见 `OTHERLIFE_CORE_ARCHITECTURE_SPEC.md` 第 17.8–17.9 节。
+
+
+### Otherlife 客户端性能预算与大型世界渲染（PROPOSED）
+
+Otherlife 的世界可以远大于 SL 用户入口所在的小块土地，但世界面积不得线性转化为客户端渲染负担。Viewer 必须按视点与可见性分区加载，使用 LOD/HLOD、视锥剔除、GPU Instancing、远景简化、缓存上限和自适应质量控制。SL 场景与 Otherlife 场景保持独立数据和生命周期，尽可能共用 Viewer 图形基础设施，不把 Otherlife 内容转换为 SL Prim。
+
+性能预算按低/中/高设备分档，并以同一 Viewer 的 SL-only 基线计算 Otherlife 增量开销。首轮暂定目标分别为 30/45/60 FPS；对应增量预算、三角形、Draw Calls、显存、Avatar 和测试口径均以 [Otherlife 客户端性能预算与大型世界渲染规范](OTHERLIFE_CLIENT_PERFORMANCE_BUDGET.md) 为准。所有数字都是待真实设备校准的工程假设，不是当前性能声明或 SLA。
+
+必须建立 Ocean、Forest、Commercial City、Avatar Gathering、Streaming Stress、Long Session 和 Enter/Exit Recovery 基准测试；性能仪表化、按需加载、资源释放和低档回退属于发布前验收项。详细规则见独立性能规范。
+
+
+---
+
+## 补充：Otherlife 的 LSL 兼容运行时（PROPOSED）
+
+Otherlife 的长期规划应包含一个独立的 LSL Compatibility Runtime，使经授权的 SL 脚本内容能够在 Otherlife 世界内运行。此能力属于未来阶段，不属于当前 PC Viewer M0–M4 已实现范围。
+
+### 架构原则
+
+- LSL 在 Otherlife 服务端沙箱中运行，不要求 SL Region 持续在线；SL 原生会话仍由 SL 自身权威管理。
+- Otherlife 原生交互继续采用 Otherlife Interaction API；LSL 兼容层是可选迁移/互操作能力，不把 Otherlife 新内容绑定到 SL。
+- 兼容层至少包含语言/字节码前端、脚本 VM、LSL API 适配层、Otherlife 对象/Avatar/物理/权限适配器、资源治理与兼容测试框架。
+- 不承诺完整兼容。API 逐项标记支持、部分支持、不支持或因安全原因禁用；优先验证互动家具、Sit、动画、菜单、Linkset 和多人姿势。
+- LSL 脚本只看到稳定的局部坐标与单位语义；Otherlife 独立维护世界坐标和显示坐标。空间映射比例不得放大脚本单位、家具尺寸、Avatar 身高或 SitTarget 相对位置。
+- 脚本运行必须有多租户隔离、CPU/内存/事件/网络/对象操作配额、最小权限、审计、暂停和撤销机制；不得访问宿主文件系统、秘密或任意内部服务。
+- 脚本兼容不授予模型、贴图、动画、脚本等资产的跨平台复制或分发权，必须分别验证许可。
+
+### 实施顺序
+
+先盘点 LSL 函数和真实家具脚本样本，再做语言核心 PoC、对象 API PoC、单人家具 PoC、多人 AVsitter 工作流 PoC，最后按需求扩展世界服务 API。所有结果必须可复现，不能将规划写成已实现能力。
+
+此路线与当前 Viewer M0–M4 分离；完整兼容性任务须在后续 Otherlife Runtime 里程碑立项。
