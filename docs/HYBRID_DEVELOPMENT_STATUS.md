@@ -4,7 +4,7 @@
 - **Spec Repo Branch**: `feat/hybrid-viewer-core` (PR #1 `open`)
 - **Last Updated**: 2026-12-07
 - **Viewer Development Branch**: `danggiatri6-spec/sl-hybrid-viewer:hybridworld-dev`
-- **Latest Viewer Input Commit**: `05b32988ca2263a80b152a53e702a0e6bfa86305`
+- **Latest Viewer Input Commit**: `34c0f8a55ec9b422539666b588bfe1f600358168`
 
 ## Current Status Summary
 
@@ -31,5 +31,6 @@ Relevant Viewer commits:
 - Window focus-loss cleanup: `97e9267f5cb66751dd0fbf625bbe86c83d5d6b78`
 - Movement-key mapping: `5ef728e79f803d14084be3a2fcbd3a79dbd3719d`
 - Keyboard interface/type and Space semantics: `3c82b93614bceb409cfe8f0898b6adcade56a0fb`, `05b32988ca2263a80b152a53e702a0e6bfa86305`
+- Pass canonical `KEY` values directly at Viewer call sites: `34c0f8a55ec9b422539666b588bfe1f600358168`
 
 **Evidence boundary:** these are source-level changes only. No local MSBuild compile or post-change GUI test has been performed in this session. The acceptance checklist records the required Windows regression steps; G04–G08 must not be promoted based on source inspection alone.
