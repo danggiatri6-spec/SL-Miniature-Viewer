@@ -1,3 +1,5 @@
+> **后端迁移说明（2026-12-07）：** 本文涉及的账号、世界服务、权限、社交、资产、经济、服务端同步等后端需求，现以 [InRealm 后端仓库](https://github.com/danggiatri6-spec/inrealm) 的 `docs/PRODUCT_BACKEND_REQUIREMENTS.md` 和 `docs/ARCHITECTURE.md` 为唯一维护版本。本文保留 Viewer/产品规划历史上下文；不得在此新增后端实现或重复维护后端契约。
+
 # SL Hybrid World Viewer & Otherlife — 核心规划总纲
 
 > **权威开发基线｜PC 优先｜2026-12-07**
