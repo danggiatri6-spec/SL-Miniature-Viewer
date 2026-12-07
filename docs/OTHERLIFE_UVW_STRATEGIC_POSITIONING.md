@@ -1,3 +1,5 @@
+> **当前范围决策（2026-12-08）：** Otherlife 当前只作为场景内容提供者，不是第二套虚拟世界、账号/社交平台或世界模拟后端。权威范围见 [Otherlife 场景提供者范围决策](docs/OTHERLIFE_SCENE_PROVIDER_SCOPE.md)。本文中与该决策冲突的旧产品定位仅作历史背景，以新范围决策为准。
+
 > **后端迁移说明（2026-12-07）：** 本文涉及的账号、世界服务、权限、社交、资产、经济、服务端同步等后端需求，现以 [InRealm 后端仓库](https://github.com/danggiatri6-spec/inrealm) 的 `docs/PRODUCT_BACKEND_REQUIREMENTS.md` 和 `docs/ARCHITECTURE.md` 为唯一维护版本。本文保留 Viewer/产品规划历史上下文；不得在此新增后端实现或重复维护后端契约。
 
 # Otherlife 与 UVW：产品定位及长期演进关系
