@@ -250,3 +250,17 @@ Viewer/Runtime 不得把 Background Environment 实现为平台封闭、固定�
 - 背景层仍然不可碰撞、不可拾取、不可编辑为几何对象；需要改造的环境内容必须进入真实场景数据模型。
 
 这些是目标架构约束，不代表当前 Viewer 已实现上传、背景编辑、AI 生成或创作者市场。产品要求见 Otherlife 核心系统架构规范第 17.8–17.9 节。
+
+
+## 14. Otherlife 客户端渲染性能预算与分级质量（PROPOSED）
+
+Otherlife 场景不应被塞入 SL Region/Prim 系统，也不能因为世界面积大就要求客户端一次加载整个世界。SL 与 Otherlife 使用独立 Scene Graph、坐标、对象归属和生命周期；渲染层尽可能复用 Viewer 的图形设备、网格/纹理资源、材质和 GPU 提交机制，所有复用点必须通过固定上游源码和运行实验核实。
+
+- 采用近景活动区、中景、远景、不可交互背景四级表现；Editable Land 保留真实几何、视差、碰撞/交互（按权限）和持久化，Background Environment 只能作为视觉层。
+- 世界按空间分区流式加载；优先加载出生点邻近内容，按移动方向预取；远离视点后降级并安全卸载。异步下载、解码和 GPU 上传不得阻塞主渲染线程。
+- 植被采用 GPU Instancing/HLOD/Impostor 等策略时，必须保留稳定实例 ID、选择、权限校验和持久化；批量绘制不是免除资源成本。
+- 性能监控必须把 SL-only 基线与 Otherlife 增量开销分开，分别记录 CPU/GPU 帧时间、可见三角形、Draw Calls、显存、进程内存、Avatar、光源、物理、网络和缓存。
+- 低/中/高设备档位通过 LOD、植被密度、阴影、纹理 mip、视频分辨率、远端 Avatar 更新频率和非必要特效进行自适应降级。
+- 进入/退出里世界必须验证 Otherlife 资源卸载、相机/渲染状态恢复和 SL 原生画面回退。
+
+首轮 30/45/60 FPS 及对应增量三角形、Draw Calls、显存预算均为待测目标，不是当前 Viewer 已达到的性能或 SLA。完整指标、预算表、测试场景与验收方法见 [Otherlife 客户端性能预算与大型世界渲染规范](OTHERLIFE_CLIENT_PERFORMANCE_BUDGET.md)。
