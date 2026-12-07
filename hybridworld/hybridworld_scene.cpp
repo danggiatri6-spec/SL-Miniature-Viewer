@@ -6,6 +6,7 @@
 
 #ifndef HYBRIDWORLD_STANDALONE
 #include "../llviewerprecompiledheaders.h"
+#include "../llagent.h"
 #include "../gltfscenemanager.h"
 #include "../gltf/asset.h"
 #include "../pipeline.h"
@@ -103,6 +104,8 @@ void renderAssetPrimitives(LL::GLTF::Asset& asset, bool convert_y_up_to_z_up, bo
 
     gGL.pushMatrix();
     gGL.loadMatrix(gGLModelView);
+    const LLVector3 origin = gAgent.getPositionAgent();
+    gGL.translatef(origin.mV[VX], origin.mV[VY], origin.mV[VZ]);
     if (convert_y_up_to_z_up)
     {
         // +90 deg around X converts glTF Y-up to SL Z-up

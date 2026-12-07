@@ -165,7 +165,7 @@ index 417c884..214ff18 100644
          LL_INFOS("AgentLocation","Teleport") << "Moving agent into region: handle " << regionp->getHandle()
                                               << " id " << regionp->getRegionID()
 diff --git a/indra/newview/llappviewer.cpp b/indra/newview/llappviewer.cpp
-index eb7578e..048be6e 100644
+index eb7578e..c418007 100644
 --- a/indra/newview/llappviewer.cpp
 +++ b/indra/newview/llappviewer.cpp
 @@ -253,6 +253,7 @@
@@ -184,7 +184,7 @@ index eb7578e..048be6e 100644
      gAgentAvatarp = NULL;
  
      LLNotifications::instance().clear();
-@@ -5641,6 +5643,62 @@ void LLAppViewer::idle()
+@@ -5641,6 +5643,64 @@ void LLAppViewer::idle()
          {
              gObjectList.update(gAgent);
              LL::GLTFSceneManager::instance().update();
@@ -199,8 +199,10 @@ index eb7578e..048be6e 100644
 +                    {
 +                        const std::string scene_path = gSavedSettings.getString("HybridWorldScenePath");
 +                        std::string hw_err;
-+                        const LLVector3 agent_pos = gAgent.getPositionAgent();
-+                        const hybridworld::HWVec3 spawn_pos{ agent_pos.mV[VX], agent_pos.mV[VY], agent_pos.mV[VZ] };
++                        const LLVector3 root_pos = (gAgentAvatarp && gAgentAvatarp->mRoot)
++                            ? gAgentAvatarp->mRoot->getWorldPosition()
++                            : gAgent.getPositionAgent();
++                        const hybridworld::HWVec3 spawn_pos{ root_pos.mV[VX], root_pos.mV[VY], root_pos.mV[VZ] };
 +                        if (hw.enterHybridWorld(scene_path, gAgent.getID().asString(), spawn_pos, hw_err))
 +                        {
 +                            LL_INFOS("HybridWorld") << "Entered HybridWorld mode, scene=" << scene_path << LL_ENDL;
@@ -335,7 +337,7 @@ index 5ab14dc..638d2f1 100644
  }
  
 diff --git a/indra/newview/llvoavatar.cpp b/indra/newview/llvoavatar.cpp
-index 5a2dd7c..4bcadd8 100644
+index 5a2dd7c..eba106a 100644
 --- a/indra/newview/llvoavatar.cpp
 +++ b/indra/newview/llvoavatar.cpp
 @@ -73,6 +73,7 @@
@@ -346,7 +348,7 @@ index 5a2dd7c..4bcadd8 100644
  #include "llphysicsshapebuilderutil.h"
  #include "llquantize.h"
  #include "llrand.h"
-@@ -3018,6 +3019,30 @@ void LLVOAvatar::idleUpdate(LLAgent &agent, const F64 &time)
+@@ -3018,6 +3019,33 @@ void LLVOAvatar::idleUpdate(LLAgent &agent, const F64 &time)
      mLastRootPos = mRoot->getWorldPosition();
      bool detailed_update = updateCharacter(agent);
  
@@ -364,12 +366,15 @@ index 5a2dd7c..4bcadd8 100644
 +            hw.state().updateSLAuthoritativePose(av_id, sl_pose, !isDead());
 +
 +            hybridworld::HWVec3 offset;
-+            if (hybridworld::HybridWorldPresentationAdapter::computePresentationOffset(hw.state(), av_id, offset))
++            if (hybridworld::HybridWorldPresentationAdapter::computePresentationOffset(hw.state(), av_id, offset) &&
++                (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z) > 1e-6f)
 +            {
 +                LLVector3 pres_pos = sl_pos + LLVector3(offset.x, offset.y, offset.z);
 +                mRoot->touch();
 +                mRoot->setWorldPosition(pres_pos);
++                mRoot->updateWorldMatrixChildren();
 +                mLastRootPos = pres_pos;
++                mNeedsSkin = true;
 +            }
 +        }
 +    }
