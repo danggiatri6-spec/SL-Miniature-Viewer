@@ -1,3 +1,5 @@
+> **当前范围决策（2026-12-08）：** Otherlife 只提供场景内容；场景运行、渲染和碰撞执行属于 UVW/Viewer，平台权益和场景引用属于 InRealm。Otherlife 不开发第二套账号、Avatar、社交、库存、经济或世界模拟。请以 [Otherlife 场景提供者范围决策](OTHERLIFE_SCENE_PROVIDER_SCOPE.md) 为当前权威范围；本文冲突的旧段落不再作为开发要求。
+
 > **后端迁移说明（2026-12-07）：** 本文涉及的账号、世界服务、权限、社交、资产、经济、服务端同步等后端需求，现以 [InRealm 后端仓库](https://github.com/danggiatri6-spec/inrealm) 的 `docs/PRODUCT_BACKEND_REQUIREMENTS.md` 和 `docs/ARCHITECTURE.md` 为唯一维护版本。本文保留 Viewer/产品规划历史上下文；不得在此新增后端实现或重复维护后端契约。
 
 # SL Hybrid World Viewer & Otherlife — 核心规划总纲
