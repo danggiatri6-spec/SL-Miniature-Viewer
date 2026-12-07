@@ -151,3 +151,52 @@ The repository also contains `autobuild.xml`, `build.sh`, `indra/newview/CMakeLi
 A clone attempt from this environment failed because DNS/network access to github.com is unavailable. No source checkout was created and no build was attempted. The user's Windows machine and Antigravity workspace are not accessible from this session.
 
 **M0 status: partial.** Source baseline and key call paths have been inspected. Local toolchain inventory, reproducible Windows configure/build, and runtime verification remain blocked until the source worktree is available in an execution environment with the required network and build tools.
+
+
+---
+
+## 11. Current Hybrid Viewer fork audit — Otherlife scene-only scope (2026-12-08)
+
+> Fork inspected: [danggiatri6-spec/sl-hybrid-viewer](https://github.com/danggiatri6-spec/sl-hybrid-viewer), branch `hybridworld-dev`, HEAD `de60d28c3cd2901ede95d6d7cf31c6ca5e4c8fa9`. This is repository-source inspection only; it does not prove a successful local build or runtime test.
+
+### 11.1 Already present in the fork
+
+| Capability | Source evidence | Current assessment |
+|---|---|---|
+| Scene provider abstraction | `hybridworld_interfaces.h`, `IWorldSceneProvider` | Present |
+| Local GLB/glTF load | `hybridworld_scene.cpp:235-308` | Loads a local file path through `LL::GLTF::Asset::load`; no scene-package manifest or remote provider resolution yet |
+| Scene render integration | `pipeline.cpp:4162-4167`, `4251-4259` | Opaque and alpha scene passes are called from the Viewer pipeline |
+| SL world filtering | `pipeline.cpp:2545-2553`, `3671-3678`; `hybridworld_viewer_bridge.cpp` | Several filtering hooks exist; classification and all render paths still require runtime coverage |
+| Avatar presentation offset | `llvoavatar.cpp:3025-3083` | Stores a separate presentation offset and removes the previous offset before sampling SL pose |
+| Input isolation | `llviewerinput.cpp:1310-1337`; `llappviewer.cpp:5583-5615` | Hybrid movement routing and native Agent movement suppression are wired in inspected paths |
+| Mode activation/lifecycle | `llappviewer.cpp:5837-5962` | `HybridWorldEnabled` and `HybridWorldScenePath` settings activate the controller; the idle loop calls `stepFrame` |
+| Teleport/disconnect cleanup | `llagent.cpp:1033-1044`; `llappviewer.cpp:2001` | Explicit exit hooks exist |
+| Local character controller | `hybridworld_character_controller.cpp` | Basic kinematic walk/run/jump/fly and AABB collision implementation exists |
+| Optional multiplayer sync | `hybridworld_sync_client.cpp`, controller and settings | Exists as an optional path; it is not required for the scene-only single-user MVP |
+
+### 11.2 Confirmed gaps against the new scene-provider decision
+
+1. **Scene content contract is still a raw file path.** The current loader accepts a local `.gltf/.glb` file. It does not resolve an Otherlife scene ID, validate a versioned scene manifest, verify package hashes, or resolve dependencies.
+2. **Scene collision is not derived from the loaded scene.** The character controller accepts manually supplied AABB colliders, but the GLTF load path does not extract or bind collision geometry/terrain data. The current default ground-height fallback is not a real scene collision solution.
+3. **Scene provider and runtime are still bundled in one default implementation.** The interface is pluggable, which is good, but the production path currently defaults to `HybridWorldScene` and local file loading. The Otherlife provider should eventually resolve authorized scene packages; UVW/Viewer should own runtime interpretation.
+4. **The current scene is anchored to the SL Agent position.** Rendering translates the scene by `gAgent.getPositionAgent()` in `hybridworld_scene.cpp:346-352` and registered-object rendering at `473-480`. This can be a useful local anchor, but it must be explicit in the scene-origin contract and tested against SL anchor drift/teleport/region transitions.
+5. **Scene alpha/material behavior needs visual verification.** The scene renderer has a separate alpha pass and GLTF shader fallback. Transparency, PBR lighting, shadows, reflections, tone mapping, and depth ordering have not been runtime-verified.
+6. **No scene-only product boundary is enforced by code.** The controller still contains optional sync and scene-owned authoring-object APIs. These can remain as future capabilities, but the first MVP must not require a second account, Avatar, inventory, social service, economy, or world simulation server.
+
+### 11.3 Recommended next implementation slice
+
+Do not start by adding another backend or OpenSim. Keep the current local scene path as the prototype input and complete this vertical slice:
+
+- Use one self-owned or explicitly licensed GLB test scene.
+- Define a small versioned scene manifest (scene ID, version, GLB path/hash, coordinate system, origin/spawn, bounds, collision asset reference, license/source metadata).
+- Load and validate the manifest before loading the GLB; reject path traversal, unsupported schemes, oversized files and hash mismatches.
+- Add a scene-collision asset path and bind its validated collision primitives to `HybridWorldCharacterController`; do not pretend render meshes automatically provide safe collision.
+- Verify the SL anchor remains unchanged while scene movement updates only the scene/presentation transform.
+- Run repeated enter/exit, invalid package, missing dependency, focus loss, teleport and disconnect tests.
+- Keep multiplayer sync disabled for this milestone.
+
+### 11.4 Verification status
+
+- Source-level integration points above were read from the named fork branch and file paths.
+- No Windows configure/build, SL login, visual inspection, GPU validation or real two-account test was performed in this execution.
+- Therefore the existing implementation is **source-present, runtime-unverified**. It must not be reported as a working MVP until the user's Windows build and in-world test evidence is supplied.
