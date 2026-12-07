@@ -27,6 +27,7 @@
 5. [PC 端 M0–M4 连续执行任务](docs/ANTIGRAVITY_TASK_FULL_PC_M0_M4.md) — 当前实际开发任务。
 6. [Otherlife 架构落地与可行性验证任务](docs/ANTIGRAVITY_TASK_OTHERLIFE_ARCHITECTURE.md) — Antigravity 后续审计、接口契约和 PoC 任务。
 7. [源码调查报告](docs/SOURCE_INVESTIGATION.md) — 以实际上游源码为依据的证据记录。
+8. [Otherlife 客户端性能预算与大型世界渲染规范](docs/OTHERLIFE_CLIENT_PERFORMANCE_BUDGET.md) — 低/中/高设备预算、LOD/流式加载、资源监控和性能验收。
 
 ## 核心职责边界
 
