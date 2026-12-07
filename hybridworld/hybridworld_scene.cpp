@@ -187,6 +187,7 @@ void renderAssetPrimitives(LL::GLTF::Asset& asset, bool convert_y_up_to_z_up, bo
     }
 
     gGL.popMatrix();
+    gGL.syncMatrices();
 }
 } // namespace
 
