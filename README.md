@@ -24,6 +24,10 @@
 
 ---
 
+## 后端仓库边界
+
+后端与产品服务的唯一开发仓库为 [InRealm](https://github.com/danggiatri6-spec/inrealm)。此前混写在本仓库规划文档中的账号、世界、权限、社交、资产、经济和实时服务端需求已迁移；本仓库不再实现或维护后端业务。迁移记录见 [INREALM_BACKEND_MIGRATION.md](docs/INREALM_BACKEND_MIGRATION.md)。
+
 ## 核心职责边界
 
 | 能力模块 | 归属系统 | 说明 |
