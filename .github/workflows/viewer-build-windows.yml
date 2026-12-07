@@ -92,7 +92,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sl-hybrid-viewer-win64-setup
-          path: viewer/build-vc170-64/newview/Second_Life_*.exe
+          path: viewer/build-vc170-64/**/Second_Life_*_Setup.exe
           if-no-files-found: error
 
       - name: Upload Build Logs
