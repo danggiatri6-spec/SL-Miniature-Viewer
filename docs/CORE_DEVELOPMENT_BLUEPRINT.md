@@ -122,6 +122,14 @@ Hybrid World 控制器使用明确状态机，例如：
 - 不应擅自拦截或伪造 SL 脚本/网络行为；
 - 进入/退出舱位、断线和传送均有明确恢复逻辑。
 
+### 5.4 私有 4m × 4m 地块与 Agent Anchor（强制产品规则）
+
+每个进入 HybridWorld 的用户，其 SL 原生 Agent 固定驻留在自己所属 Group 的 4m × 4m 私有地块中心。HybridWorld 的 WASD/方向键只驱动独立房间坐标 `(x, y, z, yaw))，并通过 Otherlife WebSocket 同步给同一房间成员；绝不将里世界位移映射为 SL Agent 位移。
+
+因此，A Group 用户即使在里世界行走 100m 或更远，SL 真身仍停留在 A Group 的私有锚点，不会跨入 B Group 地块。用户只有显式点击“退出 HybridWorld”后才恢复 SL 原生移动，并可从锚点按 SL 规则正常走出 A Group 地块。
+
+实现必须覆盖键盘以外的自动驾驶、游戏控制器、外部动作标志、飞行、移动 HUD、Sit/Unsit、Teleport、Region 切换和服务端位置校正；同时维持 SL AgentUpdate/心跳、聊天、好友、外观与资产更新。客户端不能覆盖 SL 服务端权威，也不能阻止服务端或获授权脚本强制移动；发生锚点漂移或会话边界事件时必须安全退出/恢复。该规则是目标架构，当前实现状态以 Viewer 分支代码和验收证据为准。
+
 ### 5.3 普通 SL 用户的体验
 
 普通 Viewer 用户看不到本地 Otherlife 场景，因此大厅应诚实呈现为体验接入空间，而非伪装成真实活动人数。可选用说明牌、演示屏、传送/下载指引和自愿体验入口。Media on a Prim、LSL HTTP 在线牌等均属于 SL 内独立内容，须按 SL 规则实现，不与 Viewer 私有协议混用。

@@ -1,0 +1,4 @@
+﻿upstream_repo=https://github.com/secondlife/viewer.git
+upstream_commit=dafb28b207a4c0f96235a3789f289d5c843025a2
+branch=hybridworld-dev
+local_commit=c6876af7ff818589da06efbe2e2d18b2b83b05fb

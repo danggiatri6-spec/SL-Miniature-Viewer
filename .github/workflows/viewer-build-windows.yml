@@ -1,0 +1,112 @@
+name: SL Hybrid Viewer Full Windows Build (ReleaseOS)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "hybridworld/**"
+      - "patches/**"
+      - ".github/workflows/viewer-build-windows.yml"
+
+jobs:
+  build-viewer-windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      AUTOBUILD_ADDRSIZE: "64"
+      AUTOBUILD_CONFIGURATION: "ReleaseOS"
+      AUTOBUILD_VSVER: "170"
+      AUTOBUILD_INSTALLABLE_CACHE: ${{ github.workspace }}\viewer\.autobuild-installables
+      AUTOBUILD_VARIABLES_FILE: ${{ github.workspace }}\viewer\.build-variables\variables
+      LL_SKIP_REQUIRE_SYSROOT: "1"
+
+    steps:
+      - name: Checkout HybridWorld Spec & Patch Repo
+        uses: actions/checkout@v4
+        with:
+          path: spec
+
+      - name: Checkout Official Second Life Viewer (Pinned Baseline)
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/viewer
+          ref: dafb28b207a4c0f96235a3789f289d5c843025a2
+          path: viewer
+
+      - name: Checkout build-variables
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/build-variables
+          ref: master
+          path: viewer/.build-variables
+
+      - name: Checkout master-message-template
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/master-message-template
+          path: viewer/.master-message-template
+
+      - name: Verify & Apply HybridWorld Patch + Copy Module
+        shell: pwsh
+        run: |
+          python spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cd viewer
+          git apply --ignore-whitespace ..\spec\patches\secondlife-viewer-hybridworld.patch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item -Recurse -Force ..\spec\hybridworld indra\newview\hybridworld
+
+      - name: Cache Autobuild Installables
+        uses: actions/cache@v4
+        with:
+          path: viewer/.autobuild-installables
+          key: windows-64-ReleaseOS-${{ hashFiles('viewer/autobuild.xml') }}
+          restore-keys: |
+            windows-64-ReleaseOS-
+
+      - name: Setup Python 3.11 & Autobuild
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install autobuild & llsd
+        run: pip install autobuild llsd
+
+      - name: Configure Viewer (ReleaseOS)
+        shell: bash
+        run: |
+          cd viewer
+          autobuild configure -c ReleaseOS -- -DENABLE_SIGNING:BOOL=FALSE 2>&1 | tee configure.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Build Viewer (ReleaseOS)
+        shell: bash
+        run: |
+          cd viewer
+          autobuild build -c ReleaseOS --no-configure 2>&1 | tee build.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Upload Viewer Runtime Artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sl-hybrid-viewer-win64-release
+          path: |
+            viewer/build-vc170-64/newview/Release/**
+            !viewer/build-vc170-64/newview/Release/**/*.lib
+            !viewer/build-vc170-64/newview/Release/**/*.exp
+            !viewer/build-vc170-64/newview/Release/**/*.pdb
+            !viewer/build-vc170-64/newview/Release/**/*.ilk
+          if-no-files-found: error
+
+      - name: Upload Build Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viewer-windows-build-logs
+          path: |
+            viewer/configure.log
+            viewer/build.log
+            viewer/build-vc170-64/CMakeFiles/*.log
+          if-no-files-found: ignore

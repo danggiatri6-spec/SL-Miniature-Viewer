@@ -1,0 +1,55 @@
+name: HybridWorld Core & Sync CI
+
+on:
+  push:
+    branches: ["main", "feat/*"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  windows-standalone-and-sync:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Patch Format & File Manifest
+        run: python scripts/verify_patch.py --repo-root .
+
+      - name: Configure C++ Standalone Tests
+        run: cmake -S hybridworld/tests -B build-ci -A x64
+
+      - name: Build C++ Standalone Tests
+        run: cmake --build build-ci --config Release
+
+      - name: Run C++ Unit Tests (CTest)
+        run: ctest --test-dir build-ci -C Release --output-on-failure
+
+      - name: Run C++ Two-Client WebSocket Sync Test
+        run: python services/otherlife_sync/run_cpp_two_client_test.py build-ci/Release/test_cpp_sync_client.exe
+
+      - name: Run Python Two-Client Protocol Test
+        run: python services/otherlife_sync/test_two_clients.py
+
+  verify-upstream-patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SL-Miniature-Viewer
+        uses: actions/checkout@v4
+        with:
+          path: spec
+
+      - name: Checkout Pinned Upstream Viewer Baseline
+        uses: actions/checkout@v4
+        with:
+          repository: secondlife/viewer
+          ref: dafb28b207a4c0f96235a3789f289d5c843025a2
+          path: viewer
+
+      - name: Verify Patch Applies Cleanly on Upstream Baseline
+        run: python3 spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer

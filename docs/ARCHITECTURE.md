@@ -82,6 +82,30 @@ Second Life 的 Mesh 服装、头发、鞋子与饰品通常以附件对象形�
 4. **降级策略**：检测到 SL 连接断开、用户离开锚点会话或本地 Avatar 实例失效时，将对应 Otherlife 表现标记为离线/不可见，并清理其临时状态，避免幽灵角色。
 5. 同一 Region 不代表任意距离的玩家都能收到完整 Avatar 更新；必须实测 SL 可见性和更新范围。
 
+### 4.1 私有地块 Agent 锚定与独立里世界移动（核心安全约束）
+
+HybridWorld 的默认安全模型不是让 SL Agent 跟随里世界角色移动，而是将两者彻底分离：
+
+- **SL Agent Anchor**：进入 HybridWorld 时，记录当前用户在其专属 SL 私有地块（目标尺寸 4m × 4m）中心的 SL 世界坐标与朝向，作为本次会话的固定锚点。进入成功后，原生 SL Agent 保持在该锚点，不参与里世界移动。
+- **HybridWorld Locomotion**：W/A/S/D、方向键、跳跃、奔跑和转向只更新 `HybridWorldCharacterController` 的房间局部 `(x, y, z, yaw)`。该变换只进入里世界表现与 WebSocket 房间同步，不得调用 SL 的 `gAgent.moveAt/moveLeft/moveUp/yaw` 等原生移动接口，也不得写回 SL Agent 权威坐标。
+- **跨租户边界安全**：玩家即使在里世界移动数百米，SL 原生 Agent 仍停留在自己的 A Group 锚点，不会因里世界坐标变化而踏入相邻 B Group 地块。其他租户的安全边界不依赖客户端隐藏物体或碰撞体。
+- **显式退出**：只有用户明确执行“退出 HybridWorld”后，Viewer 才解除 Agent 锚定并恢复 SL 原生移动输入。退出时 Agent 从锚点继续处于 SL 表世界，之后用户可按 SL 正常规则步行离开自己的地块进入 B Group。进入失败、断线和异常清理必须有单独的 fail-safe 恢复路径，不能把故障恢复伪装成正常移动。
+- **锚点快照**：至少记录 Region 身份、全局位置、局部位置与朝向；不能只保存 4m 地块中心的二维坐标。Region 切换、Teleport、Sit/Unsit、Agent Avatar 重建或服务端强制移动都必须检测并定义处理策略。
+- **原生移动源隔离**：不仅拦截键盘，还必须审计并在 HybridWorld Active 时处理鼠标/相机控制、自动驾驶、游戏控制器、外部动作标志、飞行/跳跃、Sit/Unsit、移动 HUD、脚本控制、Teleport 和服务端位置校正。不能允许这些路径把锚点静默改成其他位置。
+- **AgentUpdate 约束**：HybridWorld 不得伪造 SL 网络协议或篡改服务端权威状态。应阻止本地移动控制标志驱动 Agent 位移，并验证正常 AgentUpdate/心跳、聊天、好友、外观和资产更新仍持续工作。客户端锚定不能对抗 SL 服务端或获授权脚本主动施加的传送/强制移动；检测到这种情况时应停止里世界会话并进入明确恢复流程，而不是宣称绝对不可移动。
+- **视觉表现分离**：SL Agent 的锚点位置是会话/网络位置；里世界 Avatar 的显示位置来自 `world_transform`。最终 `presentation_transform` 只能用于渲染表现，不能回写 Agent 或 SL Avatar 的服务端位置。相机、名牌、附件、阴影和拾取必须按各自坐标域验证。
+
+**验收标准**：
+
+1. 进入 HybridWorld 后，SL Agent 在自己的 4m × 4m 私有地块中心稳定驻留。
+2. 连续在里世界移动至少 100m，转向、跳跃、奔跑并与其他客户端同步；SL Agent 的 Region 与全局坐标不因这些操作改变。
+3. 两个相邻 Group Land 的双客户端测试中，A 用户里世界移动不会使 SL Agent 进入 B 用户地块。
+4. 聊天、IM、好友、外观更新和 Viewer 心跳仍正常；SL Agent 不因保持锚定而断线。
+5. 明确点击退出后，原生移动恢复，用户可从 A 地块中心正常步行跨入 B 地块。
+6. 自动驾驶、游戏控制器、移动 HUD、Sit/Unsit、Teleport、断线、Region 切换和服务端强制移动逐项验证；未验证的控制源必须标为不兼容或触发安全退出。
+
+这是目标架构与验收门槛，不代表当前 Viewer 已实现 Agent 锚定。当前代码只具备独立 HybridWorld 角色控制器和部分键盘输入隔离。
+
 ## 5. 动画与同步协议（阶段 4 草案）
 
 ### 5.1 动画分层策略

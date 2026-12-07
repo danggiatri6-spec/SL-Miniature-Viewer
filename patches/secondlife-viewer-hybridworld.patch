@@ -1,0 +1,525 @@
+diff --git a/indra/newview/CMakeLists.txt b/indra/newview/CMakeLists.txt
+index 77291ef..89f1252 100644
+--- a/indra/newview/CMakeLists.txt
++++ b/indra/newview/CMakeLists.txt
+@@ -84,6 +84,16 @@ configure_file(llversioninfovars.h.in llversioninfovars.h @ONLY)
+ 
+ set(viewer_SOURCE_FILES
+     gltfscenemanager.cpp
++    hybridworld/hybridworld_state.cpp
++    hybridworld/hybridworld_render_adapter.cpp
++    hybridworld/hybridworld_scene.cpp
++    hybridworld/hybridworld_presentation_adapter.cpp
++    hybridworld/hybridworld_input_router.cpp
++    hybridworld/hybridworld_character_controller.cpp
++    hybridworld/hybridworld_sync_protocol.cpp
++    hybridworld/hybridworld_sync_client.cpp
++    hybridworld/hybridworld_controller.cpp
++    hybridworld/hybridworld_viewer_bridge.cpp
+     gltf/asset.cpp
+     gltf/accessor.cpp
+     gltf/primitive.cpp
+@@ -772,6 +782,19 @@ set(viewer_HEADER_FILES
+     CMakeLists.txt
+     ViewerInstall.cmake
+     gltfscenemanager.h
++    hybridworld/hybridworld_types.h
++    hybridworld/hybridworld_interfaces.h
++    hybridworld/hybridworld_settings.h
++    hybridworld/hybridworld_state.h
++    hybridworld/hybridworld_render_adapter.h
++    hybridworld/hybridworld_scene.h
++    hybridworld/hybridworld_presentation_adapter.h
++    hybridworld/hybridworld_input_router.h
++    hybridworld/hybridworld_character_controller.h
++    hybridworld/hybridworld_sync_protocol.h
++    hybridworld/hybridworld_sync_client.h
++    hybridworld/hybridworld_controller.h
++    hybridworld/hybridworld_viewer_bridge.h
+     groupchatlistener.h
+     gltf/asset.h
+     gltf/accessor.h
+diff --git a/indra/newview/app_settings/settings.xml b/indra/newview/app_settings/settings.xml
+index 5eccf4d..efc7f8f 100644
+--- a/indra/newview/app_settings/settings.xml
++++ b/indra/newview/app_settings/settings.xml
+@@ -16836,5 +16836,60 @@
+       <key>Value</key>
+       <integer>1</integer>
+     </map>
++    <key>HybridWorldEnabled</key>
++    <map>
++      <key>Comment</key>
++      <string>Enable experimental HybridWorld local scene presentation mode.</string>
++      <key>Persist</key>
++      <integer>0</integer>
++      <key>Type</key>
++      <string>Boolean</string>
++      <key>Value</key>
++      <integer>0</integer>
++    </map>
++    <key>HybridWorldScenePath</key>
++    <map>
++      <key>Comment</key>
++      <string>Path to local glTF/GLB scene file for HybridWorld mode.</string>
++      <key>Persist</key>
++      <integer>1</integer>
++      <key>Type</key>
++      <string>String</string>
++      <key>Value</key>
++      <string></string>
++    </map>
++    <key>HybridWorldSyncEnabled</key>
++    <map>
++      <key>Comment</key>
++      <string>Enable WebSocket pose sync when entering HybridWorld mode.</string>
++      <key>Persist</key>
++      <integer>0</integer>
++      <key>Type</key>
++      <string>Boolean</string>
++      <key>Value</key>
++      <integer>0</integer>
++    </map>
++    <key>HybridWorldSyncHost</key>
++    <map>
++      <key>Comment</key>
++      <string>HybridWorld sync server host.</string>
++      <key>Persist</key>
++      <integer>1</integer>
++      <key>Type</key>
++      <string>String</string>
++      <key>Value</key>
++      <string>127.0.0.1</string>
++    </map>
++    <key>HybridWorldSyncPort</key>
++    <map>
++      <key>Comment</key>
++      <string>HybridWorld sync server port.</string>
++      <key>Persist</key>
++      <integer>1</integer>
++      <key>Type</key>
++      <string>S32</string>
++      <key>Value</key>
++      <integer>8765</integer>
++    </map>
+ </map>
+ </llsd>
+diff --git a/indra/newview/gltfscenemanager.cpp b/indra/newview/gltfscenemanager.cpp
+index ac452b3..f69bc90 100644
+--- a/indra/newview/gltfscenemanager.cpp
++++ b/indra/newview/gltfscenemanager.cpp
+@@ -27,6 +27,7 @@
+ #include "llviewerprecompiledheaders.h"
+ 
+ #include "gltfscenemanager.h"
++#include "hybridworld/hybridworld_viewer_bridge.h"
+ #include "llviewermenufile.h"
+ #include "llappviewer.h"
+ #include "lltinygltfhelper.h"
+@@ -488,6 +489,11 @@ void GLTFSceneManager::update()
+             continue;
+         }
+ 
++        if (!hybridworld::HybridWorldViewerBridge::shouldRenderViewerObject(mObjects[i]))
++        {
++            continue;
++        }
++
+         mObjects[i]->mGLTFAsset->update();
+     }
+ 
+@@ -619,6 +625,11 @@ void GLTFSceneManager::render(U8 variant)
+             continue;
+         }
+ 
++        if (!hybridworld::HybridWorldViewerBridge::shouldRenderViewerObject(mObjects[i]))
++        {
++            continue;
++        }
++
+         Asset* asset = mObjects[i]->mGLTFAsset.get();
+         gGL.pushMatrix();
+ 
+diff --git a/indra/newview/llagent.cpp b/indra/newview/llagent.cpp
+index 417c884..214ff18 100644
+--- a/indra/newview/llagent.cpp
++++ b/indra/newview/llagent.cpp
+@@ -1013,6 +1013,8 @@ void LLAgent::capabilityReceivedCallback(const LLUUID &region_id, LLViewerRegion
+     }
+ }
+ 
++#include "hybridworld/hybridworld_controller.h"
++
+ //-----------------------------------------------------------------------------
+ // setRegion()
+ //-----------------------------------------------------------------------------
+@@ -1021,6 +1023,10 @@ void LLAgent::setRegion(LLViewerRegion *regionp)
+     llassert(regionp);
+     if (mRegionp != regionp)
+     {
++        if (mRegionp)
++        {
++            hybridworld::HybridWorldController::instance().onTeleportOrRegionChange();
++        }
+ 
+         LL_INFOS("AgentLocation","Teleport") << "Moving agent into region: handle " << regionp->getHandle()
+                                              << " id " << regionp->getRegionID()
+diff --git a/indra/newview/llappviewer.cpp b/indra/newview/llappviewer.cpp
+index eb7578e..c418007 100644
+--- a/indra/newview/llappviewer.cpp
++++ b/indra/newview/llappviewer.cpp
+@@ -253,6 +253,7 @@
+ #include "llgroupiconctrl.h"
+ #include "llviewerassetstats.h"
+ #include "gltfscenemanager.h"
++#include "hybridworld/hybridworld_controller.h"
+ 
+ #include "workqueue.h"
+ using namespace LL;
+@@ -1823,6 +1824,7 @@ bool LLAppViewer::cleanup()
+ #endif
+ 
+     //ditch LLVOAvatarSelf instance
++    hybridworld::HybridWorldController::instance().onSLDisconnect();
+     gAgentAvatarp = NULL;
+ 
+     LLNotifications::instance().clear();
+@@ -5641,6 +5643,64 @@ void LLAppViewer::idle()
+         {
+             gObjectList.update(gAgent);
+             LL::GLTFSceneManager::instance().update();
++            if (LLStartUp::getStartupState() >= STATE_STARTED)
++            {
++                static bool sPrevHybridEnabled = false;
++                const bool hybrid_enabled = gSavedSettings.getBOOL("HybridWorldEnabled");
++                auto& hw = hybridworld::HybridWorldController::instance();
++                if (hybrid_enabled && !hw.isActive())
++                {
++                    if (!sPrevHybridEnabled)
++                    {
++                        const std::string scene_path = gSavedSettings.getString("HybridWorldScenePath");
++                        std::string hw_err;
++                        const LLVector3 root_pos = (gAgentAvatarp && gAgentAvatarp->mRoot)
++                            ? gAgentAvatarp->mRoot->getWorldPosition()
++                            : gAgent.getPositionAgent();
++                        const hybridworld::HWVec3 spawn_pos{ root_pos.mV[VX], root_pos.mV[VY], root_pos.mV[VZ] };
++                        if (hw.enterHybridWorld(scene_path, gAgent.getID().asString(), spawn_pos, hw_err))
++                        {
++                            LL_INFOS("HybridWorld") << "Entered HybridWorld mode, scene=" << scene_path << LL_ENDL;
++                            if (gSavedSettings.getBOOL("HybridWorldSyncEnabled"))
++                            {
++                                const std::string sync_host = gSavedSettings.getString("HybridWorldSyncHost");
++                                const S32 sync_port = gSavedSettings.getS32("HybridWorldSyncPort");
++                                if (!hw.startSync(sync_host, static_cast<uint16_t>(sync_port)))
++                                {
++                                    LL_WARNS("HybridWorld") << "Failed to start HybridWorld sync to " << sync_host << ":" << sync_port << LL_ENDL;
++                                }
++                                else
++                                {
++                                    LL_INFOS("HybridWorld") << "Started HybridWorld sync to " << sync_host << ":" << sync_port << LL_ENDL;
++                                }
++                            }
++                        }
++                        else
++                        {
++                            LL_WARNS("HybridWorld") << "Failed to enter HybridWorld mode: " << hw_err << LL_ENDL;
++                            gSavedSettings.setBOOL("HybridWorldEnabled", FALSE);
++                        }
++                    }
++                    else
++                    {
++                        gSavedSettings.setBOOL("HybridWorldEnabled", FALSE);
++                    }
++                }
++                else if (!hybrid_enabled && hw.isActive())
++                {
++                    hw.stopSync();
++                    hw.exitHybridWorld();
++                    LL_INFOS("HybridWorld") << "Exited HybridWorld mode" << LL_ENDL;
++                }
++                sPrevHybridEnabled = hybrid_enabled && hw.isActive();
++            }
++            if (hybridworld::HybridWorldController::instance().isActive())
++            {
++                static LLFrameTimer sHybridFrameTimer;
++                F32 dt = sHybridFrameTimer.getElapsedTimeAndResetF32();
++                if (dt > 0.1f) dt = 0.016f;
++                hybridworld::HybridWorldController::instance().stepFrame(dt, gAgent.getID().asString());
++            }
+         }
+     }
+ 
+diff --git a/indra/newview/lldrawpoolalpha.cpp b/indra/newview/lldrawpoolalpha.cpp
+index 8755120..b0fd55f 100644
+--- a/indra/newview/lldrawpoolalpha.cpp
++++ b/indra/newview/lldrawpoolalpha.cpp
+@@ -43,6 +43,7 @@
+ #include "llviewerobjectlist.h" // For debugging
+ #include "llviewerwindow.h"
+ #include "pipeline.h"
++#include "hybridworld/hybridworld_controller.h"
+ #include "llviewershadermgr.h"
+ #include "llviewerregion.h"
+ #include "lldrawpoolwater.h"
+diff --git a/indra/newview/lldrawpoolpbropaque.cpp b/indra/newview/lldrawpoolpbropaque.cpp
+index 07f8ccb..a2fbfb8 100644
+--- a/indra/newview/lldrawpoolpbropaque.cpp
++++ b/indra/newview/lldrawpoolpbropaque.cpp
+@@ -31,6 +31,7 @@
+ #include "llviewershadermgr.h"
+ #include "pipeline.h"
+ #include "gltfscenemanager.h"
++#include "hybridworld/hybridworld_controller.h"
+ 
+ LLDrawPoolGLTFPBR::LLDrawPoolGLTFPBR(U32 type) :
+     LLRenderPass(type)
+diff --git a/indra/newview/llviewerinput.cpp b/indra/newview/llviewerinput.cpp
+index 5ab14dc..638d2f1 100644
+--- a/indra/newview/llviewerinput.cpp
++++ b/indra/newview/llviewerinput.cpp
+@@ -49,6 +49,7 @@
+ #include "llinitparam.h"
+ #include "llselectmgr.h"
+ #include "llviewercamera.h"
++#include "hybridworld/hybridworld_controller.h"
+ 
+ //
+ // Constants
+@@ -1304,13 +1305,27 @@ bool LLViewerInput::handleKey(KEY translated_key, MASK translated_mask, bool rep
+         mKeyHandledByUI[translated_key] = gViewerWindow->handleKey(translated_key, translated_mask);
+         // mKeyHandledByUI is not what you think ... this indicates whether the UI has handled this keypress yet (any keypress)
+         // NOT whether some UI shortcut wishes to handle the keypress
+-
++        auto& hw = hybridworld::HybridWorldController::instance();
++        if (hw.isActive())
++        {
++            hw.inputRouter().setUIFocusActive(gFocusMgr.getKeyboardFocus() != nullptr);
++            if (!mKeyHandledByUI[translated_key] &&
++                hw.inputRouter().handleMovementKey(static_cast<char>(translated_key), true) == hybridworld::InputRouteResult::HandledByHybridWorld)
++            {
++                return true;
++            }
++        }
+     }
+     return mKeyHandledByUI[translated_key];
+ }
+ 
+ bool LLViewerInput::handleKeyUp(KEY translated_key, MASK translated_mask)
+ {
++    auto& hw = hybridworld::HybridWorldController::instance();
++    if (hw.isActive())
++    {
++        hw.inputRouter().handleMovementKey(static_cast<char>(translated_key), false);
++    }
+     return gViewerWindow->handleKeyUp(translated_key, translated_mask);
+ }
+ 
+diff --git a/indra/newview/llvoavatar.cpp b/indra/newview/llvoavatar.cpp
+index 5a2dd7c..eba106a 100644
+--- a/indra/newview/llvoavatar.cpp
++++ b/indra/newview/llvoavatar.cpp
+@@ -73,6 +73,7 @@
+ #include "llmutelist.h"
+ #include "llmoveview.h"
+ #include "llnotificationsutil.h"
++#include "hybridworld/hybridworld_controller.h"
+ #include "llphysicsshapebuilderutil.h"
+ #include "llquantize.h"
+ #include "llrand.h"
+@@ -3018,6 +3019,33 @@ void LLVOAvatar::idleUpdate(LLAgent &agent, const F64 &time)
+     mLastRootPos = mRoot->getWorldPosition();
+     bool detailed_update = updateCharacter(agent);
+ 
++    {
++        auto& hw = hybridworld::HybridWorldController::instance();
++        if (hw.isActive() && mRoot)
++        {
++            const LLVector3 sl_pos = mRoot->getWorldPosition();
++            const LLQuaternion sl_rot = mRoot->getWorldRotation();
++            hybridworld::HybridTransform sl_pose{
++                {sl_pos.mV[VX], sl_pos.mV[VY], sl_pos.mV[VZ]},
++                {sl_rot.mQ[VX], sl_rot.mQ[VY], sl_rot.mQ[VZ], sl_rot.mQ[VW]}
++            };
++            const std::string av_id = getID().asString();
++            hw.state().updateSLAuthoritativePose(av_id, sl_pose, !isDead());
++
++            hybridworld::HWVec3 offset;
++            if (hybridworld::HybridWorldPresentationAdapter::computePresentationOffset(hw.state(), av_id, offset) &&
++                (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z) > 1e-6f)
++            {
++                LLVector3 pres_pos = sl_pos + LLVector3(offset.x, offset.y, offset.z);
++                mRoot->touch();
++                mRoot->setWorldPosition(pres_pos);
++                mRoot->updateWorldMatrixChildren();
++                mLastRootPos = pres_pos;
++                mNeedsSkin = true;
++            }
++        }
++    }
++
+     static LLUICachedControl<bool> visualizers_in_calls("ShowVoiceVisualizersInCalls", false);
+     bool voice_enabled = (visualizers_in_calls || LLVoiceClient::getInstance()->inProximalChannel()) &&
+                          LLVoiceClient::getInstance()->getVoiceEnabled(mID);
+diff --git a/indra/newview/pipeline.cpp b/indra/newview/pipeline.cpp
+index 0992c71..f1a84bd 100644
+--- a/indra/newview/pipeline.cpp
++++ b/indra/newview/pipeline.cpp
+@@ -63,6 +63,8 @@
+ #include "lldrawpoolwater.h"
+ #include "llface.h"
+ #include "llfeaturemanager.h"
++#include "hybridworld/hybridworld_controller.h"
++#include "hybridworld/hybridworld_viewer_bridge.h"
+ #include "llfloatertelehub.h"
+ #include "llfloaterreg.h"
+ #include "llhudmanager.h"
+@@ -2540,6 +2542,16 @@ void LLPipeline::updateCull(LLCamera& camera, LLCullResult& result)
+             LLSpatialPartition* part = region->getSpatialPartition(i);
+             if (part)
+             {
++                if (hybridworld::HybridWorldController::instance().isActive())
++                {
++                    const auto& hw_settings = hybridworld::HybridWorldController::instance().settings();
++                    if ((hw_settings.hide_sl_terrain && part->mDrawableType == LLPipeline::RENDER_TYPE_TERRAIN) ||
++                        (hw_settings.hide_sl_water && (part->mDrawableType == LLPipeline::RENDER_TYPE_WATER || part->mDrawableType == LLPipeline::RENDER_TYPE_VOIDWATER)) ||
++                        (hw_settings.hide_sl_world_objects && (part->mDrawableType == LLPipeline::RENDER_TYPE_GRASS || part->mDrawableType == LLPipeline::RENDER_TYPE_TREE)))
++                    {
++                        continue;
++                    }
++                }
+                 if (hasRenderType(part->mDrawableType))
+                 {
+                     part->cull(camera);
+@@ -2555,7 +2567,11 @@ void LLPipeline::updateCull(LLCamera& camera, LLCullResult& result)
+         }
+     }
+ 
+-    if (hasRenderType(LLPipeline::RENDER_TYPE_SKY) &&
++    const bool hide_hw_sky = hybridworld::HybridWorldController::instance().isActive() &&
++                             hybridworld::HybridWorldController::instance().settings().hide_sl_sky_geometry;
++
++    if (!hide_hw_sky &&
++        hasRenderType(LLPipeline::RENDER_TYPE_SKY) &&
+         gSky.mVOSkyp.notNull() &&
+         gSky.mVOSkyp->mDrawable.notNull())
+     {
+@@ -2565,7 +2581,8 @@ void LLPipeline::updateCull(LLCamera& camera, LLCullResult& result)
+         stop_glerror();
+     }
+ 
+-    if (hasRenderType(LLPipeline::RENDER_TYPE_WL_SKY) &&
++    if (!hide_hw_sky &&
++        hasRenderType(LLPipeline::RENDER_TYPE_WL_SKY) &&
+         gPipeline.canUseWindLightShaders() &&
+         gSky.mVOWLSkyp.notNull() &&
+         gSky.mVOWLSkyp->mDrawable.notNull())
+@@ -3312,14 +3329,20 @@ void LLPipeline::stateSort(LLDrawable* drawablep, LLCamera& camera)
+ 
+     if (drawablep->isAvatar())
+     { //don't draw avatars beyond render distance or if we don't have a spatial group.
+-        if ((drawablep->getSpatialGroup() == NULL) ||
+-            (drawablep->getSpatialGroup()->mDistance > LLVOAvatar::sRenderDistance))
++        LLVOAvatar* avatarp = (LLVOAvatar*) drawablep->getVObj().get();
++        bool bypass_cull = avatarp &&
++            hybridworld::HybridWorldPresentationAdapter::shouldBypassSLAnchorCulling(
++                hybridworld::HybridWorldController::instance().isActive(),
++                hybridworld::HybridWorldController::instance().state(),
++                avatarp->getID().asString());
++        if (!bypass_cull &&
++            ((drawablep->getSpatialGroup() == NULL) ||
++             (drawablep->getSpatialGroup()->mDistance > LLVOAvatar::sRenderDistance)))
+         {
+             return;
+         }
+ 
+-        LLVOAvatar* avatarp = (LLVOAvatar*) drawablep->getVObj().get();
+-        if (!avatarp->isVisible())
++        if (!avatarp || !avatarp->isVisible())
+         {
+             return;
+         }
+@@ -3648,6 +3671,10 @@ void LLPipeline::postSort(LLCamera &camera)
+             for (LLSpatialGroup::drawmap_elem_t::iterator k = src_vec.begin(); k != src_vec.end(); ++k)
+             {
+                 LLDrawInfo *info = *k;
++                if (!hybridworld::HybridWorldViewerBridge::shouldRenderDrawInfo(group, info))
++                {
++                    continue;
++                }
+ 
+                 sCull->pushDrawInfo(j->first, info);
+                 if (!sShadowRender && !sReflectionRender && !gCubeSnapshot)
+@@ -3677,7 +3704,8 @@ void LLPipeline::postSort(LLCamera &camera)
+                     }
+                 }
+ 
+-                if (hasRenderType(LLDrawPool::POOL_ALPHA))
++                if (hasRenderType(LLDrawPool::POOL_ALPHA) &&
++                    hybridworld::HybridWorldViewerBridge::shouldRenderSpatialGroup(group))
+                 {
+                     sCull->pushAlphaGroup(group);
+                 }
+@@ -4131,6 +4159,14 @@ void LLPipeline::renderGeomDeferred(LLCamera& camera, bool do_occlusion)
+         gGL.matrixMode(LLRender::MM_MODELVIEW);
+         gGL.loadMatrix(gGLModelView);
+ 
++        if (hybridworld::HybridWorldController::instance().isActive())
++        {
++            LLVertexBuffer::unbind();
++            hybridworld::HybridWorldController::instance().scene().renderOpaque();
++            LLVertexBuffer::unbind();
++            stop_glerror();
++        }
++
+         gGL.setColorMask(true, false);
+ 
+     } // Tracy ZoneScoped
+@@ -4211,6 +4247,17 @@ void LLPipeline::renderGeomPostDeferred(LLCamera& camera)
+         { // do atmospherics against depth buffer before rendering alpha
+             doAtmospherics();
+             done_atmospherics = true;
++            if (!LLPipeline::sRenderingHUDs && !gCubeSnapshot &&
++                hybridworld::HybridWorldController::instance().isActive())
++            {
++                gGLLastMatrix = NULL;
++                gGL.matrixMode(LLRender::MM_MODELVIEW);
++                gGL.loadMatrix(gGLModelView);
++                LLVertexBuffer::unbind();
++                hybridworld::HybridWorldController::instance().scene().renderAlpha();
++                LLVertexBuffer::unbind();
++                stop_glerror();
++            }
+         }
+ 
+         if (cur_type >= water_haze_pass && !done_water_haze)
+@@ -6617,6 +6664,18 @@ LLViewerObject* LLPipeline::lineSegmentIntersectInWorld(const LLVector4a& start,
+ 
+         for (U32 j = 0; j < LLViewerRegion::NUM_PARTITIONS; j++)
+         {
++            if (hybridworld::HybridWorldController::instance().isActive())
++            {
++                const auto& hw_settings = hybridworld::HybridWorldController::instance().settings();
++                if ((hw_settings.hide_sl_terrain && j == LLViewerRegion::PARTITION_TERRAIN) ||
++                    (hw_settings.hide_sl_world_objects &&
++                     (j == LLViewerRegion::PARTITION_VOLUME ||
++                      j == LLViewerRegion::PARTITION_TREE ||
++                      j == LLViewerRegion::PARTITION_GRASS)))
++                {
++                    continue;
++                }
++            }
+             if ((j == LLViewerRegion::PARTITION_VOLUME) ||
+                 (j == LLViewerRegion::PARTITION_BRIDGE) ||
+                 (j == LLViewerRegion::PARTITION_AVATAR) || // for attachments
+@@ -6629,6 +6688,11 @@ LLViewerObject* LLPipeline::lineSegmentIntersectInWorld(const LLVector4a& start,
+                 if (part && hasRenderType(part->mDrawableType))
+                 {
+                     LLDrawable* hit = part->lineSegmentIntersect(start, local_end, pick_transparent, pick_rigged, pick_unselectable, pick_reflection_probe, face_hit, &position, tex_coord, normal, tangent);
++                    if (hit && hybridworld::HybridWorldController::instance().isActive() &&
++                        !hybridworld::HybridWorldViewerBridge::shouldRenderViewerObject(hit->getVObj()))
++                    {
++                        hit = NULL;
++                    }
+                     if (hit)
+                     {
+                         drawable = hit;

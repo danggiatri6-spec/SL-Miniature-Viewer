@@ -1,0 +1,2196 @@
+﻿ï»¿2026-12-06T18:53:23.3486846Z Current runner version: '2.338.2'
+2026-12-06T18:53:23.3512157Z ##[group]Runner Image Provisioner
+2026-12-06T18:53:23.3512959Z Hosted Compute Agent
+2026-12-06T18:53:23.3513494Z Version: 20261111.635
+2026-12-06T18:53:23.3514060Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T18:53:23.3514715Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T18:53:23.3515355Z Worker ID: {edb76ad5-7d62-43ae-a73f-0f4242ae2de7}
+2026-12-06T18:53:23.3515988Z Region: westus
+2026-12-06T18:53:23.3516507Z Cloud: Azure
+2026-12-06T18:53:23.3517045Z ##[endgroup]
+2026-12-06T18:53:23.3518383Z ##[group]Operating System
+2026-12-06T18:53:23.3518989Z Microsoft Windows Server 2022
+2026-12-06T18:53:23.3519530Z 10.0.20348
+2026-12-06T18:53:23.3520028Z Datacenter
+2026-12-06T18:53:23.3520486Z ##[endgroup]
+2026-12-06T18:53:23.3520965Z ##[group]Runner Image
+2026-12-06T18:53:23.3521484Z Image: windows-2022
+2026-12-06T18:53:23.3521975Z Version: 20261129.381.1
+2026-12-06T18:53:23.3523385Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-06T18:53:23.3524883Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-06T18:53:23.3525797Z ##[endgroup]
+2026-12-06T18:53:23.3526898Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T18:53:23.3528864Z Contents: read
+2026-12-06T18:53:23.3529489Z Metadata: read
+2026-12-06T18:53:23.3530113Z Packages: read
+2026-12-06T18:53:23.3530643Z ##[endgroup]
+2026-12-06T18:53:23.3532751Z Secret source: Actions
+2026-12-06T18:53:23.3533601Z Cache mode: write
+2026-12-06T18:53:23.3534272Z Prepare workflow directory
+2026-12-06T18:53:23.4094297Z Prepare all required actions
+2026-12-06T18:53:23.4162798Z Getting action download info
+2026-12-06T18:53:23.8030627Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T18:53:23.9199811Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-06T18:53:24.0555968Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T18:53:24.1887248Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T18:53:24.5622902Z Complete job name: build-viewer-windows
+2026-12-06T18:53:24.7319117Z ##[group]Run actions/checkout@v4
+2026-12-06T18:53:24.7320515Z with:
+2026-12-06T18:53:24.7321227Z   path: spec
+2026-12-06T18:53:24.7322107Z   repository: danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:53:24.7329132Z   token: ***
+2026-12-06T18:53:24.7329890Z   ssh-strict: true
+2026-12-06T18:53:24.7330644Z   ssh-user: git
+2026-12-06T18:53:24.7331416Z   persist-credentials: true
+2026-12-06T18:53:24.7332274Z   clean: true
+2026-12-06T18:53:24.7333081Z   sparse-checkout-cone-mode: true
+2026-12-06T18:53:24.7334060Z   fetch-depth: 1
+2026-12-06T18:53:24.7334805Z   fetch-tags: false
+2026-12-06T18:53:24.7335560Z   show-progress: true
+2026-12-06T18:53:24.7336327Z   lfs: false
+2026-12-06T18:53:24.7337075Z   submodules: false
+2026-12-06T18:53:24.7337840Z   set-safe-directory: true
+2026-12-06T18:53:24.7338729Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:53:24.7339850Z env:
+2026-12-06T18:53:24.7340555Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:24.7341464Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:24.7342398Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:24.7343881Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:24.7346171Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:24.7347810Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:24.7348652Z ##[endgroup]
+2026-12-06T18:53:24.8796629Z Syncing repository: danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:53:24.8800099Z ##[group]Getting Git version info
+2026-12-06T18:53:24.8801851Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec'
+2026-12-06T18:53:24.9675375Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:53:25.2726306Z git version 2.56.1.windows.1
+2026-12-06T18:53:25.2766019Z ##[endgroup]
+2026-12-06T18:53:25.2783648Z Temporarily overriding HOME='D:\a\_temp\fb864148-5880-4483-a74d-6604b8aab104' before making global git config changes
+2026-12-06T18:53:25.2795073Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:53:25.2798839Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec
+2026-12-06T18:53:25.3401246Z ##[group]Initializing the repository
+2026-12-06T18:53:25.3410465Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec
+2026-12-06T18:53:25.4137539Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/spec/.git/
+2026-12-06T18:53:25.4180249Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:53:25.4851668Z ##[endgroup]
+2026-12-06T18:53:25.4853033Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:53:25.4854405Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:53:25.5127211Z ##[endgroup]
+2026-12-06T18:53:25.5128520Z ##[group]Setting up auth
+2026-12-06T18:53:25.5140284Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:53:25.5423127Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:53:26.8365061Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:53:26.8648510Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:53:27.2935639Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:53:27.3238530Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:53:27.7798832Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:53:27.8104345Z ##[endgroup]
+2026-12-06T18:53:27.8104944Z ##[group]Fetching the repository
+2026-12-06T18:53:27.8117328Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +920d6a3e2373a647bb1a600cd9652f4adb7eb04e:refs/remotes/pull/1/merge
+2026-12-06T18:53:28.8370918Z From https://github.com/danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:53:28.8372092Z  * [new ref]         920d6a3e2373a647bb1a600cd9652f4adb7eb04e -> pull/1/merge
+2026-12-06T18:53:28.8398690Z ##[endgroup]
+2026-12-06T18:53:28.8399383Z ##[group]Determining the checkout info
+2026-12-06T18:53:28.8401976Z ##[endgroup]
+2026-12-06T18:53:28.8411098Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:53:28.8853327Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:53:28.9141379Z ##[group]Checking out the ref
+2026-12-06T18:53:28.9149743Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/1/merge
+2026-12-06T18:53:28.9763201Z Note: switching to 'refs/remotes/pull/1/merge'.
+2026-12-06T18:53:28.9763743Z 
+2026-12-06T18:53:28.9764120Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T18:53:28.9764912Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T18:53:28.9766376Z state without impacting any branches by switching back to a branch.
+2026-12-06T18:53:28.9766686Z 
+2026-12-06T18:53:28.9766889Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T18:53:28.9767979Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T18:53:28.9768317Z 
+2026-12-06T18:53:28.9768437Z   git switch -c <new-branch-name>
+2026-12-06T18:53:28.9768625Z 
+2026-12-06T18:53:28.9768725Z Or undo this operation with:
+2026-12-06T18:53:28.9768927Z 
+2026-12-06T18:53:28.9769017Z   git switch -
+2026-12-06T18:53:28.9769146Z 
+2026-12-06T18:53:28.9769364Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T18:53:28.9769671Z 
+2026-12-06T18:53:28.9770043Z HEAD is now at 920d6a3 Merge d31240182d5340ee929cdd195b16bf83e3020883 into a859cfe5f399cac6aec4bb836ad1dd25dcd1d234
+2026-12-06T18:53:28.9854365Z ##[endgroup]
+2026-12-06T18:53:29.0260629Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:53:29.0520215Z 920d6a3e2373a647bb1a600cd9652f4adb7eb04e
+2026-12-06T18:53:29.0920946Z ##[group]Run actions/checkout@v4
+2026-12-06T18:53:29.0921267Z with:
+2026-12-06T18:53:29.0921470Z   repository: secondlife/viewer
+2026-12-06T18:53:29.0921744Z   ref: dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:53:29.0922017Z   path: viewer
+2026-12-06T18:53:29.0924250Z   token: ***
+2026-12-06T18:53:29.0924442Z   ssh-strict: true
+2026-12-06T18:53:29.0924634Z   ssh-user: git
+2026-12-06T18:53:29.0924829Z   persist-credentials: true
+2026-12-06T18:53:29.0925042Z   clean: true
+2026-12-06T18:53:29.0925239Z   sparse-checkout-cone-mode: true
+2026-12-06T18:53:29.0925479Z   fetch-depth: 1
+2026-12-06T18:53:29.0925668Z   fetch-tags: false
+2026-12-06T18:53:29.0925861Z   show-progress: true
+2026-12-06T18:53:29.0926052Z   lfs: false
+2026-12-06T18:53:29.0926229Z   submodules: false
+2026-12-06T18:53:29.0926423Z   set-safe-directory: true
+2026-12-06T18:53:29.0926654Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:53:29.0926911Z env:
+2026-12-06T18:53:29.0927184Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:29.0927432Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:29.0927675Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:29.0928110Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:29.0928804Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:29.0929276Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:29.0929492Z ##[endgroup]
+2026-12-06T18:53:29.1930175Z Syncing repository: secondlife/viewer
+2026-12-06T18:53:29.1938541Z ##[group]Getting Git version info
+2026-12-06T18:53:29.1939515Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer'
+2026-12-06T18:53:29.2772308Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:53:29.3038788Z git version 2.56.1.windows.1
+2026-12-06T18:53:29.3076731Z ##[endgroup]
+2026-12-06T18:53:29.3091573Z Temporarily overriding HOME='D:\a\_temp\5105fb4c-db0e-49f6-bd3a-87372faf0068' before making global git config changes
+2026-12-06T18:53:29.3092655Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:53:29.3102437Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer
+2026-12-06T18:53:29.3376180Z ##[group]Initializing the repository
+2026-12-06T18:53:29.3384378Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer
+2026-12-06T18:53:29.3700540Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/.git/
+2026-12-06T18:53:29.3731828Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/secondlife/viewer
+2026-12-06T18:53:29.4015710Z ##[endgroup]
+2026-12-06T18:53:29.4016117Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:53:29.4024456Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:53:29.4297945Z ##[endgroup]
+2026-12-06T18:53:29.4298307Z ##[group]Setting up auth
+2026-12-06T18:53:29.4309996Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:53:29.4589337Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:53:29.9242390Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:53:29.9519500Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:53:30.4062332Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:53:30.4346740Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:53:30.8740009Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:53:30.9023784Z ##[endgroup]
+2026-12-06T18:53:30.9024190Z ##[group]Fetching the repository
+2026-12-06T18:53:30.9035468Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:53:32.3035323Z From https://github.com/secondlife/viewer
+2026-12-06T18:53:32.3036055Z  * branch            dafb28b207a4c0f96235a3789f289d5c843025a2 -> FETCH_HEAD
+2026-12-06T18:53:32.3062870Z ##[endgroup]
+2026-12-06T18:53:32.3063329Z ##[group]Determining the checkout info
+2026-12-06T18:53:32.3065769Z ##[endgroup]
+2026-12-06T18:53:32.3075349Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:53:32.3382813Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:53:32.3658109Z ##[group]Checking out the ref
+2026-12-06T18:53:32.3666520Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:53:33.4014844Z Updating files:  47% (4458/9447)
+2026-12-06T18:53:33.4176957Z Updating files:  48% (4535/9447)
+2026-12-06T18:53:33.4351846Z Updating files:  49% (4630/9447)
+2026-12-06T18:53:33.4526784Z Updating files:  50% (4724/9447)
+2026-12-06T18:53:33.4667192Z Updating files:  51% (4818/9447)
+2026-12-06T18:53:33.4823151Z Updating files:  52% (4913/9447)
+2026-12-06T18:53:33.4983007Z Updating files:  53% (5007/9447)
+2026-12-06T18:53:33.5160828Z Updating files:  54% (5102/9447)
+2026-12-06T18:53:33.5322240Z Updating files:  55% (5196/9447)
+2026-12-06T18:53:33.5475337Z Updating files:  56% (5291/9447)
+2026-12-06T18:53:33.5648139Z Updating files:  57% (5385/9447)
+2026-12-06T18:53:33.5812452Z Updating files:  58% (5480/9447)
+2026-12-06T18:53:33.5977257Z Updating files:  59% (5574/9447)
+2026-12-06T18:53:33.6133197Z Updating files:  60% (5669/9447)
+2026-12-06T18:53:33.6290893Z Updating files:  61% (5763/9447)
+2026-12-06T18:53:33.6433592Z Updating files:  62% (5858/9447)
+2026-12-06T18:53:33.6583724Z Updating files:  63% (5952/9447)
+2026-12-06T18:53:33.6758799Z Updating files:  64% (6047/9447)
+2026-12-06T18:53:33.6909832Z Updating files:  65% (6141/9447)
+2026-12-06T18:53:33.7045295Z Updating files:  66% (6236/9447)
+2026-12-06T18:53:33.7188404Z Updating files:  67% (6330/9447)
+2026-12-06T18:53:33.7343307Z Updating files:  68% (6424/9447)
+2026-12-06T18:53:33.7490518Z Updating files:  69% (6519/9447)
+2026-12-06T18:53:33.7643235Z Updating files:  70% (6613/9447)
+2026-12-06T18:53:33.7808865Z Updating files:  71% (6708/9447)
+2026-12-06T18:53:33.7957228Z Updating files:  72% (6802/9447)
+2026-12-06T18:53:33.8122475Z Updating files:  73% (6897/9447)
+2026-12-06T18:53:33.8271263Z Updating files:  74% (6991/9447)
+2026-12-06T18:53:33.8405792Z Updating files:  75% (7086/9447)
+2026-12-06T18:53:33.8559179Z Updating files:  76% (7180/9447)
+2026-12-06T18:53:33.8721211Z Updating files:  77% (7275/9447)
+2026-12-06T18:53:33.8900820Z Updating files:  78% (7369/9447)
+2026-12-06T18:53:33.9049941Z Updating files:  79% (7464/9447)
+2026-12-06T18:53:33.9199015Z Updating files:  80% (7558/9447)
+2026-12-06T18:53:33.9347121Z Updating files:  81% (7653/9447)
+2026-12-06T18:53:33.9502403Z Updating files:  82% (7747/9447)
+2026-12-06T18:53:33.9652251Z Updating files:  83% (7842/9447)
+2026-12-06T18:53:33.9795224Z Updating files:  84% (7936/9447)
+2026-12-06T18:53:33.9943410Z Updating files:  85% (8030/9447)
+2026-12-06T18:53:34.0101821Z Updating files:  86% (8125/9447)
+2026-12-06T18:53:34.0256877Z Updating files:  87% (8219/9447)
+2026-12-06T18:53:34.0395316Z Updating files:  88% (8314/9447)
+2026-12-06T18:53:34.0548099Z Updating files:  89% (8408/9447)
+2026-12-06T18:53:34.0709109Z Updating files:  90% (8503/9447)
+2026-12-06T18:53:34.0862769Z Updating files:  91% (8597/9447)
+2026-12-06T18:53:34.1011617Z Updating files:  92% (8692/9447)
+2026-12-06T18:53:34.1155507Z Updating files:  93% (8786/9447)
+2026-12-06T18:53:34.1310347Z Updating files:  94% (8881/9447)
+2026-12-06T18:53:34.1469991Z Updating files:  95% (8975/9447)
+2026-12-06T18:53:34.1614169Z Updating files:  96% (9070/9447)
+2026-12-06T18:53:34.1762004Z Updating files:  97% (9164/9447)
+2026-12-06T18:53:34.1908292Z Updating files:  98% (9259/9447)
+2026-12-06T18:53:34.2115595Z Updating files:  99% (9353/9447)
+2026-12-06T18:53:34.2116371Z Updating files: 100% (9447/9447)
+2026-12-06T18:53:34.2116825Z Updating files: 100% (9447/9447), done.
+2026-12-06T18:53:34.2285009Z Note: switching to 'dafb28b207a4c0f96235a3789f289d5c843025a2'.
+2026-12-06T18:53:34.2285313Z 
+2026-12-06T18:53:34.2285524Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T18:53:34.2286033Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T18:53:34.2286484Z state without impacting any branches by switching back to a branch.
+2026-12-06T18:53:34.2286753Z 
+2026-12-06T18:53:34.2286927Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T18:53:34.2287350Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T18:53:34.2287601Z 
+2026-12-06T18:53:34.2287702Z   git switch -c <new-branch-name>
+2026-12-06T18:53:34.2287863Z 
+2026-12-06T18:53:34.2287959Z Or undo this operation with:
+2026-12-06T18:53:34.2288102Z 
+2026-12-06T18:53:34.2288178Z   git switch -
+2026-12-06T18:53:34.2288285Z 
+2026-12-06T18:53:34.2288490Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T18:53:34.2288793Z 
+2026-12-06T18:53:34.2289041Z HEAD is now at dafb28b Add per-axis response curve option to Game Control preferences (#6792)
+2026-12-06T18:53:34.2357370Z ##[endgroup]
+2026-12-06T18:53:34.2689689Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:53:34.2934359Z dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:53:34.3253025Z ##[group]Run actions/checkout@v4
+2026-12-06T18:53:34.3253336Z with:
+2026-12-06T18:53:34.3253551Z   repository: secondlife/build-variables
+2026-12-06T18:53:34.3253818Z   ref: master
+2026-12-06T18:53:34.3254015Z   path: viewer/.build-variables
+2026-12-06T18:53:34.3256329Z   token: ***
+2026-12-06T18:53:34.3256526Z   ssh-strict: true
+2026-12-06T18:53:34.3256724Z   ssh-user: git
+2026-12-06T18:53:34.3257172Z   persist-credentials: true
+2026-12-06T18:53:34.3257604Z   clean: true
+2026-12-06T18:53:34.3257813Z   sparse-checkout-cone-mode: true
+2026-12-06T18:53:34.3258059Z   fetch-depth: 1
+2026-12-06T18:53:34.3258246Z   fetch-tags: false
+2026-12-06T18:53:34.3258444Z   show-progress: true
+2026-12-06T18:53:34.3258635Z   lfs: false
+2026-12-06T18:53:34.3259574Z   submodules: false
+2026-12-06T18:53:34.3259786Z   set-safe-directory: true
+2026-12-06T18:53:34.3260025Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:53:34.3260266Z env:
+2026-12-06T18:53:34.3260462Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:34.3260691Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:34.3260946Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:34.3261390Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:34.3262100Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:34.3262583Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:34.3262807Z ##[endgroup]
+2026-12-06T18:53:34.4368721Z Syncing repository: secondlife/build-variables
+2026-12-06T18:53:34.4376281Z ##[group]Getting Git version info
+2026-12-06T18:53:34.4377141Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables'
+2026-12-06T18:53:34.5204728Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:53:34.5475463Z git version 2.56.1.windows.1
+2026-12-06T18:53:34.5511198Z ##[endgroup]
+2026-12-06T18:53:34.5526229Z Temporarily overriding HOME='D:\a\_temp\8a3e16f0-93c6-4b3e-b1c8-7e7c047266d4' before making global git config changes
+2026-12-06T18:53:34.5527110Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:53:34.5536441Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables
+2026-12-06T18:53:34.5821959Z ##[group]Initializing the repository
+2026-12-06T18:53:34.5830690Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables
+2026-12-06T18:53:34.6170697Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/.build-variables/.git/
+2026-12-06T18:53:34.6208682Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/secondlife/build-variables
+2026-12-06T18:53:34.6505252Z ##[endgroup]
+2026-12-06T18:53:34.6505677Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:53:34.6514569Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:53:34.6791955Z ##[endgroup]
+2026-12-06T18:53:34.6792503Z ##[group]Setting up auth
+2026-12-06T18:53:34.6804131Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:53:34.7091496Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:53:35.2157504Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:53:35.2438905Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:53:35.6847678Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:53:35.7130775Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:53:36.2007471Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:53:36.2286315Z ##[endgroup]
+2026-12-06T18:53:36.2287273Z ##[group]Fetching the repository
+2026-12-06T18:53:36.2299432Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/master*:refs/remotes/origin/master* +refs/tags/master*:refs/tags/master*
+2026-12-06T18:53:36.6983478Z From https://github.com/secondlife/build-variables
+2026-12-06T18:53:36.6984930Z  * [new branch]      master     -> origin/master
+2026-12-06T18:53:36.7010361Z ##[endgroup]
+2026-12-06T18:53:36.7011007Z ##[group]Determining the checkout info
+2026-12-06T18:53:36.7021592Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/master
+2026-12-06T18:53:36.7366542Z   origin/master
+2026-12-06T18:53:36.7390456Z ##[endgroup]
+2026-12-06T18:53:36.7400051Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:53:36.7708194Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:53:36.7996323Z ##[group]Checking out the ref
+2026-12-06T18:53:36.8006077Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B master refs/remotes/origin/master
+2026-12-06T18:53:36.8445872Z Reset branch 'master'
+2026-12-06T18:53:36.8459601Z branch 'master' set up to track 'origin/master'.
+2026-12-06T18:53:36.8491198Z ##[endgroup]
+2026-12-06T18:53:36.8809318Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:53:36.9073278Z f8fad0dbbf6c821e1ae6e254e1ed203e93815a94
+2026-12-06T18:53:36.9380621Z ##[group]Run actions/checkout@v4
+2026-12-06T18:53:36.9380938Z with:
+2026-12-06T18:53:36.9381177Z   repository: secondlife/master-message-template
+2026-12-06T18:53:36.9381503Z   path: viewer/.master-message-template
+2026-12-06T18:53:36.9383790Z   token: ***
+2026-12-06T18:53:36.9383984Z   ssh-strict: true
+2026-12-06T18:53:36.9384172Z   ssh-user: git
+2026-12-06T18:53:36.9384365Z   persist-credentials: true
+2026-12-06T18:53:36.9384585Z   clean: true
+2026-12-06T18:53:36.9384784Z   sparse-checkout-cone-mode: true
+2026-12-06T18:53:36.9385023Z   fetch-depth: 1
+2026-12-06T18:53:36.9385204Z   fetch-tags: false
+2026-12-06T18:53:36.9385393Z   show-progress: true
+2026-12-06T18:53:36.9385590Z   lfs: false
+2026-12-06T18:53:36.9385760Z   submodules: false
+2026-12-06T18:53:36.9385951Z   set-safe-directory: true
+2026-12-06T18:53:36.9386209Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:53:36.9386435Z env:
+2026-12-06T18:53:36.9386601Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:36.9386849Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:36.9387092Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:36.9387526Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:36.9388220Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:36.9388703Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:36.9388917Z ##[endgroup]
+2026-12-06T18:53:37.0443945Z Syncing repository: secondlife/master-message-template
+2026-12-06T18:53:37.0452283Z ##[group]Getting Git version info
+2026-12-06T18:53:37.0453070Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template'
+2026-12-06T18:53:37.1335994Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:53:37.1719188Z git version 2.56.1.windows.1
+2026-12-06T18:53:37.1767949Z ##[endgroup]
+2026-12-06T18:53:37.1789806Z Temporarily overriding HOME='D:\a\_temp\245be9a4-c3f3-4ea9-8966-7186c49e2a4d' before making global git config changes
+2026-12-06T18:53:37.1790581Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:53:37.1804847Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template
+2026-12-06T18:53:37.2096664Z ##[group]Initializing the repository
+2026-12-06T18:53:37.2105263Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template
+2026-12-06T18:53:37.2414676Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/.master-message-template/.git/
+2026-12-06T18:53:37.2446524Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/secondlife/master-message-template
+2026-12-06T18:53:37.2726286Z ##[endgroup]
+2026-12-06T18:53:37.2726955Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:53:37.2735312Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:53:37.3001406Z ##[endgroup]
+2026-12-06T18:53:37.3001761Z ##[group]Setting up auth
+2026-12-06T18:53:37.3013306Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:53:37.3288936Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:53:37.7964489Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:53:37.8240433Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:53:38.2660139Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:53:38.2943281Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:53:38.7490156Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:53:38.7772638Z ##[endgroup]
+2026-12-06T18:53:38.7773060Z ##[group]Determining the default branch
+2026-12-06T18:53:38.7776835Z Retrieving the default branch name
+2026-12-06T18:53:39.1464044Z Default branch 'master'
+2026-12-06T18:53:39.1464901Z ##[endgroup]
+2026-12-06T18:53:39.1465524Z ##[group]Fetching the repository
+2026-12-06T18:53:39.1479833Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/master:refs/remotes/origin/master
+2026-12-06T18:53:39.6617654Z From https://github.com/secondlife/master-message-template
+2026-12-06T18:53:39.6618343Z  * [new branch]      master     -> origin/master
+2026-12-06T18:53:39.6643641Z ##[endgroup]
+2026-12-06T18:53:39.6644016Z ##[group]Determining the checkout info
+2026-12-06T18:53:39.6646303Z ##[endgroup]
+2026-12-06T18:53:39.6655098Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:53:39.6965241Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:53:39.7243050Z ##[group]Checking out the ref
+2026-12-06T18:53:39.7251349Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B master refs/remotes/origin/master
+2026-12-06T18:53:39.7636541Z Reset branch 'master'
+2026-12-06T18:53:39.7650340Z branch 'master' set up to track 'origin/master'.
+2026-12-06T18:53:39.7679455Z ##[endgroup]
+2026-12-06T18:53:39.7981091Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:53:39.8236450Z 9e1954e67f9ff99e0a6335457cda92a9f84a02a1
+2026-12-06T18:53:39.8528844Z ##[group]Run python spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer
+2026-12-06T18:53:39.8529576Z [36;1mpython spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer[0m
+2026-12-06T18:53:39.8530070Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T18:53:39.8530370Z [36;1mcd viewer[0m
+2026-12-06T18:53:39.8530756Z [36;1mgit apply --ignore-whitespace ..\spec\patches\secondlife-viewer-hybridworld.patch[0m
+2026-12-06T18:53:39.8531246Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T18:53:39.8531690Z [36;1mCopy-Item -Recurse -Force ..\spec\hybridworld indra\newview\hybridworld[0m
+2026-12-06T18:53:39.8699070Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T18:53:39.8699519Z env:
+2026-12-06T18:53:39.8699971Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:39.8700260Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:39.8700572Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:39.8701241Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:39.8702134Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:39.8702728Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:39.8703003Z ##[endgroup]
+2026-12-06T18:53:40.9867620Z Verified BOM-free patch and 23 referenced hybridworld files.
+2026-12-06T18:53:40.9868107Z Verified git apply --check passed cleanly on viewer-dir.
+2026-12-06T18:53:41.2869269Z ##[group]Run actions/cache@v4
+2026-12-06T18:53:41.2869585Z with:
+2026-12-06T18:53:41.2869795Z   path: viewer/.autobuild-installables
+2026-12-06T18:53:41.2870271Z   key: windows-64-ReleaseOS-da77e093e6f9293f4cd0f3c7159a429a247ad530753eb1c0db7a40c111b32776
+2026-12-06T18:53:41.2870808Z   restore-keys: windows-64-ReleaseOS-
+
+2026-12-06T18:53:41.2871081Z   enableCrossOsArchive: false
+2026-12-06T18:53:41.2871322Z   fail-on-cache-miss: false
+2026-12-06T18:53:41.2871536Z   lookup-only: false
+2026-12-06T18:53:41.2871732Z   save-always: false
+2026-12-06T18:53:41.2871911Z env:
+2026-12-06T18:53:41.2872085Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:41.2872306Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:41.2872548Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:41.2872983Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:41.2873726Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:41.2874201Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:41.2874416Z ##[endgroup]
+2026-12-06T18:53:41.4202935Z (node:6764) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T18:53:41.4203684Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T18:53:41.8161862Z Cache not found for input keys: windows-64-ReleaseOS-da77e093e6f9293f4cd0f3c7159a429a247ad530753eb1c0db7a40c111b32776, windows-64-ReleaseOS-
+2026-12-06T18:53:41.8440139Z ##[group]Run actions/setup-python@v5
+2026-12-06T18:53:41.8440486Z with:
+2026-12-06T18:53:41.8440682Z   python-version: 3.11
+2026-12-06T18:53:41.8440910Z   check-latest: false
+2026-12-06T18:53:41.8443132Z   token: ***
+2026-12-06T18:53:41.8443328Z   update-environment: true
+2026-12-06T18:53:41.8443556Z   allow-prereleases: false
+2026-12-06T18:53:41.8443775Z   freethreaded: false
+2026-12-06T18:53:41.8443969Z env:
+2026-12-06T18:53:41.8444139Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:41.8444364Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:41.8444612Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:41.8445058Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:41.8445770Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:41.8446244Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:41.8446457Z ##[endgroup]
+2026-12-06T18:53:41.9968643Z ##[group]Installed versions
+2026-12-06T18:53:42.0159250Z (node:2552) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T18:53:42.0160493Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T18:53:42.0161276Z Successfully set up CPython (3.11.9)
+2026-12-06T18:53:42.0162037Z ##[endgroup]
+2026-12-06T18:53:42.0375334Z ##[group]Run pip install autobuild llsd
+2026-12-06T18:53:42.0375721Z [36;1mpip install autobuild llsd[0m
+2026-12-06T18:53:42.0452124Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T18:53:42.0452473Z env:
+2026-12-06T18:53:42.0452655Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:42.0452887Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:42.0453834Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:42.0454285Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:42.0454991Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:42.0455470Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:42.0455775Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:42.0456233Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-06T18:53:42.0456727Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:42.0457131Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:42.0457525Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:42.0457866Z ##[endgroup]
+2026-12-06T18:53:46.5535249Z Collecting autobuild
+2026-12-06T18:53:46.7351362Z   Downloading autobuild-3.10.2-py3-none-any.whl.metadata (3.5 kB)
+2026-12-06T18:53:46.7823211Z Collecting llsd
+2026-12-06T18:53:46.7964787Z   Downloading llsd-1.2.4-py3-none-any.whl.metadata (2.1 kB)
+2026-12-06T18:53:46.8446497Z Collecting pydot (from autobuild)
+2026-12-06T18:53:46.8618477Z   Downloading pydot-4.0.1-py3-none-any.whl.metadata (11 kB)
+2026-12-06T18:53:47.0398843Z Collecting pyzstd==0.18.0 (from autobuild)
+2026-12-06T18:53:47.0529172Z   Downloading pyzstd-0.18.0-cp311-cp311-win_amd64.whl.metadata (2.6 kB)
+2026-12-06T18:53:47.1049365Z Collecting typing-extensions>=4.13.2 (from pyzstd==0.18.0->autobuild)
+2026-12-06T18:53:47.1165530Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-06T18:53:47.1753291Z Collecting pyparsing>=3.1.0 (from pydot->autobuild)
+2026-12-06T18:53:47.1864889Z   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+2026-12-06T18:53:47.2202567Z Downloading autobuild-3.10.2-py3-none-any.whl (88 kB)
+2026-12-06T18:53:47.2682429Z Downloading pyzstd-0.18.0-cp311-cp311-win_amd64.whl (249 kB)
+2026-12-06T18:53:47.3254808Z Downloading llsd-1.2.4-py3-none-any.whl (22 kB)
+2026-12-06T18:53:47.3547650Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-06T18:53:47.3818601Z Downloading pydot-4.0.1-py3-none-any.whl (37 kB)
+2026-12-06T18:53:47.4092026Z Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+2026-12-06T18:53:47.6413436Z Installing collected packages: llsd, typing-extensions, pyparsing, pyzstd, pydot, autobuild
+2026-12-06T18:53:48.1125584Z 
+2026-12-06T18:53:48.1137430Z Successfully installed autobuild-3.10.2 llsd-1.2.4 pydot-4.0.1 pyparsing-3.3.3 pyzstd-0.18.0 typing-extensions-4.16.0
+2026-12-06T18:53:48.2701560Z ##[group]Run cd viewer
+2026-12-06T18:53:48.2701890Z [36;1mcd viewer[0m
+2026-12-06T18:53:48.2702312Z [36;1mautobuild configure -c ReleaseOS -- -DENABLE_SIGNING:BOOL=FALSE 2>&1 | tee configure.log[0m
+2026-12-06T18:53:48.2702799Z [36;1mexit ${PIPESTATUS[0]}[0m
+2026-12-06T18:53:48.2716720Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T18:53:48.2717696Z env:
+2026-12-06T18:53:48.2718507Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:53:48.2719408Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:53:48.2719806Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:53:48.2720468Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:53:48.2721818Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:53:48.2722846Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:53:48.2723398Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:48.2723934Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-06T18:53:48.2724483Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:48.2724951Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:48.2785448Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:53:48.2785930Z ##[endgroup]
+2026-12-06T18:53:48.6692859Z Warning: no --id argument or AUTOBUILD_BUILD_ID environment variable specified;
+2026-12-06T18:53:48.6693462Z     using a value from the UTC date and time (263401853), which may not be unique
+2026-12-06T18:53:54.2063409Z  'C:\Program Files\CMake\bin\cmake.exe' '-DCMAKE_BUILD_TYPE:STRING=Release' '-DADDRESS_SIZE:STRING=64' '-DROOT_PROJECT_NAME:STRING=SecondLife' '-DINSTALL_PROPRIETARY=FALSE' '-G' 'Visual Studio 17 2022' '-A' 'x64' '-DUNATTENDED:BOOL=ON' '-DINSTALL_PROPRIETARY=FALSE' '-DUSE_KDU=FALSE' '-DUSE_OPENAL:BOOL=ON' '-DENABLE_SIGNING:BOOL=FALSE' '..\indra'
+2026-12-06T18:53:54.8323555Z -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.20348.
+2026-12-06T18:54:04.0150248Z -- The C compiler identification is MSVC 19.44.35230.0
+2026-12-06T18:54:05.2812230Z -- The CXX compiler identification is MSVC 19.44.35230.0
+2026-12-06T18:54:05.4068543Z -- Detecting C compiler ABI info
+2026-12-06T18:54:06.4245448Z -- Detecting C compiler ABI info - done
+2026-12-06T18:54:06.4401592Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+2026-12-06T18:54:06.4402288Z -- Detecting C compile features
+2026-12-06T18:54:06.4557560Z -- Detecting C compile features - done
+2026-12-06T18:54:06.4713796Z -- Detecting CXX compiler ABI info
+2026-12-06T18:54:07.1601513Z -- Detecting CXX compiler ABI info - done
+2026-12-06T18:54:07.1758352Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+2026-12-06T18:54:07.1759064Z -- Detecting CXX compile features
+2026-12-06T18:54:07.1759337Z -- Detecting CXX compile features - done
+2026-12-06T18:54:07.1913696Z -- Revision (from autobuild environment): 263401853
+2026-12-06T18:54:07.1914356Z -- Building 'Second Life Test' Version 26.5.0.263401853
+2026-12-06T18:54:07.1914918Z -- Installing apr_suite...
+2026-12-06T18:54:08.0052373Z -- Installing boost...
+2026-12-06T18:54:22.4109157Z -- Installing zlib-ng...
+2026-12-06T18:54:23.2091674Z -- Installing tracy...
+2026-12-06T18:54:24.1637699Z -- Installing expat...
+2026-12-06T18:54:24.9309614Z -- Installing ogg_vorbis...
+2026-12-06T18:54:25.7132054Z -- Installing openal...
+2026-12-06T18:54:26.7162790Z -- Installing xxhash...
+2026-12-06T18:54:27.4831031Z -- Installing libpng...
+2026-12-06T18:54:28.2820637Z -- Installing curl...
+2026-12-06T18:54:29.1271996Z -- Installing openssl...
+2026-12-06T18:54:30.0807746Z -- Installing nghttp2...
+2026-12-06T18:54:30.8942220Z -- Installing glext...
+2026-12-06T18:54:31.6919328Z -- Installing SDL3...
+2026-12-06T18:54:33.4916081Z -- VC Runtime redist path: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT
+2026-12-06T18:54:33.4917976Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140.dll
+2026-12-06T18:54:33.4919929Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_1.dll
+2026-12-06T18:54:33.4921828Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_2.dll
+2026-12-06T18:54:33.4923032Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_atomic_wait.dll
+2026-12-06T18:54:33.4924095Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_codecvt_ids.dll
+2026-12-06T18:54:33.4924766Z -- Redist lib msvcr140.dll not found
+2026-12-06T18:54:33.4925406Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vccorlib140.dll
+2026-12-06T18:54:33.5071896Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vcruntime140.dll
+2026-12-06T18:54:33.5074201Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vcruntime140_1.dll
+2026-12-06T18:54:33.5076087Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vcruntime140_threads.dll
+2026-12-06T18:54:33.5077241Z -- Installing tut...
+2026-12-06T18:54:34.2731173Z -- Installing websocketpp...
+2026-12-06T18:54:35.0719030Z -- Installing libjpeg-turbo...
+2026-12-06T18:54:35.9010684Z -- Installing openjpeg...
+2026-12-06T18:54:36.6840449Z -- Installing meshoptimizer...
+2026-12-06T18:54:37.4666214Z -- Installing mikktspace...
+2026-12-06T18:54:38.5925531Z -- Found Python3: C:/hostedtoolcache/windows/Python/3.11.9/x64/python3.exe (found version "3.11.9") found components: Interpreter
+2026-12-06T18:54:38.7643250Z -- Installing vhacd...
+2026-12-06T18:54:39.8124646Z -- Installing colladadom...
+2026-12-06T18:54:41.4560614Z -- Installing minizip-ng...
+2026-12-06T18:54:42.2532032Z -- Installing libxml2...
+2026-12-06T18:54:43.1454926Z -- Installing glm...
+2026-12-06T18:54:44.0653993Z -- Installing tinygltf...
+2026-12-06T18:54:44.9290372Z -- Found OpenGL: opengl32
+2026-12-06T18:54:44.9290739Z -- Installing freetype...
+2026-12-06T18:54:45.8056152Z -- Installing webrtc...
+2026-12-06T18:55:39.4285439Z -- Installing libhunspell...
+2026-12-06T18:55:40.5230095Z -- Installing nanosvg...
+2026-12-06T18:55:41.3676908Z -- Installing viewer-fonts...
+2026-12-06T18:55:42.4008114Z -- Installing google-fonts...
+2026-12-06T18:55:43.3703745Z -- Installing emoji_shortcodes...
+2026-12-06T18:55:44.2778858Z -- Installing lsl_definitions...
+2026-12-06T18:55:45.3818293Z -- Installing dictionaries...
+2026-12-06T18:55:46.4066579Z -- Installing dullahan...
+2026-12-06T18:55:52.1939176Z -- Installing vlc-bin...
+2026-12-06T18:55:54.4141988Z -- Not building with BugSplat
+2026-12-06T18:55:54.5710594Z -- Installing cubemaptoequirectangular...
+2026-12-06T18:55:55.4801992Z -- Installing jpegencoderbasic...
+2026-12-06T18:55:56.4047306Z -- Installing llca...
+2026-12-06T18:55:57.3117378Z -- Installing libndofdev...
+2026-12-06T18:55:58.2195263Z -- Installing nvapi...
+2026-12-06T18:55:59.2978853Z -- Installing tinyexr...
+2026-12-06T18:56:00.1420333Z -- Installing threejs...
+2026-12-06T18:56:01.0651452Z -- Installing velopack...
+2026-12-06T18:56:02.0677407Z -- Installing viewer-manager...
+2026-12-06T18:56:03.3662149Z -- Copying icons for test
+2026-12-06T18:56:03.8512149Z Copying fonts
+2026-12-06T18:56:03.8981284Z Copying Emoji/shortcode mappings
+2026-12-06T18:56:04.0232982Z -- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+2026-12-06T18:56:04.0233648Z -- Configuring done (129.3s)
+2026-12-06T18:56:06.2459898Z -- Generating done (2.2s)
+2026-12-06T18:56:06.2460450Z CMake Warning:
+2026-12-06T18:56:06.2460903Z   Manually-specified variables were not used by the project:
+2026-12-06T18:56:06.2461326Z 
+2026-12-06T18:56:06.2461440Z     ENABLE_SIGNING
+2026-12-06T18:56:06.2461632Z 
+2026-12-06T18:56:06.2461639Z 
+2026-12-06T18:56:06.2462109Z -- Build files have been written to: D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64
+2026-12-06T18:56:07.6708203Z  'C:\Program Files\CMake\bin\cmake.exe' '-DCMAKE_BUILD_TYPE:STRING=Release' '-DADDRESS_SIZE:STRING=64' '-DROOT_PROJECT_NAME:STRING=SecondLife' '-DINSTALL_PROPRIETARY=FALSE' '-G' 'Visual Studio 17 2022' '-A' 'x64' '-DUNATTENDED:BOOL=ON' '-DINSTALL_PROPRIETARY=FALSE' '-DUSE_KDU=FALSE' '-DUSE_OPENAL:BOOL=ON' '-DENABLE_SIGNING:BOOL=FALSE' '..\indra'
+2026-12-06T18:56:07.7019136Z -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.20348.
+2026-12-06T18:56:07.7174970Z -- Revision (from autobuild environment): 263401853
+2026-12-06T18:56:07.7175961Z -- Building 'Second Life Test' Version 26.5.0.263401853
+2026-12-06T18:56:07.7644218Z -- VC Runtime redist path: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT
+2026-12-06T18:56:07.7646045Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140.dll
+2026-12-06T18:56:07.7647838Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_1.dll
+2026-12-06T18:56:07.7649711Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_2.dll
+2026-12-06T18:56:07.7651599Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_atomic_wait.dll
+2026-12-06T18:56:07.7653577Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/msvcp140_codecvt_ids.dll
+2026-12-06T18:56:07.7654826Z -- Redist lib msvcr140.dll not found
+2026-12-06T18:56:07.7655970Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vccorlib140.dll
+2026-12-06T18:56:07.7657857Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vcruntime140.dll
+2026-12-06T18:56:07.7659711Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vcruntime140_1.dll
+2026-12-06T18:56:07.7661632Z -- Copying redist file from C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vcruntime140_threads.dll
+2026-12-06T18:56:08.3114201Z -- Not building with BugSplat
+2026-12-06T18:56:08.6714056Z -- Copying icons for test
+2026-12-06T18:56:09.1714650Z Copying fonts
+2026-12-06T18:56:09.1715077Z Copying Emoji/shortcode mappings
+2026-12-06T18:56:09.2183199Z -- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+2026-12-06T18:56:09.2183802Z -- Configuring done (1.5s)
+2026-12-06T18:56:11.3763956Z -- Generating done (2.2s)
+2026-12-06T18:56:11.3764568Z -- Build files have been written to: D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64
+2026-12-06T18:56:11.4553409Z ##[group]Run cd viewer
+2026-12-06T18:56:11.4553867Z [36;1mcd viewer[0m
+2026-12-06T18:56:11.4554362Z [36;1mautobuild build -c ReleaseOS --no-configure 2>&1 | tee build.log[0m
+2026-12-06T18:56:11.4554997Z [36;1mexit ${PIPESTATUS[0]}[0m
+2026-12-06T18:56:11.4571969Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T18:56:11.4572391Z env:
+2026-12-06T18:56:11.4572577Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:56:11.4572813Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:56:11.4573091Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:56:11.4573548Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:56:11.4574260Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:56:11.4574744Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:56:11.4575059Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:56:11.4575533Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-06T18:56:11.4575977Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:56:11.4576378Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:56:11.4576773Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:56:11.4577089Z ##[endgroup]
+2026-12-06T18:56:11.6269800Z Warning: no --id argument or AUTOBUILD_BUILD_ID environment variable specified;
+2026-12-06T18:56:11.6270890Z     using a value from the UTC date and time (263401856), which may not be unique
+2026-12-06T18:56:13.0043720Z  'C:\Program Files\CMake\bin\cmake.exe' '--build' '.' '--config' 'Release' '--parallel' '4'
+2026-12-06T18:56:13.1449919Z MSBuild version 17.14.60+43b635718 for .NET Framework
+2026-12-06T18:56:13.1761624Z 
+2026-12-06T18:56:13.5682623Z   1>Checking Build System
+2026-12-06T18:56:13.8687026Z   1>Copying SDL3.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:13.8807825Z   2>Copying msvcp140_1.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:13.9118914Z   1>Copying alut.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:13.9137328Z   2>Copying msvcp140_2.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:13.9268094Z   1>Copying msvcp140.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:13.9738029Z   3>Copying msvcp140_codecvt_ids.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:13.9738928Z   3>Copying openal32.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:13.9739709Z   3>Copying openjp2.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:14.0520675Z   2>Copying msvcp140_atomic_wait.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:14.0991319Z   4>Copying vccorlib140.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:14.0992847Z   4>Copying vcruntime140.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:14.0994898Z   3>Copying vcruntime140_threads.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:14.1146043Z   4>Copying vcruntime140_1.dll D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/sharedlibs/Release
+2026-12-06T18:56:14.2465908Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llcommon/CMakeLists.txt
+2026-12-06T18:56:14.2636550Z   1>Copying start-client.py D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/batch
+2026-12-06T18:56:14.3664089Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/copy_win_scripts/CMakeLists.txt
+2026-12-06T18:56:14.5221616Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llwebrtc/CMakeLists.txt
+2026-12-06T18:56:14.6784425Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llprecompiled/CMakeLists.txt
+2026-12-06T18:56:14.6785025Z   llwebrtc.cpp
+2026-12-06T18:56:14.7571396Z   cmake_pch.cxx
+2026-12-06T18:56:23.4932523Z   cmake_dummy.cpp
+2026-12-06T18:56:23.7533049Z   llprecompiled.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llprecompiled\Release\llprecompiled.lib
+2026-12-06T18:56:27.6819471Z      Creating library D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/llwebrtc/Release/llwebrtc.lib and object D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/llwebrtc/Release/llwebrtc.exp
+2026-12-06T18:56:28.1200681Z   llwebrtc.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llwebrtc\Release\llwebrtc.dll
+2026-12-06T18:56:28.3389063Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llcommon/CMakeLists.txt
+2026-12-06T18:56:28.4643426Z   apply.cpp
+2026-12-06T18:56:28.4643879Z   commoncontrol.cpp
+2026-12-06T18:56:28.4644326Z   indra_constants.cpp
+2026-12-06T18:56:28.4644659Z   lazyeventapi.cpp
+2026-12-06T18:56:28.8358361Z   llapp.cpp
+2026-12-06T18:56:29.0781079Z   llapr.cpp
+2026-12-06T18:56:30.4662759Z   llassettype.cpp
+2026-12-06T18:56:31.2166819Z   llatomic.cpp
+2026-12-06T18:56:31.6244493Z   llbase64.cpp
+2026-12-06T18:56:31.7495935Z   llbitpack.cpp
+2026-12-06T18:56:32.0141906Z   llcallbacklist.cpp
+2026-12-06T18:56:32.0144737Z   llcleanup.cpp
+2026-12-06T18:56:32.0620391Z   llcommon.cpp
+2026-12-06T18:56:32.2174988Z   llcommonutils.cpp
+2026-12-06T18:56:32.3176210Z   llcoros.cpp
+2026-12-06T18:56:32.3341198Z   llcrc.cpp
+2026-12-06T18:56:32.3476877Z   llcriticaldamp.cpp
+2026-12-06T18:56:32.7145895Z   lldate.cpp
+2026-12-06T18:56:32.7662371Z   lldeadmantimer.cpp
+2026-12-06T18:56:32.7699981Z   lldependencies.cpp
+2026-12-06T18:56:32.8900791Z   lldictionary.cpp
+2026-12-06T18:56:33.1269402Z   llerror.cpp
+2026-12-06T18:56:34.5049927Z   llevent.cpp
+2026-12-06T18:56:34.8465196Z   lleventapi.cpp
+2026-12-06T18:56:35.3482572Z   lleventcoro.cpp
+2026-12-06T18:56:38.6166516Z   lleventdispatcher.cpp
+2026-12-06T18:56:39.5193004Z   lleventfilter.cpp
+2026-12-06T18:56:39.5266633Z   llevents.cpp
+2026-12-06T18:56:39.9311888Z   lleventtimer.cpp
+2026-12-06T18:56:41.3229665Z   llexception.cpp
+2026-12-06T18:56:42.0574150Z   llfile.cpp
+2026-12-06T18:56:43.4395419Z   llfindlocale.cpp
+2026-12-06T18:56:43.6207334Z   llfixedbuffer.cpp
+2026-12-06T18:56:43.6270279Z   llformat.cpp
+2026-12-06T18:56:43.6373594Z   llframetimer.cpp
+2026-12-06T18:56:43.6694810Z   llheartbeat.cpp
+2026-12-06T18:56:43.7156964Z   llheteromap.cpp
+2026-12-06T18:56:43.9997769Z   llinitparam.cpp
+2026-12-06T18:56:44.6213083Z   llinitdestroyclass.cpp
+2026-12-06T18:56:45.0131713Z   llinstancetracker.cpp
+2026-12-06T18:56:45.8134746Z   llkeybind.cpp
+2026-12-06T18:56:46.4687956Z   llleap.cpp
+2026-12-06T18:56:46.6404442Z   llleaplistener.cpp
+2026-12-06T18:56:46.9692294Z   llliveappconfig.cpp
+2026-12-06T18:56:48.2038528Z   lllivefile.cpp
+2026-12-06T18:56:49.0858312Z   llmd5.cpp
+2026-12-06T18:56:49.6267290Z   llmemory.cpp
+2026-12-06T18:56:50.0330059Z   llmemorystream.cpp
+2026-12-06T18:56:50.4476216Z   llmetrics.cpp
+2026-12-06T18:56:50.8934081Z   llmetricperformancetester.cpp
+2026-12-06T18:56:51.7902181Z   llmortician.cpp
+2026-12-06T18:56:52.3162477Z   llmutex.cpp
+2026-12-06T18:56:52.3646798Z   llpointer.cpp
+2026-12-06T18:56:52.3951772Z   llptrto.cpp
+2026-12-06T18:56:52.3978328Z   llpredicate.cpp
+2026-12-06T18:56:52.4542567Z   llprocess.cpp
+2026-12-06T18:56:52.4724440Z   llprocessor.cpp
+2026-12-06T18:56:53.2659744Z   llprocinfo.cpp
+2026-12-06T18:56:53.3072704Z   llqueuedthread.cpp
+2026-12-06T18:56:53.6457651Z   llrand.cpp
+2026-12-06T18:56:53.9495915Z   llrefcount.cpp
+2026-12-06T18:56:54.3185257Z   llrun.cpp
+2026-12-06T18:56:54.5732166Z   llsd.cpp
+2026-12-06T18:56:54.6254759Z   llsdjson.cpp
+2026-12-06T18:56:58.0244380Z   llsdparam.cpp
+2026-12-06T18:57:00.1848641Z   llsdserialize.cpp
+2026-12-06T18:57:00.7933283Z   llsdserialize_xml.cpp
+2026-12-06T18:57:03.8744056Z   llsdutil.cpp
+2026-12-06T18:57:05.7818421Z   llsingleton.cpp
+2026-12-06T18:57:08.7541964Z   llstacktrace.cpp
+2026-12-06T18:57:09.9273087Z   llstreamtools.cpp
+2026-12-06T18:57:10.9125434Z   llstring.cpp
+2026-12-06T18:57:11.9571208Z   llstringtable.cpp
+2026-12-06T18:57:12.3529810Z   llsys.cpp
+2026-12-06T18:57:12.4007800Z   lltempredirect.cpp
+2026-12-06T18:57:12.4462764Z   llthread.cpp
+2026-12-06T18:57:13.5725804Z   llthreadsafequeue.cpp
+2026-12-06T18:57:14.6116738Z   lltimer.cpp
+2026-12-06T18:57:14.6430780Z   lltrace.cpp
+2026-12-06T18:57:14.8233261Z   lltraceaccumulators.cpp
+2026-12-06T18:57:15.5816936Z   lltracerecording.cpp
+2026-12-06T18:57:16.1019840Z   lltracethreadrecorder.cpp
+2026-12-06T18:57:16.2935648Z   lluri.cpp
+2026-12-06T18:57:18.4094780Z   lluriparser.cpp
+2026-12-06T18:57:18.5145494Z   lluuid.cpp
+2026-12-06T18:57:18.8458626Z   llwatchdog.cpp
+2026-12-06T18:57:19.0457971Z   llworkerthread.cpp
+2026-12-06T18:57:20.0029350Z   hbxxh.cpp
+2026-12-06T18:57:20.1761664Z   u64.cpp
+2026-12-06T18:57:20.6095799Z   threadpool.cpp
+2026-12-06T18:57:20.7351831Z   workqueue.cpp
+2026-12-06T18:57:21.1315937Z   StackWalker.cpp
+2026-12-06T18:57:23.5020782Z   llfasttimer.cpp
+2026-12-06T18:57:23.5021320Z   llprofiler.cpp
+2026-12-06T18:57:29.4751143Z   llcommon.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llcommon\Release\llcommon.lib
+2026-12-06T18:57:29.6157196Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llmeshoptimizer/CMakeLists.txt
+2026-12-06T18:57:29.7411761Z   llmeshoptimizer.cpp
+2026-12-06T18:57:30.0859296Z   llmeshoptimizer.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llmeshoptimizer\Release\llmeshoptimizer.lib
+2026-12-06T18:57:30.1954372Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llmath/CMakeLists.txt
+2026-12-06T18:57:30.3114631Z   llbbox.cpp
+2026-12-06T18:57:30.3115107Z   llbboxlocal.cpp
+2026-12-06T18:57:30.3115601Z   llcalc.cpp
+2026-12-06T18:57:30.3116047Z   llcalcparser.cpp
+2026-12-06T18:57:30.5390552Z   llcamera.cpp
+2026-12-06T18:57:30.5807206Z   llcoordframe.cpp
+2026-12-06T18:57:31.0717716Z   llline.cpp
+2026-12-06T18:57:31.2057468Z   llmatrix3a.cpp
+2026-12-06T18:57:31.2515024Z   llmatrix4a.cpp
+2026-12-06T18:57:31.2768949Z   llmodularmath.cpp
+2026-12-06T18:57:31.2982541Z   lloctree.cpp
+2026-12-06T18:57:31.3182150Z   llperlin.cpp
+2026-12-06T18:57:31.3525631Z   llquaternion.cpp
+2026-12-06T18:57:31.6684700Z   llrigginginfo.cpp
+2026-12-06T18:57:31.6811296Z   llrect.cpp
+2026-12-06T18:57:31.7212161Z   llvector4a.cpp
+2026-12-06T18:57:31.7370978Z   llvolume.cpp
+2026-12-06T18:57:32.0892332Z   llvolumemgr.cpp
+2026-12-06T18:57:32.2129813Z   llvolumeoctree.cpp
+2026-12-06T18:57:32.6881367Z   llsdutil_math.cpp
+2026-12-06T18:57:32.7397776Z   m3math.cpp
+2026-12-06T18:57:32.8417543Z   m4math.cpp
+2026-12-06T18:57:32.9992656Z   raytrace.cpp
+2026-12-06T18:57:33.0762180Z   v2math.cpp
+2026-12-06T18:57:33.2476936Z   v3color.cpp
+2026-12-06T18:57:33.3304078Z   v3dmath.cpp
+2026-12-06T18:57:33.3823964Z   v3math.cpp
+2026-12-06T18:57:33.5422203Z   v4color.cpp
+2026-12-06T18:57:33.5480950Z   v4coloru.cpp
+2026-12-06T18:57:33.9032183Z   v4math.cpp
+2026-12-06T18:57:34.2791411Z   xform.cpp
+2026-12-06T18:57:39.0952010Z   llmath.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llmath\Release\llmath.lib
+2026-12-06T18:57:39.2827106Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llfilesystem/CMakeLists.txt
+2026-12-06T18:57:39.4233741Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llcorehttp/CMakeLists.txt
+2026-12-06T18:57:39.5942770Z   bufferarray.cpp
+2026-12-06T18:57:39.6002944Z   bufferstream.cpp
+2026-12-06T18:57:39.6020200Z   httpcommon.cpp
+2026-12-06T18:57:39.6065489Z   llhttpconstants.cpp
+2026-12-06T18:57:39.6241984Z   lldir.cpp
+2026-12-06T18:57:39.6654732Z   lldiriterator.cpp
+2026-12-06T18:57:39.9260438Z   lllfsthread.cpp
+2026-12-06T18:57:40.1295906Z   lldiskcache.cpp
+2026-12-06T18:57:41.0510759Z   httpheaders.cpp
+2026-12-06T18:57:41.2468509Z   httpoptions.cpp
+2026-12-06T18:57:41.5356275Z   httprequest.cpp
+2026-12-06T18:57:41.5430903Z   httpresponse.cpp
+2026-12-06T18:57:42.5285264Z   httpstats.cpp
+2026-12-06T18:57:42.7359144Z   llwebsocketmgr.cpp
+2026-12-06T18:57:43.1314803Z   llfilesystem.cpp
+2026-12-06T18:57:43.6476648Z   lljsonrpcws.cpp
+2026-12-06T18:57:46.3131607Z   _httplibcurl.cpp
+2026-12-06T18:57:47.0725001Z   _httpopcancel.cpp
+2026-12-06T18:57:47.3279686Z   lldir_win32.cpp
+2026-12-06T18:57:47.5261936Z   _httpoperation.cpp
+2026-12-06T18:57:49.6355883Z   _httpoprequest.cpp
+2026-12-06T18:57:50.7931399Z   _httpopsetget.cpp
+2026-12-06T18:57:52.2798592Z   _httpopsetpriority.cpp
+2026-12-06T18:57:53.0665381Z   _httppolicy.cpp
+2026-12-06T18:57:54.2878560Z   _httppolicyclass.cpp
+2026-12-06T18:57:54.4229611Z   _httppolicyglobal.cpp
+2026-12-06T18:57:54.5953122Z   _httpreplyqueue.cpp
+2026-12-06T18:57:55.7053803Z   _httprequestqueue.cpp
+2026-12-06T18:57:55.9418722Z   _httpservice.cpp
+2026-12-06T18:57:56.6057475Z   _refcounted.cpp
+2026-12-06T18:57:58.6794613Z   llfilesystem.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llfilesystem\Release\llfilesystem.lib
+2026-12-06T18:57:58.8683083Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llxml/CMakeLists.txt
+2026-12-06T18:57:58.9810873Z   llcontrol.cpp
+2026-12-06T18:57:58.9812399Z   llxmlnode.cpp
+2026-12-06T18:57:58.9812990Z   llxmlparser.cpp
+2026-12-06T18:57:58.9814039Z   llxmltree.cpp
+2026-12-06T18:58:10.2217568Z   llxml.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llxml\Release\llxml.lib
+2026-12-06T18:58:12.0361557Z   llcorehttp.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llcorehttp\Release\llcorehttp.lib
+2026-12-06T18:58:12.1612859Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llmessage/CMakeLists.txt
+2026-12-06T18:58:12.2861321Z   llassetstorage.cpp
+2026-12-06T18:58:12.2866985Z   llavatarname.cpp
+2026-12-06T18:58:12.2868654Z   llavatarnamecache.cpp
+2026-12-06T18:58:12.2869354Z   llbuffer.cpp
+2026-12-06T18:58:13.1930101Z   llbufferstream.cpp
+2026-12-06T18:58:13.4073818Z   llcachename.cpp
+2026-12-06T18:58:13.5682259Z   llchainio.cpp
+2026-12-06T18:58:13.7868978Z   llcircuit.cpp
+2026-12-06T18:58:16.8351361Z   llclassifiedflags.cpp
+2026-12-06T18:58:17.9298667Z   llcoproceduremanager.cpp
+2026-12-06T18:58:19.0559674Z   llcorehttputil.cpp
+2026-12-06T18:58:23.0424881Z   lldatapacker.cpp
+2026-12-06T18:58:23.6026054Z   lldecodedmessage.cpp
+2026-12-06T18:58:24.4650233Z   lldispatcher.cpp
+2026-12-06T18:58:25.5772965Z   llexperiencecache.cpp
+2026-12-06T18:58:25.9349356Z   llgenericstreamingmessage.cpp
+2026-12-06T18:58:26.8415972Z   llhost.cpp
+2026-12-06T18:58:27.5264520Z   llhttpnode.cpp
+2026-12-06T18:58:27.6248960Z   llhttpsdhandler.cpp
+2026-12-06T18:58:28.7026432Z   llinstantmessage.cpp
+2026-12-06T18:58:28.9113701Z   lliobuffer.cpp
+2026-12-06T18:58:29.0673235Z   lliohttpserver.cpp
+2026-12-06T18:58:29.4216704Z   lliopipe.cpp
+2026-12-06T18:58:29.5679919Z   lliosocket.cpp
+2026-12-06T18:58:29.9694779Z   llioutil.cpp
+2026-12-06T18:58:31.6804414Z   llmessagebuilder.cpp
+2026-12-06T18:58:31.9261553Z   llmessageconfig.cpp
+2026-12-06T18:58:32.1271452Z   llmessagereader.cpp
+2026-12-06T18:58:32.3464440Z   llmessagetemplate.cpp
+2026-12-06T18:58:32.5342001Z   llmessagetemplateparser.cpp
+2026-12-06T18:58:33.9889840Z   llmessagethrottle.cpp
+2026-12-06T18:58:35.4956889Z   llnamevalue.cpp
+2026-12-06T18:58:35.9704244Z   llnullcipher.cpp
+2026-12-06T18:58:36.1329642Z   llpacketack.cpp
+2026-12-06T18:58:36.4244451Z   llpacketbuffer.cpp
+2026-12-06T18:58:36.6034111Z   llpacketring.cpp
+2026-12-06T18:58:36.8927860Z   llpartdata.cpp
+2026-12-06T18:58:37.3147624Z   llproxy.cpp
+2026-12-06T18:58:37.4692434Z   llpumpio.cpp
+2026-12-06T18:58:38.5412948Z   llsdappservices.cpp
+2026-12-06T18:58:38.6043260Z   llsdhttpserver.cpp
+2026-12-06T18:58:38.7605661Z   llsdmessagebuilder.cpp
+2026-12-06T18:58:39.0578840Z   llsdmessagereader.cpp
+2026-12-06T18:58:39.8103232Z   llservicebuilder.cpp
+2026-12-06T18:58:40.0991666Z   llservice.cpp
+2026-12-06T18:58:40.7007276Z   llstoredmessage.cpp
+2026-12-06T18:58:40.9503139Z   lltemplatemessagebuilder.cpp
+2026-12-06T18:58:40.9691707Z   lltemplatemessagedispatcher.cpp
+2026-12-06T18:58:41.3052049Z   lltemplatemessagereader.cpp
+2026-12-06T18:58:41.5026471Z   llthrottle.cpp
+2026-12-06T18:58:42.0768759Z   lltransfermanager.cpp
+2026-12-06T18:58:42.5427289Z   lltransfersourceasset.cpp
+2026-12-06T18:58:43.2929123Z   lltransfersourcefile.cpp
+2026-12-06T18:58:44.7081849Z   lltransfertargetfile.cpp
+2026-12-06T18:58:45.8836177Z   lltransfertargetvfile.cpp
+2026-12-06T18:58:46.3331738Z   lltrustedmessageservice.cpp
+2026-12-06T18:58:46.5060675Z   lludpreceiverthread.cpp
+2026-12-06T18:58:46.7527048Z   lluseroperation.cpp
+2026-12-06T18:58:47.2936897Z   llxfer.cpp
+2026-12-06T18:58:47.3729338Z   llxfer_file.cpp
+2026-12-06T18:58:47.7593189Z   llxfermanager.cpp
+2026-12-06T18:58:48.6368690Z   llxfer_mem.cpp
+2026-12-06T18:58:49.1454847Z   llxfer_vfile.cpp
+2026-12-06T18:58:49.1634619Z   llxorcipher.cpp
+2026-12-06T18:58:49.2541512Z   machine.cpp
+2026-12-06T18:58:49.4255135Z   message.cpp
+2026-12-06T18:58:50.4147044Z   message_prehash.cpp
+2026-12-06T18:58:51.1950730Z   message_string_table.cpp
+2026-12-06T18:58:52.1853795Z   net.cpp
+2026-12-06T18:58:52.6926168Z   patch_code.cpp
+2026-12-06T18:58:52.9655394Z   patch_dct.cpp
+2026-12-06T18:58:53.3053039Z   patch_idct.cpp
+2026-12-06T18:58:53.3073349Z   sound_ids.cpp
+2026-12-06T18:59:00.0585655Z   llmessage.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llmessage\Release\llmessage.lib
+2026-12-06T18:59:00.1836464Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llplugin/CMakeLists.txt
+2026-12-06T18:59:00.2800202Z   llpluginclassmedia.cpp
+2026-12-06T18:59:00.2942772Z   llplugininstance.cpp
+2026-12-06T18:59:00.2943600Z   llpluginmessage.cpp
+2026-12-06T18:59:00.2944304Z   llpluginmessagepipe.cpp
+2026-12-06T18:59:01.1361599Z   llpluginprocesschild.cpp
+2026-12-06T18:59:01.2779640Z   llpluginprocessparent.cpp
+2026-12-06T18:59:01.3132096Z   llpluginsharedmemory.cpp
+2026-12-06T18:59:09.6147730Z   llplugin.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llplugin\Release\llplugin.lib
+2026-12-06T18:59:09.7242330Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/media_plugins/base/CMakeLists.txt
+2026-12-06T18:59:09.7711366Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llplugin/slplugin/CMakeLists.txt
+2026-12-06T18:59:09.8491793Z   slplugin.cpp
+2026-12-06T18:59:09.8647575Z   media_plugin_base.cpp
+2026-12-06T18:59:10.9902092Z      Creating library D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/llplugin/slplugin/Release/SLPlugin.lib and object D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/llplugin/slplugin/Release/SLPlugin.exp
+2026-12-06T18:59:11.0994395Z   SLPlugin.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llplugin\slplugin\Release\SLPlugin.exe
+2026-12-06T18:59:12.8347554Z   media_plugin_base.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\media_plugins\base\Release\media_plugin_base.lib
+2026-12-06T18:59:12.8972429Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/media_plugins/example/CMakeLists.txt
+2026-12-06T18:59:12.9130610Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/media_plugins/cef/CMakeLists.txt
+2026-12-06T18:59:12.9913833Z   media_plugin_example.cpp
+2026-12-06T18:59:13.0066881Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/media_plugins/libvlc/CMakeLists.txt
+2026-12-06T18:59:13.0244199Z   media_plugin_cef.cpp
+2026-12-06T18:59:13.0247102Z   windows_volume_catcher.cpp
+2026-12-06T18:59:13.3975284Z   media_plugin_libvlc.cpp
+2026-12-06T18:59:21.6398641Z      Creating library D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/media_plugins/example/Release/media_plugin_example.lib and object D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/media_plugins/example/Release/media_plugin_example.exp
+2026-12-06T18:59:21.6710143Z      Creating library D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/media_plugins/cef/Release/media_plugin_cef.lib and object D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/media_plugins/cef/Release/media_plugin_cef.exp
+2026-12-06T18:59:21.7180074Z   media_plugin_example.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\media_plugins\example\Release\media_plugin_example.dll
+2026-12-06T18:59:21.7961355Z   media_plugin_cef.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\media_plugins\cef\Release\media_plugin_cef.dll
+2026-12-06T18:59:21.9680549Z      Creating library D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/media_plugins/libvlc/Release/media_plugin_libvlc.lib and object D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/media_plugins/libvlc/Release/media_plugin_libvlc.exp
+2026-12-06T18:59:22.0304313Z   media_plugin_libvlc.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\media_plugins\libvlc\Release\media_plugin_libvlc.dll
+2026-12-06T18:59:22.1085893Z   1>Generating packages-info.txt for the about box
+2026-12-06T18:59:22.1580968Z   PATH='C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools\x64;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\ide;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319\;C:\Windows\Microsoft.NET\Framework\v4.0.30319\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin;C:\Windows\Microsoft.NET\Framework\v4.0.30319\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Users\runneradmin\bin;C:\Users\runneradmin\AppData\Roaming\Python\Python311\Scripts;C:\hostedtoolcache\windows\Python\3.11.9\x64\Scripts;C:\hostedtoolcache\windows\Python\3.11.9\x64;C:\Program Files\MongoDB\Server\7.0\bin;C:\aliyun-cli;C:\vcpkg;C:\Program Files (x86)\NSIS;C:\tools\zstd;C:\Program Files\Mercurial;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.11\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files\PowerShell\7;C:\Program Files\Microsoft\Web Platform Installer;C:\Program Files\TortoiseSVN\bin;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn;C:\Program Files\Microsoft SQL Server\150\Tools\Binn;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn;C:\Program Files\Microsoft SQL Server\140\DTS\Binn;C:\Program Files\Microsoft SQL Server\150\DTS\Binn;C:\Program Files\Microsoft SQL Server\160\DTS\Binn;C:\Program Files\Microsoft SQL Server\170\DTS\Binn;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\nodejs;C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;c:\tools\php;C:\Program Files\Amazon\AWSCLIV2;C:\Program Files\Amazon\SessionManagerPlugin\bin;C:\Program Files\Amazon\AWSSAMCLI\bin;C:\Program Files\Microsoft SQL Server\130\Tools\Binn;C:\Program Files\mongosh;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps;C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\vcpkg' \
+2026-12-06T18:59:22.1600008Z   AUTOBUILD_ADDRSIZE='64' \
+2026-12-06T18:59:22.1600443Z   AUTOBUILD='C:\hostedtoolcache\windows\Python\3.11.9\x64\Scripts\autobuild' \
+2026-12-06T18:59:22.1600920Z   PYTHONIOENCODING='utf-8' \
+2026-12-06T18:59:22.1601992Z   C:/hostedtoolcache/windows/Python/3.11.9/x64/python3.exe D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/../scripts/packages-formatter.py 'Second Life Test' 26.5.0.263401853 D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/packages
+2026-12-06T18:59:24.3757628Z   Performing viewer_manifest copy
+2026-12-06T18:59:24.4851297Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\python3.exe \
+2026-12-06T18:59:24.4857293Z   D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/newview/viewer_manifest.py --actions=copy --arch=x86_64 --artwork=D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/newview --bugsplat= --discord= --openal=ON --tracy=ON --build=D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/newview --buildtype=Release '--channel=Second Life Test' --configuration=Release --dest=D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/newview/Release --grid=agni --source=D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/newview --touch=D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/newview/Release/copy_touched.bat --versionfile=D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/newview/viewer_version.txt
+2026-12-06T18:59:24.4862821Z   Source tree: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview
+2026-12-06T18:59:24.4863855Z   Artwork tree: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview
+2026-12-06T18:59:24.4864894Z   Build tree: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview
+2026-12-06T18:59:24.4866043Z   Destination tree: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\Release
+2026-12-06T18:59:24.4867292Z   Option: source = D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview
+2026-12-06T18:59:24.4868322Z   Option: artwork = D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview
+2026-12-06T18:59:24.4869365Z   Option: build = D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview
+2026-12-06T18:59:24.4870729Z   Option: dest = D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\Release
+2026-12-06T18:59:24.4871576Z   Option: actions = ['copy']
+2026-12-06T18:59:24.4872060Z   Option: arch = x86_64
+2026-12-06T18:59:24.4872510Z   Option: bugsplat = 
+2026-12-06T18:59:24.4872943Z   Option: discord = 
+2026-12-06T18:59:24.4873426Z   Option: openal = ON
+2026-12-06T18:59:24.4873908Z   Option: tracy = ON
+2026-12-06T18:59:24.4874340Z   Option: buildtype = Release
+2026-12-06T18:59:24.4874832Z   Option: channel = Second Life Test
+2026-12-06T18:59:24.4875359Z   Option: configuration = Release
+2026-12-06T18:59:24.4875880Z   Option: grid = None
+2026-12-06T18:59:24.4876759Z   Option: touch = D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/newview/Release/copy_touched.bat
+2026-12-06T18:59:24.4878213Z   Option: versionfile = D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/newview/viewer_version.txt
+2026-12-06T18:59:24.4879322Z   Option: bundleid = com.secondlife.indra.viewer
+2026-12-06T18:59:24.4879929Z   Option: platform = windows
+2026-12-06T18:59:24.4880410Z   Option: velopack = OFF
+2026-12-06T18:59:24.4880899Z   Option: version = ['26', '5', '0', '263401853']
+2026-12-06T18:59:24.4881466Z   ================ Creating base package
+2026-12-06T18:59:24.4882386Z   Processing ../../scripts/messages/message_template.msg => app_settings/message_template.msg ... 1 files
+2026-12-06T18:59:24.4883464Z   Processing *.txt => app_settings/syntax_default\*.txt ... 1 files
+2026-12-06T18:59:24.4884304Z   Processing *.yaml => app_settings/syntax_default\*.yaml ... 2 files
+2026-12-06T18:59:24.4885124Z   Processing *.xml => app_settings/syntax_default\*.xml ... 2 files
+2026-12-06T18:59:24.4885922Z   Processing *.json => app_settings/syntax_default\*.json ... 1 files
+2026-12-06T18:59:24.4886726Z   Processing *.luau => app_settings/syntax_default\*.luau ... 1 files
+2026-12-06T18:59:24.4887512Z   Processing *.yml => app_settings/syntax_default\*.yml ... 1 files
+2026-12-06T18:59:24.4888427Z   Processing ..\llplugin\slplugin\Release\slplugin.exe => slplugin.exe ... 1 files
+2026-12-06T18:59:24.5006522Z   Processing llwebrtc.dll => llwebrtc.dll ... 1 files
+2026-12-06T18:59:24.5007265Z   Processing OpenAL32.dll => OpenAL32.dll ... 1 files
+2026-12-06T18:59:24.5007947Z   Processing alut.dll => alut.dll ... 1 files
+2026-12-06T18:59:24.5008826Z   Processing openjp2.dll => openjp2.dll ... 1 files
+2026-12-06T18:59:24.5009512Z   Processing msvcp140.dll => msvcp140.dll ... 1 files
+2026-12-06T18:59:24.5010163Z   Processing msvcp140_1.dll => msvcp140_1.dll ... 1 files
+2026-12-06T18:59:24.5010805Z   Processing msvcp140_2.dll => msvcp140_2.dll ... 1 files
+2026-12-06T18:59:24.5011595Z   Processing msvcp140_atomic_wait.dll => msvcp140_atomic_wait.dll ... 1 files
+2026-12-06T18:59:24.5012524Z   Processing msvcp140_codecvt_ids.dll => msvcp140_codecvt_ids.dll ... 1 files
+2026-12-06T18:59:24.5013424Z   Processing vcruntime140.dll => vcruntime140.dll ... 1 files
+2026-12-06T18:59:24.5014212Z   Processing vcruntime140_1.dll => vcruntime140_1.dll ... 1 files
+2026-12-06T18:59:24.5015084Z   Processing vcruntime140_threads.dll => vcruntime140_threads.dll ... 1 files
+2026-12-06T18:59:24.5162683Z   Processing SDL3.dll => SDL3.dll ... 1 files
+2026-12-06T18:59:24.5163513Z   Processing tracy-profiler.exe => tracy-profiler.exe ... 1 files
+2026-12-06T18:59:24.5164431Z   Processing licenses-win32.txt => licenses.txt ... 1 files
+2026-12-06T18:59:24.5165295Z   Processing featuretable.txt => featuretable.txt ... 1 files
+2026-12-06T18:59:24.5167092Z   Processing cube.dae => cube.dae ... 1 files
+2026-12-06T18:59:24.5167727Z   Processing ca-bundle.crt => ca-bundle.crt ... 1 files
+2026-12-06T18:59:24.5168277Z   Processing media_plugin_cef.dll => llplugin\media_plugin_cef.dll ... 1 files
+2026-12-06T18:59:24.5319756Z   Processing media_plugin_libvlc.dll => llplugin\media_plugin_libvlc.dll ... 1 files
+2026-12-06T18:59:24.5321207Z   Processing media_plugin_example.dll => llplugin\media_plugin_example.dll ... 1 files
+2026-12-06T18:59:24.5322179Z   Processing chrome_elf.dll => llplugin\chrome_elf.dll ... 1 files
+2026-12-06T18:59:24.5323073Z   Processing d3dcompiler_47.dll => llplugin\d3dcompiler_47.dll ... 1 files
+2026-12-06T18:59:24.5475706Z   Processing dxcompiler.dll => llplugin\dxcompiler.dll ... 1 files
+2026-12-06T18:59:24.5476506Z   Processing dxil.dll => llplugin\dxil.dll ... 1 files
+2026-12-06T18:59:24.6257441Z   Processing libcef.dll => llplugin\libcef.dll ... 1 files
+2026-12-06T18:59:24.6412941Z   Processing libEGL.dll => llplugin\libEGL.dll ... 1 files
+2026-12-06T18:59:24.6414010Z   Processing libGLESv2.dll => llplugin\libGLESv2.dll ... 1 files
+2026-12-06T18:59:24.6414645Z   Processing v8_context_snapshot.bin => llplugin\v8_context_snapshot.bin ... 1 files
+2026-12-06T18:59:24.6415498Z   Processing vk_swiftshader.dll => llplugin\vk_swiftshader.dll ... 1 files
+2026-12-06T18:59:24.6416221Z   Processing vk_swiftshader_icd.json => llplugin\vk_swiftshader_icd.json ... 1 files
+2026-12-06T18:59:24.6416822Z   Processing vulkan-1.dll => llplugin\vulkan-1.dll ... 1 files
+2026-12-06T18:59:24.6417390Z   Processing dullahan_host.exe => llplugin\dullahan_host.exe ... 1 files
+2026-12-06T18:59:24.6417931Z   Processing msvcp140.dll => llplugin\msvcp140.dll ... 1 files
+2026-12-06T18:59:24.6419617Z   Processing vcruntime140.dll => llplugin\vcruntime140.dll ... 1 files
+2026-12-06T18:59:24.6420430Z   Processing vcruntime140_1.dll => llplugin\vcruntime140_1.dll ... 1 files
+2026-12-06T18:59:24.6421334Z   Processing chrome_100_percent.pak => llplugin\chrome_100_percent.pak ... 1 files
+2026-12-06T18:59:24.6569081Z   Processing chrome_200_percent.pak => llplugin\chrome_200_percent.pak ... 1 files
+2026-12-06T18:59:24.6569982Z   Processing resources.pak => llplugin\resources.pak ... 1 files
+2026-12-06T18:59:24.6570514Z   Processing icudtl.dat => llplugin\icudtl.dat ... 1 files
+2026-12-06T18:59:24.6570956Z   Processing am.pak => llplugin\locales\am.pak ... 1 files
+2026-12-06T18:59:24.6571396Z   Processing ar.pak => llplugin\locales\ar.pak ... 1 files
+2026-12-06T18:59:24.6571791Z   Processing bg.pak => llplugin\locales\bg.pak ... 1 files
+2026-12-06T18:59:24.6725690Z   Processing bn.pak => llplugin\locales\bn.pak ... 1 files
+2026-12-06T18:59:24.6726550Z   Processing ca.pak => llplugin\locales\ca.pak ... 1 files
+2026-12-06T18:59:24.6728465Z   Processing cs.pak => llplugin\locales\cs.pak ... 1 files
+2026-12-06T18:59:24.6729331Z   Processing da.pak => llplugin\locales\da.pak ... 1 files
+2026-12-06T18:59:24.6730051Z   Processing de.pak => llplugin\locales\de.pak ... 1 files
+2026-12-06T18:59:24.6730722Z   Processing el.pak => llplugin\locales\el.pak ... 1 files
+2026-12-06T18:59:24.6731454Z   Processing en-GB.pak => llplugin\locales\en-GB.pak ... 1 files
+2026-12-06T18:59:24.6732296Z   Processing en-US.pak => llplugin\locales\en-US.pak ... 1 files
+2026-12-06T18:59:24.6733138Z   Processing es-419.pak => llplugin\locales\es-419.pak ... 1 files
+2026-12-06T18:59:24.6733924Z   Processing es.pak => llplugin\locales\es.pak ... 1 files
+2026-12-06T18:59:24.6734721Z   Processing et.pak => llplugin\locales\et.pak ... 1 files
+2026-12-06T18:59:24.6735495Z   Processing fa.pak => llplugin\locales\fa.pak ... 1 files
+2026-12-06T18:59:24.6736295Z   Processing fi.pak => llplugin\locales\fi.pak ... 1 files
+2026-12-06T18:59:24.6737090Z   Processing fil.pak => llplugin\locales\fil.pak ... 1 files
+2026-12-06T18:59:24.6881945Z   Processing fr.pak => llplugin\locales\fr.pak ... 1 files
+2026-12-06T18:59:24.6882966Z   Processing gu.pak => llplugin\locales\gu.pak ... 1 files
+2026-12-06T18:59:24.6883604Z   Processing he.pak => llplugin\locales\he.pak ... 1 files
+2026-12-06T18:59:24.6884104Z   Processing hi.pak => llplugin\locales\hi.pak ... 1 files
+2026-12-06T18:59:24.6884586Z   Processing hr.pak => llplugin\locales\hr.pak ... 1 files
+2026-12-06T18:59:24.6885052Z   Processing hu.pak => llplugin\locales\hu.pak ... 1 files
+2026-12-06T18:59:24.6885806Z   Processing id.pak => llplugin\locales\id.pak ... 1 files
+2026-12-06T18:59:24.6886259Z   Processing it.pak => llplugin\locales\it.pak ... 1 files
+2026-12-06T18:59:24.6886668Z   Processing ja.pak => llplugin\locales\ja.pak ... 1 files
+2026-12-06T18:59:24.6887106Z   Processing kn.pak => llplugin\locales\kn.pak ... 1 files
+2026-12-06T18:59:24.6887558Z   Processing ko.pak => llplugin\locales\ko.pak ... 1 files
+2026-12-06T18:59:24.6888020Z   Processing lt.pak => llplugin\locales\lt.pak ... 1 files
+2026-12-06T18:59:24.6888474Z   Processing lv.pak => llplugin\locales\lv.pak ... 1 files
+2026-12-06T18:59:24.7038132Z   Processing ml.pak => llplugin\locales\ml.pak ... 1 files
+2026-12-06T18:59:24.7038998Z   Processing mr.pak => llplugin\locales\mr.pak ... 1 files
+2026-12-06T18:59:24.7039778Z   Processing ms.pak => llplugin\locales\ms.pak ... 1 files
+2026-12-06T18:59:24.7040547Z   Processing nb.pak => llplugin\locales\nb.pak ... 1 files
+2026-12-06T18:59:24.7041441Z   Processing nl.pak => llplugin\locales\nl.pak ... 1 files
+2026-12-06T18:59:24.7042869Z   Processing pl.pak => llplugin\locales\pl.pak ... 1 files
+2026-12-06T18:59:24.7044086Z   Processing pt-BR.pak => llplugin\locales\pt-BR.pak ... 1 files
+2026-12-06T18:59:24.7044636Z   Processing pt-PT.pak => llplugin\locales\pt-PT.pak ... 1 files
+2026-12-06T18:59:24.7045150Z   Processing ro.pak => llplugin\locales\ro.pak ... 1 files
+2026-12-06T18:59:24.7045644Z   Processing ru.pak => llplugin\locales\ru.pak ... 1 files
+2026-12-06T18:59:24.7046102Z   Processing sk.pak => llplugin\locales\sk.pak ... 1 files
+2026-12-06T18:59:24.7046555Z   Processing sl.pak => llplugin\locales\sl.pak ... 1 files
+2026-12-06T18:59:24.7047014Z   Processing sr.pak => llplugin\locales\sr.pak ... 1 files
+2026-12-06T18:59:24.7047473Z   Processing sv.pak => llplugin\locales\sv.pak ... 1 files
+2026-12-06T18:59:24.7194235Z   Processing sw.pak => llplugin\locales\sw.pak ... 1 files
+2026-12-06T18:59:24.7195631Z   Processing ta.pak => llplugin\locales\ta.pak ... 1 files
+2026-12-06T18:59:24.7196221Z   Processing te.pak => llplugin\locales\te.pak ... 1 files
+2026-12-06T18:59:24.7196816Z   Processing th.pak => llplugin\locales\th.pak ... 1 files
+2026-12-06T18:59:24.7197335Z   Processing tr.pak => llplugin\locales\tr.pak ... 1 files
+2026-12-06T18:59:24.7197842Z   Processing uk.pak => llplugin\locales\uk.pak ... 1 files
+2026-12-06T18:59:24.7198350Z   Processing vi.pak => llplugin\locales\vi.pak ... 1 files
+2026-12-06T18:59:24.7199135Z   Processing zh-CN.pak => llplugin\locales\zh-CN.pak ... 1 files
+2026-12-06T18:59:24.7199735Z   Processing zh-TW.pak => llplugin\locales\zh-TW.pak ... 1 files
+2026-12-06T18:59:24.7200286Z   Processing libvlc.dll => llplugin\libvlc.dll ... 1 files
+2026-12-06T18:59:24.7201210Z   Processing libvlccore.dll => llplugin\libvlccore.dll ... 1 files
+2026-12-06T18:59:25.0007953Z   Processing plugins/ => llplugin\plugins/ ... 367 files
+2026-12-06T18:59:25.0008427Z   ================ Created base package  copied_deps
+2026-12-06T18:59:25.0009057Z   touched D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/newview/Release/copy_touched.bat
+2026-12-06T18:59:25.0009862Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/newview/CMakeLists.txt
+2026-12-06T18:59:25.2979284Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llcharacter/CMakeLists.txt
+2026-12-06T18:59:25.3145228Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llaudio/CMakeLists.txt
+2026-12-06T18:59:25.3372329Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llimagej2coj/CMakeLists.txt
+2026-12-06T18:59:25.3651983Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llinventory/CMakeLists.txt
+2026-12-06T18:59:25.4833383Z   llanimationstates.cpp
+2026-12-06T18:59:25.5178337Z   llaudioengine.cpp
+2026-12-06T18:59:25.5478991Z   llbvhloader.cpp
+2026-12-06T18:59:25.5479555Z   llcharacter.cpp
+2026-12-06T18:59:25.7499729Z   lleditingmotion.cpp
+2026-12-06T18:59:25.9597673Z   lllistener.cpp
+2026-12-06T18:59:26.1272874Z   llaudiodecodemgr.cpp
+2026-12-06T18:59:26.2408475Z   llvorbisencode.cpp
+2026-12-06T18:59:26.3935936Z   llimagej2coj.cpp
+2026-12-06T18:59:27.1317341Z   llaudioengine_openal.cpp
+2026-12-06T18:59:28.1765184Z   llgesture.cpp
+2026-12-06T18:59:28.7522401Z   lllistener_openal.cpp
+2026-12-06T18:59:29.0843166Z   llhandmotion.cpp
+2026-12-06T18:59:30.2746222Z   llheadrotmotion.cpp
+2026-12-06T18:59:30.8634820Z   lljoint.cpp
+2026-12-06T18:59:31.1796748Z   lljointsolverrp3.cpp
+2026-12-06T18:59:32.6952860Z   llkeyframefallmotion.cpp
+2026-12-06T18:59:33.1332725Z   llkeyframemotion.cpp
+2026-12-06T18:59:35.4425902Z   llkeyframestandmotion.cpp
+2026-12-06T18:59:35.5404536Z   llkeyframewalkmotion.cpp
+2026-12-06T18:59:35.7482308Z   llmotioncontroller.cpp
+2026-12-06T18:59:36.0566626Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/viewer_components/login/CMakeLists.txt
+2026-12-06T18:59:37.9015908Z   llcategory.cpp
+2026-12-06T18:59:38.1366547Z   llmotion.cpp
+2026-12-06T18:59:38.1989456Z   llfoldertype.cpp
+2026-12-06T18:59:38.4017842Z   llmultigesture.cpp
+2026-12-06T18:59:38.6478583Z   llinventory.cpp
+2026-12-06T18:59:39.2461155Z   llinventorydefines.cpp
+2026-12-06T18:59:39.6537289Z   llpose.cpp
+2026-12-06T18:59:40.0132112Z   lltargetingmotion.cpp
+2026-12-06T18:59:40.2944215Z   llinventorysettings.cpp
+2026-12-06T18:59:41.3762298Z   llvisualparam.cpp
+2026-12-06T18:59:42.0925345Z   llinventorytype.cpp
+2026-12-06T18:59:43.4265310Z   lllandmark.cpp
+2026-12-06T18:59:43.4997498Z   llnotecard.cpp
+2026-12-06T18:59:45.4547981Z   llparcel.cpp
+2026-12-06T18:59:45.5856148Z   llpermissions.cpp
+2026-12-06T18:59:45.8146428Z   llsaleinfo.cpp
+2026-12-06T18:59:46.0805748Z   llsettingsbase.cpp
+2026-12-06T18:59:47.1991166Z   llsettingsdaycycle.cpp
+2026-12-06T18:59:47.3872059Z   llsettingssky.cpp
+2026-12-06T18:59:49.1767816Z   llsettingswater.cpp
+2026-12-06T18:59:50.3346506Z   lltransactionflags.cpp
+2026-12-06T18:59:52.6464750Z   lluserrelations.cpp
+2026-12-06T18:59:53.4148893Z   lllogin.cpp
+2026-12-06T18:59:53.6245785Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llphysicsextensionsos/CMakeLists.txt
+2026-12-06T18:59:53.6970437Z   llaudio.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llaudio\Release\llaudio.lib
+2026-12-06T18:59:53.8480759Z   llconvexdecomposition.cpp
+2026-12-06T18:59:54.0243169Z   llconvexdecompositionvhacd.cpp
+2026-12-06T18:59:54.1540682Z   llpathinglib.cpp
+2026-12-06T18:59:54.2450578Z   LLPathingLibStubImpl.cpp
+2026-12-06T18:59:54.4716265Z   llimagej2coj.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llimagej2coj\Release\llimagej2coj.lib
+2026-12-06T18:59:54.5100116Z   llphysicsextensions.cpp
+2026-12-06T18:59:54.6036957Z   llinventory.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llinventory\Release\llinventory.lib
+2026-12-06T18:59:54.6593210Z   LLPhysicsExtensionsStubImpl.cpp
+2026-12-06T18:59:54.8853178Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llimage/CMakeLists.txt
+2026-12-06T18:59:55.2782006Z   llimagebmp.cpp
+2026-12-06T18:59:55.2937966Z   llimage.cpp
+2026-12-06T18:59:55.3415235Z   llimagedimensionsinfo.cpp
+2026-12-06T18:59:55.5602223Z   llimagedxt.cpp
+2026-12-06T18:59:57.5289452Z   llimagefilter.cpp
+2026-12-06T18:59:57.9072663Z   llimagej2c.cpp
+2026-12-06T18:59:58.8609165Z   llimagejpeg.cpp
+2026-12-06T18:59:59.6705051Z   llimagepng.cpp
+2026-12-06T19:00:01.0544006Z   llimagetga.cpp
+2026-12-06T19:00:01.3076520Z   llimageworker.cpp
+2026-12-06T19:00:02.2849749Z   llpngwrapper.cpp
+2026-12-06T19:00:04.5261691Z   llcharacter.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llcharacter\Release\llcharacter.lib
+2026-12-06T19:00:04.7870984Z   llphysicsextensionsos.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llphysicsextensionsos\Release\llphysicsextensionsos.lib
+2026-12-06T19:00:06.6812042Z   llimage.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llimage\Release\llimage.lib
+2026-12-06T19:00:06.8379481Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llwindow/CMakeLists.txt
+2026-12-06T19:00:07.3201901Z   llcursortypes.cpp
+2026-12-06T19:00:07.3425095Z   llgamecontrol.cpp
+2026-12-06T19:00:07.5096949Z   llgamecontroltranslator.cpp
+2026-12-06T19:00:07.5409729Z   llkeyboard.cpp
+2026-12-06T19:00:08.1666529Z   llkeyboardheadless.cpp
+2026-12-06T19:00:08.4807468Z   llsdl.cpp
+2026-12-06T19:00:09.1804843Z   llwindowheadless.cpp
+2026-12-06T19:00:09.3816802Z   llwindowcallbacks.cpp
+2026-12-06T19:00:09.5915602Z   llwindow.cpp
+2026-12-06T19:00:09.6375818Z   llwindowwin32.cpp
+2026-12-06T19:00:09.8564941Z   lldxhardware.cpp
+2026-12-06T19:00:12.5651315Z   llkeyboardwin32.cpp
+2026-12-06T19:00:12.7047995Z   lldragdropwin32.cpp
+2026-12-06T19:00:13.4858030Z   llmousehandler.cpp
+2026-12-06T19:00:13.7859660Z   lllogin.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\viewer_components\login\Release\lllogin.lib
+2026-12-06T19:00:24.3872226Z   llwindow.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llwindow\Release\llwindow.lib
+2026-12-06T19:00:24.5121947Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llrender/CMakeLists.txt
+2026-12-06T19:00:24.6254494Z   llcubemap.cpp
+2026-12-06T19:00:24.6255132Z   llcubemaparray.cpp
+2026-12-06T19:00:24.6256534Z   llfontbitmapcache.cpp
+2026-12-06T19:00:24.6256996Z   llfontfreetype.cpp
+2026-12-06T19:00:26.2346146Z   llfontfreetypesvg.cpp
+2026-12-06T19:00:26.9381353Z   llfontgl.cpp
+2026-12-06T19:00:28.2521898Z   llfontvertexbuffer.cpp
+2026-12-06T19:00:28.3291414Z   llfontregistry.cpp
+2026-12-06T19:00:28.5324964Z   llgl.cpp
+2026-12-06T19:00:30.0175758Z   llglslshader.cpp
+2026-12-06T19:00:30.4566495Z   llgltexture.cpp
+2026-12-06T19:00:32.4620377Z   llimagegl.cpp
+2026-12-06T19:00:33.6785283Z   llrender.cpp
+2026-12-06T19:00:35.9776655Z   llrender2dutils.cpp
+2026-12-06T19:00:38.1527654Z   llrendernavprim.cpp
+2026-12-06T19:00:39.5643730Z   llrendersphere.cpp
+2026-12-06T19:00:39.6673658Z   llrendertarget.cpp
+2026-12-06T19:00:40.0736469Z   llshadermgr.cpp
+2026-12-06T19:00:41.8261368Z   lltexture.cpp
+2026-12-06T19:00:41.9600458Z   lltexturemanagerbridge.cpp
+2026-12-06T19:00:42.4678932Z   lluiimage.cpp
+2026-12-06T19:00:43.0773766Z   llvertexbuffer.cpp
+2026-12-06T19:00:43.3849274Z   llglcommonfunc.cpp
+2026-12-06T19:00:48.0677824Z   llrender.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llrender\Release\llrender.lib
+2026-12-06T19:00:48.2401670Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llprimitive/CMakeLists.txt
+2026-12-06T19:00:48.2403271Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llappearance/CMakeLists.txt
+2026-12-06T19:00:48.3964594Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/llui/CMakeLists.txt
+2026-12-06T19:00:48.5579628Z   llaccordionctrl.cpp
+2026-12-06T19:00:48.5605242Z   llaccordionctrltab.cpp
+2026-12-06T19:00:48.5716545Z   llbadge.cpp
+2026-12-06T19:00:48.5740534Z   llbadgeholder.cpp
+2026-12-06T19:00:48.8025568Z   lldaeloader.cpp
+2026-12-06T19:00:49.0079283Z   llgltfmaterial.cpp
+2026-12-06T19:00:49.0557766Z   llmaterialid.cpp
+2026-12-06T19:00:49.2757659Z   llavatarappearance.cpp
+2026-12-06T19:00:49.4907780Z   llavatarjoint.cpp
+2026-12-06T19:00:49.9129621Z   llmaterial.cpp
+2026-12-06T19:00:50.1478031Z   llavatarjointmesh.cpp
+2026-12-06T19:00:50.5384361Z   lldriverparam.cpp
+2026-12-06T19:00:52.6503332Z   llmaterialtable.cpp
+2026-12-06T19:00:55.3870741Z   llmediaentry.cpp
+2026-12-06T19:00:55.9652305Z   llmodel.cpp
+2026-12-06T19:01:02.0025562Z   llmodelloader.cpp
+2026-12-06T19:01:05.7385395Z   lllocaltextureobject.cpp
+2026-12-06T19:01:06.2075267Z   llpolyskeletaldistortion.cpp
+2026-12-06T19:01:06.8022308Z   llprimitive.cpp
+2026-12-06T19:01:07.7656160Z   llpolymesh.cpp
+2026-12-06T19:01:08.7097758Z   llbadgeowner.cpp
+2026-12-06T19:01:13.7088225Z   llprimtexturelist.cpp
+2026-12-06T19:01:16.1410006Z   lltextureanim.cpp
+2026-12-06T19:01:18.6051853Z   lltextureentry.cpp
+2026-12-06T19:01:19.5905560Z   lltreeparams.cpp
+2026-12-06T19:01:20.5754766Z   llbutton.cpp
+2026-12-06T19:01:22.4981859Z   llvolumemessage.cpp
+2026-12-06T19:01:23.2794128Z   material_codes.cpp
+2026-12-06T19:01:24.0606988Z   llpolymorph.cpp
+2026-12-06T19:01:24.9984252Z   lltexglobalcolor.cpp
+2026-12-06T19:01:27.7575010Z   lltexlayer.cpp
+2026-12-06T19:01:29.5963865Z   llchatentry.cpp
+2026-12-06T19:01:30.7526177Z   llchatmentionhelper.cpp
+2026-12-06T19:01:33.6300704Z   lltexlayerparams.cpp
+2026-12-06T19:01:34.7246367Z   llcheckboxctrl.cpp
+2026-12-06T19:01:35.8028244Z   llwearable.cpp
+2026-12-06T19:01:36.2574150Z   llwearabledata.cpp
+2026-12-06T19:01:47.6708978Z   llwearabletype.cpp
+2026-12-06T19:01:48.1596389Z   llviewervisualparam.cpp
+2026-12-06T19:01:48.9073602Z   llclipboard.cpp
+2026-12-06T19:01:49.5481599Z   llavatarappearancedefines.cpp
+2026-12-06T19:01:52.3779657Z   llcombobox.cpp
+2026-12-06T19:01:53.7206269Z   llprimitive.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llprimitive\Release\llprimitive.lib
+2026-12-06T19:01:56.1333312Z   llcommandmanager.cpp
+2026-12-06T19:01:58.1613151Z   llconsole.cpp
+2026-12-06T19:01:59.0090624Z   llcontainerview.cpp
+2026-12-06T19:01:59.2151921Z   llctrlselectioninterface.cpp
+2026-12-06T19:02:00.0908687Z   llappearance.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llappearance\Release\llappearance.lib
+2026-12-06T19:02:02.6285865Z   lldockablefloater.cpp
+2026-12-06T19:02:10.9014340Z   lldockcontrol.cpp
+2026-12-06T19:02:12.4501339Z   lldraghandle.cpp
+2026-12-06T19:02:12.7763346Z   lleditmenuhandler.cpp
+2026-12-06T19:02:12.9297090Z   llemojidictionary.cpp
+2026-12-06T19:02:14.0771871Z   llemojihelper.cpp
+2026-12-06T19:02:16.8264150Z   llf32uictrl.cpp
+2026-12-06T19:02:18.7009116Z   llfiltereditor.cpp
+2026-12-06T19:02:23.5159575Z   llflashtimer.cpp
+2026-12-06T19:02:23.6109690Z   llflatlistview.cpp
+2026-12-06T19:02:24.1097911Z   llfloater.cpp
+2026-12-06T19:02:25.4967546Z   llfloaterreg.cpp
+2026-12-06T19:02:27.0530186Z   llfloaterreglistener.cpp
+2026-12-06T19:02:36.4606649Z   llflyoutbutton.cpp
+2026-12-06T19:02:37.4357332Z   llfocusmgr.cpp
+2026-12-06T19:02:38.7955675Z   llgestureautocompletehelper.cpp
+2026-12-06T19:02:45.7371332Z   llfolderview.cpp
+2026-12-06T19:02:48.1157259Z   llfolderviewitem.cpp
+2026-12-06T19:02:48.6098866Z   llfolderviewmodel.cpp
+2026-12-06T19:02:48.8024109Z   lliconctrl.cpp
+2026-12-06T19:02:54.2003123Z   llkeywords.cpp
+2026-12-06T19:02:56.1869649Z   lllayoutstack.cpp
+2026-12-06T19:03:04.8647481Z   lllineeditor.cpp
+2026-12-06T19:03:05.0252376Z   llloadingindicator.cpp
+2026-12-06T19:03:10.9171206Z   lllocalcliprect.cpp
+2026-12-06T19:03:11.9991106Z   llmenubutton.cpp
+2026-12-06T19:03:13.4500594Z   llmenugl.cpp
+2026-12-06T19:03:15.1075753Z   llmodaldialog.cpp
+2026-12-06T19:03:24.7852467Z   llmultifloater.cpp
+2026-12-06T19:03:25.0101807Z   llmultislider.cpp
+2026-12-06T19:03:28.9619145Z   llmultisliderctrl.cpp
+2026-12-06T19:03:37.2027103Z   llnotifications.cpp
+2026-12-06T19:03:42.6833545Z   llnotificationslistener.cpp
+2026-12-06T19:03:44.8173175Z   llnotificationsutil.cpp
+2026-12-06T19:03:46.9277345Z   llpanel.cpp
+2026-12-06T19:03:49.5205099Z   llprogressbar.cpp
+2026-12-06T19:03:53.9984343Z   llradiogroup.cpp
+2026-12-06T19:04:01.3156437Z   llresizebar.cpp
+2026-12-06T19:04:07.4143812Z   llresizehandle.cpp
+2026-12-06T19:04:07.8211137Z   llresmgr.cpp
+2026-12-06T19:04:09.9803726Z   llrngwriter.cpp
+2026-12-06T19:04:10.2898536Z   llscrollbar.cpp
+2026-12-06T19:04:14.5351520Z   llscrollcontainer.cpp
+2026-12-06T19:04:15.0984229Z   llscrollingpanellist.cpp
+2026-12-06T19:04:18.6812975Z   llscrolllistcell.cpp
+2026-12-06T19:04:21.4806324Z   llscrolllistcolumn.cpp
+2026-12-06T19:04:25.7207737Z   llscrolllistctrl.cpp
+2026-12-06T19:04:28.8468594Z   llscrolllistitem.cpp
+2026-12-06T19:04:29.2224832Z   llsearcheditor.cpp
+2026-12-06T19:04:33.6622803Z   llslider.cpp
+2026-12-06T19:04:34.1002624Z   llsliderctrl.cpp
+2026-12-06T19:04:37.6973273Z   llspellcheck.cpp
+2026-12-06T19:04:47.8628693Z   llspinctrl.cpp
+2026-12-06T19:04:50.8494915Z   llstatbar.cpp
+2026-12-06T19:04:53.7517236Z   llstatgraph.cpp
+2026-12-06T19:04:54.1043413Z   llstatview.cpp
+2026-12-06T19:05:00.6237941Z   llstyle.cpp
+2026-12-06T19:05:00.8271531Z   lltabcontainer.cpp
+2026-12-06T19:05:04.2418908Z   lltextbase.cpp
+2026-12-06T19:05:04.8136578Z   lltextbox.cpp
+2026-12-06T19:05:07.4107410Z   lltexteditor.cpp
+2026-12-06T19:05:15.0919166Z   lltextparser.cpp
+2026-12-06T19:05:18.6741913Z   lltextutil.cpp
+2026-12-06T19:05:19.8781972Z   lltextvalidate.cpp
+2026-12-06T19:05:22.7079902Z   lltimectrl.cpp
+2026-12-06T19:05:30.2763798Z   lltrans.cpp
+2026-12-06T19:05:30.4795508Z   lltransutil.cpp
+2026-12-06T19:05:33.3882934Z   lltoggleablemenu.cpp
+2026-12-06T19:05:33.9656418Z   lltoolbar.cpp
+2026-12-06T19:05:34.0495392Z   lltooltip.cpp
+2026-12-06T19:05:38.9414231Z   llui.cpp
+2026-12-06T19:05:47.6545303Z   lluicolor.cpp
+2026-12-06T19:05:48.3583949Z   lluicolortable.cpp
+2026-12-06T19:05:53.0365255Z   lluictrl.cpp
+2026-12-06T19:05:55.6609430Z   lluictrlfactory.cpp
+2026-12-06T19:05:59.6658864Z   lluistring.cpp
+2026-12-06T19:06:01.9544706Z   lluiusage.cpp
+2026-12-06T19:06:02.2953030Z   llundo.cpp
+2026-12-06T19:06:02.5009657Z   llurlaction.cpp
+2026-12-06T19:06:03.8133021Z   llurlentry.cpp
+2026-12-06T19:06:08.3589873Z   llurlmatch.cpp
+2026-12-06T19:06:12.3443217Z   llurlregistry.cpp
+2026-12-06T19:06:14.7244638Z   llviewborder.cpp
+2026-12-06T19:06:15.2019799Z   llviewinject.cpp
+2026-12-06T19:06:21.5250471Z   llviewmodel.cpp
+2026-12-06T19:06:22.2762692Z   llview.cpp
+2026-12-06T19:06:24.5275681Z   llviewquery.cpp
+2026-12-06T19:06:28.6727869Z   llviewereventrecorder.cpp
+2026-12-06T19:06:31.5221667Z   llvirtualtrackball.cpp
+2026-12-06T19:06:32.3706603Z   llwindowshade.cpp
+2026-12-06T19:06:42.3441114Z   llxuiparser.cpp
+2026-12-06T19:06:42.7799035Z   llxyvector.cpp
+2026-12-06T19:06:54.5903532Z   llui.vcxproj -> D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\llui\Release\llui.lib
+2026-12-06T19:06:54.6683821Z   Building Custom Rule D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/indra/newview/CMakeLists.txt
+2026-12-06T19:06:55.0291296Z   cmake_pch.cxx
+2026-12-06T19:07:06.3120156Z   gltfscenemanager.cpp
+2026-12-06T19:07:06.3120550Z   hybridworld_state.cpp
+2026-12-06T19:07:06.3120879Z   hybridworld_render_adapter.cpp
+2026-12-06T19:07:06.3121202Z   hybridworld_scene.cpp
+2026-12-06T19:07:06.5838882Z   hybridworld_presentation_adapter.cpp
+2026-12-06T19:07:06.9162527Z   hybridworld_input_router.cpp
+2026-12-06T19:07:06.9805792Z   hybridworld_character_controller.cpp
+2026-12-06T19:07:06.9863020Z   hybridworld_sync_protocol.cpp
+2026-12-06T19:07:07.2462607Z   hybridworld_sync_client.cpp
+2026-12-06T19:07:08.2215427Z   hybridworld_controller.cpp
+2026-12-06T19:07:08.6540468Z   hybridworld_viewer_bridge.cpp
+2026-12-06T19:07:08.7784782Z   asset.cpp
+2026-12-06T19:07:09.0141153Z   accessor.cpp
+2026-12-06T19:07:10.5657496Z   primitive.cpp
+2026-12-06T19:07:14.9730796Z   animation.cpp
+2026-12-06T19:07:15.5826576Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(74,39): error C2662: 'LLSpatialPartition *LLSpatialGroup::getSpatialPartition(void)': cannot convert 'this' pointer from 'const LLSpatialGroup' to 'LLSpatialGroup &' [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:15.7863752Z   (compiling source file '../../indra/newview/hybridworld/hybridworld_viewer_bridge.cpp')
+2026-12-06T19:07:15.9892192Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(74,32):
+2026-12-06T19:07:16.1923726Z       Conversion loses qualifiers
+2026-12-06T19:07:16.3958114Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\llspatialpartition.h(314,25):
+2026-12-06T19:07:16.5989565Z       see declaration of 'LLSpatialGroup::getSpatialPartition'
+2026-12-06T19:07:16.9901378Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(74,39):
+2026-12-06T19:07:17.2557091Z       while trying to match the argument list '()'
+2026-12-06T19:07:17.6150554Z   
+2026-12-06T19:07:18.0059151Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,31): error C2662: 'LLViewerOctreeGroup::element_iter LLViewerOctreeGroup::getDataBegin(void)': cannot convert 'this' pointer from 'const LLSpatialGroup' to 'LLViewerOctreeGroup &' [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:18.3657477Z   (compiling source file '../../indra/newview/hybridworld/hybridworld_viewer_bridge.cpp')
+2026-12-06T19:07:18.6473684Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,24):
+2026-12-06T19:07:18.9754110Z       Conversion loses qualifiers
+2026-12-06T19:07:19.2415710Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\llvieweroctree.h(245,18):
+2026-12-06T19:07:19.3942259Z       see declaration of 'LLViewerOctreeGroup::getDataBegin'
+2026-12-06T19:07:19.5863846Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,31):
+2026-12-06T19:07:19.7744935Z       while trying to match the argument list '()'
+2026-12-06T19:07:19.9779849Z   
+2026-12-06T19:07:20.1812963Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,60): error C2662: 'LLViewerOctreeGroup::element_iter LLViewerOctreeGroup::getDataEnd(void)': cannot convert 'this' pointer from 'const LLSpatialGroup' to 'LLViewerOctreeGroup &' [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:20.3849247Z   (compiling source file '../../indra/newview/hybridworld/hybridworld_viewer_bridge.cpp')
+2026-12-06T19:07:20.6348955Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,53):
+2026-12-06T19:07:20.8382741Z       Conversion loses qualifiers
+2026-12-06T19:07:20.9943700Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\llvieweroctree.h(246,18):
+2026-12-06T19:07:21.1818950Z       see declaration of 'LLViewerOctreeGroup::getDataEnd'
+2026-12-06T19:07:21.3544041Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,60):
+2026-12-06T19:07:21.5108309Z       while trying to match the argument list '()'
+2026-12-06T19:07:21.5410144Z   
+2026-12-06T19:07:21.5433074Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,50): error C2088: built-in operator '!=' cannot be applied to an operand of type '_T' [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:21.7484433Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,50): error C2088:         with [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:21.9962038Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,50): error C2088:         [ [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:22.3708166Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,50): error C2088:             _T=LLViewerOctreeGroup::element_iter [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:22.7773275Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(100,50): error C2088:         ] [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:23.1831148Z   (compiling source file '../../indra/newview/hybridworld/hybridworld_viewer_bridge.cpp')
+2026-12-06T19:07:23.5745140Z   
+2026-12-06T19:07:23.9497121Z D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(102,35): error C2440: 'initializing': cannot convert from 'LLViewerOctreeEntryData *' to 'LLDrawable *' [D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\build-vc170-64\newview\secondlife-bin.vcxproj]
+2026-12-06T19:07:24.2153628Z   (compiling source file '../../indra/newview/hybridworld/hybridworld_viewer_bridge.cpp')
+2026-12-06T19:07:24.6218801Z       D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\indra\newview\hybridworld\hybridworld_viewer_bridge.cpp(102,35):
+2026-12-06T19:07:24.6220240Z       Cast from base to derived requires dynamic_cast or static_cast
+2026-12-06T19:07:24.6220926Z   
+2026-12-06T19:07:24.6221299Z   llgltfloader.cpp
+2026-12-06T19:07:24.6221787Z   groupchatlistener.cpp
+2026-12-06T19:07:27.3893497Z   llaccountingcostmanager.cpp
+2026-12-06T19:07:30.8444420Z   llaisapi.cpp
+2026-12-06T19:07:31.3940483Z   llagent.cpp
+2026-12-06T19:07:31.4542424Z   llagentaccess.cpp
+2026-12-06T19:07:31.4592749Z   llagentbenefits.cpp
+2026-12-06T19:07:33.2991932Z   llagentcamera.cpp
+2026-12-06T19:07:51.7668124Z   llagentdata.cpp
+2026-12-06T19:07:52.1730806Z   llagentlanguage.cpp
+2026-12-06T19:07:55.7537024Z   llagentlistener.cpp
+2026-12-06T19:07:55.9572032Z   llagentpicksinfo.cpp
+2026-12-06T19:07:57.2559006Z   llagentpilot.cpp
+2026-12-06T19:07:57.3817041Z   llagentui.cpp
+2026-12-06T19:07:58.8350347Z   llagentwearables.cpp
+2026-12-06T19:08:07.0765641Z   llanimstatelabels.cpp
+2026-12-06T19:08:07.7962630Z   llappcorehttp.cpp
+2026-12-06T19:08:12.9518126Z   llappearancelistener.cpp
+2026-12-06T19:08:13.8315488Z   llappearancemgr.cpp
+2026-12-06T19:08:16.8497819Z   llappviewer.cpp
+2026-12-06T19:08:17.0377858Z   llappviewerlistener.cpp
+2026-12-06T19:08:18.8510464Z   llattachmentsmgr.cpp
+2026-12-06T19:08:20.8537020Z   llaudiosourcevo.cpp
+2026-12-06T19:08:28.5627186Z   llautoreplace.cpp
+2026-12-06T19:08:31.0014885Z   llavataractions.cpp
+2026-12-06T19:08:33.0838920Z   llavatariconctrl.cpp
+2026-12-06T19:08:44.5329682Z   llavatarlist.cpp
+2026-12-06T19:08:44.7986197Z   llavatarlistitem.cpp
+2026-12-06T19:08:51.5241424Z   llavatarrenderinfoaccountant.cpp
+2026-12-06T19:08:55.6513421Z   llavatarrendernotifier.cpp
+2026-12-06T19:08:58.9814192Z   llavatarpropertiesprocessor.cpp
+2026-12-06T19:09:04.6503041Z   llblockedlistitem.cpp
+2026-12-06T19:09:08.9895960Z   llblocklist.cpp
+2026-12-06T19:09:10.7414116Z   llbox.cpp
+2026-12-06T19:09:11.1632502Z   llbrowsernotification.cpp
+2026-12-06T19:09:18.6144227Z   llbuycurrencyhtml.cpp
+2026-12-06T19:09:19.0119620Z   llcallingcard.cpp
+2026-12-06T19:09:26.0086102Z   llchannelmanager.cpp
+2026-12-06T19:09:27.3690259Z   llchatbar.cpp
+2026-12-06T19:09:28.8301705Z   llchathistory.cpp
+2026-12-06T19:09:33.8677254Z   llchatitemscontainerctrl.cpp
+2026-12-06T19:09:34.2573112Z   llchatmsgbox.cpp
+2026-12-06T19:09:36.9467782Z   llchatservicehistory.cpp
+2026-12-06T19:09:42.0435552Z   llchatservicehistorycore.cpp
+2026-12-06T19:09:42.4032088Z   llchiclet.cpp
+2026-12-06T19:09:58.2780858Z   llchicletbar.cpp
+2026-12-06T19:09:58.7452609Z   llclassifiedinfo.cpp
+2026-12-06T19:09:58.8422468Z   llcofwearables.cpp
+2026-12-06T19:10:00.6041815Z   llcolorswatch.cpp
+2026-12-06T19:10:06.1857609Z   llcommanddispatcherlistener.cpp
+2026-12-06T19:10:07.9210688Z   llcommandhandler.cpp
+2026-12-06T19:10:09.6561293Z   llcommandlineparser.cpp
+2026-12-06T19:10:09.8448611Z   llcommunicationchannel.cpp
+2026-12-06T19:10:11.0586379Z   llcompilequeue.cpp
+2026-12-06T19:10:11.5320163Z   llconfirmationmanager.cpp
+2026-12-06T19:10:12.2359868Z   llcontrolavatar.cpp
+2026-12-06T19:10:13.0496454Z   llconversationlog.cpp
+2026-12-06T19:10:22.7605766Z   llconversationloglist.cpp
+2026-12-06T19:10:22.9634983Z   llconversationloglistitem.cpp
+2026-12-06T19:10:24.7157401Z   llconversationmodel.cpp
+2026-12-06T19:10:29.2653134Z   llconversationview.cpp
+2026-12-06T19:10:30.4692117Z   llcurrencyuimanager.cpp
+2026-12-06T19:10:33.2988903Z   llcylinder.cpp
+2026-12-06T19:10:33.4730376Z   lldateutil.cpp
+2026-12-06T19:10:33.9249866Z   lldebugmessagebox.cpp
+2026-12-06T19:10:36.7713830Z   lldebugview.cpp
+2026-12-06T19:10:37.3907394Z   lldeferredsounds.cpp
+2026-12-06T19:10:37.9906219Z   lldelayedgestureerror.cpp
+2026-12-06T19:10:38.7931651Z   lldirpicker.cpp
+2026-12-06T19:10:39.1319650Z   lldonotdisturbnotificationstorage.cpp
+2026-12-06T19:10:42.1183160Z   lldndbutton.cpp
+2026-12-06T19:10:44.4008392Z   lldrawable.cpp
+2026-12-06T19:10:44.6822306Z   lldrawpool.cpp
+2026-12-06T19:10:47.8572556Z   lldrawpoolalpha.cpp
+2026-12-06T19:10:53.3314842Z   lldrawpoolavatar.cpp
+2026-12-06T19:10:54.6299085Z   lldrawpoolbump.cpp
+2026-12-06T19:10:55.7243742Z   lldrawpoolmaterials.cpp
+2026-12-06T19:10:59.9469322Z   lldrawpoolpbropaque.cpp
+2026-12-06T19:11:03.7950844Z   lldrawpoolsimple.cpp
+2026-12-06T19:11:05.2978933Z   lldrawpoolsky.cpp
+2026-12-06T19:11:05.6114044Z   lldrawpoolterrain.cpp
+2026-12-06T19:11:06.0963338Z   lldrawpooltree.cpp
+2026-12-06T19:11:08.6921865Z   lldrawpoolwater.cpp
+2026-12-06T19:11:12.3827906Z   lldrawpoolwlsky.cpp
+2026-12-06T19:11:16.7302976Z   lldrawpoolwaterexclusion.cpp
+2026-12-06T19:11:16.9973709Z   lldynamictexture.cpp
+2026-12-06T19:11:21.3767335Z   llemote.cpp
+2026-12-06T19:11:24.6908611Z   llenvironment.cpp
+2026-12-06T19:11:25.8646769Z   llestateinfomodel.cpp
+2026-12-06T19:11:26.7242601Z   lleventnotifier.cpp
+2026-12-06T19:11:29.0234171Z   lleventpoll.cpp
+2026-12-06T19:11:32.5590914Z   llexpandabletextbox.cpp
+2026-12-06T19:11:34.1813686Z   llexperiencelog.cpp
+2026-12-06T19:11:36.2836208Z   llexternaleditor.cpp
+2026-12-06T19:11:38.6527899Z   llface.cpp
+2026-12-06T19:11:41.2720213Z   llfasttimerview.cpp
+2026-12-06T19:11:49.7373474Z   llfavoritesbar.cpp
+2026-12-06T19:11:51.7383643Z   llfeaturemanager.cpp
+2026-12-06T19:11:52.0855867Z   llfetchedgltfmaterial.cpp
+2026-12-06T19:11:56.6078708Z   llfilepicker.cpp
+2026-12-06T19:12:04.0367342Z   llfilteredwearablelist.cpp
+2026-12-06T19:12:07.2495378Z   llfirstuse.cpp
+2026-12-06T19:12:07.7653093Z   llflexibleobject.cpp
+2026-12-06T19:12:08.6571783Z   llfloater360capture.cpp
+2026-12-06T19:12:10.6619878Z   llfloaterabout.cpp
+2026-12-06T19:12:10.8642537Z   llfloateravatarwelcomepack.cpp
+2026-12-06T19:12:16.5349098Z   llfloaterbvhpreview.cpp
+2026-12-06T19:12:16.7713550Z   llfloaterauction.cpp
+2026-12-06T19:12:18.4455243Z   llfloaterautoreplacesettings.cpp
+2026-12-06T19:12:23.4484013Z   llfloateravatarpicker.cpp
+2026-12-06T19:12:24.0489006Z   llfloateravatarrendersettings.cpp
+2026-12-06T19:12:33.5659035Z   llfloateravatartextures.cpp
+2026-12-06T19:12:34.2985325Z   llfloaterbanduration.cpp
+2026-12-06T19:12:37.6771622Z   llfloaterbeacons.cpp
+2026-12-06T19:12:41.9601181Z   llfloaterbuildoptions.cpp
+2026-12-06T19:12:44.5090989Z   llfloaterbulkpermission.cpp
+2026-12-06T19:12:45.0562386Z   llfloaterbulkupload.cpp
+2026-12-06T19:12:45.8854909Z   llfloaterbump.cpp
+2026-12-06T19:12:50.0408753Z   llfloaterbuy.cpp
+2026-12-06T19:12:50.1835651Z   llfloaterbuycontents.cpp
+2026-12-06T19:12:51.3443681Z   llfloaterbuycurrency.cpp
+2026-12-06T19:12:53.4711873Z   llfloaterbuycurrencyhtml.cpp
+2026-12-06T19:12:57.1237294Z   llfloaterbuyland.cpp
+2026-12-06T19:12:57.6153974Z   llfloatercamera.cpp
+2026-12-06T19:12:57.9351366Z   llfloatercombatsettings.cpp
+2026-12-06T19:12:59.4129196Z   llfloatercamerapresets.cpp
+2026-12-06T19:13:03.7491342Z   llfloaterchangeitemthumbnail.cpp
+2026-12-06T19:13:03.9942458Z   llfloaterchatmentionpicker.cpp
+2026-12-06T19:13:09.9818299Z   llfloaterchatvoicevolume.cpp
+2026-12-06T19:13:10.7132989Z   llfloaterclassified.cpp
+2026-12-06T19:13:10.9978115Z   llfloatercolorpicker.cpp
+2026-12-06T19:13:11.4201004Z   llfloaterconversationlog.cpp
+2026-12-06T19:13:18.9020251Z   llfloaterconversationpreview.cpp
+2026-12-06T19:13:19.0579616Z   llfloatercreatelandmark.cpp
+2026-12-06T19:13:22.5070822Z   llfloaterdeleteprefpreset.cpp
+2026-12-06T19:13:26.3253548Z   llfloaterdestinations.cpp
+2026-12-06T19:13:30.4023626Z   llfloaterdirectory.cpp
+2026-12-06T19:13:32.4633778Z   llfloaterdisplayname.cpp
+2026-12-06T19:13:32.6070210Z   llfloatereditenvironmentbase.cpp
+2026-12-06T19:13:34.4840300Z   llfloatereditextdaycycle.cpp
+2026-12-06T19:13:36.4559847Z   llfloateremojipicker.cpp
+2026-12-06T19:13:39.4914946Z   llfloaterenvironmentadjust.cpp
+2026-12-06T19:13:46.0632264Z   llfloaterevent.cpp
+2026-12-06T19:13:48.4676767Z   llfloaterexperiencepicker.cpp
+2026-12-06T19:13:52.3932587Z   llfloaterexperienceprofile.cpp
+2026-12-06T19:13:53.4322222Z   llfloaterexperiences.cpp
+2026-12-06T19:13:59.0702937Z   llfloaterfixedenvironment.cpp
+2026-12-06T19:14:01.5289114Z   llfloaterfonttest.cpp
+2026-12-06T19:14:01.8375579Z   llfloaterforgetuser.cpp
+2026-12-06T19:14:07.0756919Z   llfloatergesture.cpp
+2026-12-06T19:14:07.1382049Z   llfloatergestureautocompletepicker.cpp
+2026-12-06T19:14:11.5489676Z   llfloatergltfasseteditor.cpp
+2026-12-06T19:14:13.8156658Z   llfloatergodtools.cpp
+2026-12-06T19:14:20.8859499Z   llfloatergotoline.cpp
+2026-12-06T19:14:21.2295134Z   llfloatergridstatus.cpp
+2026-12-06T19:14:21.2604956Z   llfloatergroupbulkban.cpp
+2026-12-06T19:14:21.8390291Z   llfloatergroupinvite.cpp
+2026-12-06T19:14:23.3001569Z   llfloatergroups.cpp
+2026-12-06T19:14:23.9811555Z   llfloaterhandler.cpp
+2026-12-06T19:14:28.3430093Z   llfloaterhelpbrowser.cpp
+2026-12-06T19:14:28.5895949Z   llfloaterhoverheight.cpp
+2026-12-06T19:14:30.1901237Z   llfloaterhud.cpp
+2026-12-06T19:14:33.9946438Z   llfloaterimagepreview.cpp
+2026-12-06T19:14:36.6081801Z   llfloaterimsessiontab.cpp
+2026-12-06T19:14:38.3580263Z   llfloaterimsession.cpp
+2026-12-06T19:14:42.6453399Z   llfloaterimcontainer.cpp
+2026-12-06T19:14:49.1038657Z   llfloaterinspect.cpp
+2026-12-06T19:14:52.2378937Z   llfloaterinventorysettings.cpp
+2026-12-06T19:14:55.9686039Z   llfloaterinventorythumbnailshelper.cpp
+2026-12-06T19:14:56.6883721Z   llfloaterjoin.cpp
+2026-12-06T19:14:57.2825561Z   llfloaterjoystick.cpp
+2026-12-06T19:15:00.6120735Z   llfloaterlagmeter.cpp
+2026-12-06T19:15:03.0863819Z   llfloaterland.cpp
+2026-12-06T19:15:03.3535069Z   llfloaterlandholdings.cpp
+2026-12-06T19:15:06.8083105Z   llfloaterlinkreplace.cpp
+2026-12-06T19:15:10.7185911Z   llfloaterloadprefpreset.cpp
+2026-12-06T19:15:16.9236765Z   llfloatermarketplacelistings.cpp
+2026-12-06T19:15:17.9816973Z   llfloatermap.cpp
+2026-12-06T19:15:21.6311112Z   llfloatermaturitydialog.cpp
+2026-12-06T19:15:24.5871906Z   llfloatermediasettings.cpp
+2026-12-06T19:15:24.9628086Z   llfloatermemleak.cpp
+2026-12-06T19:15:27.6382867Z   llfloatermodelpreview.cpp
+2026-12-06T19:15:28.9042766Z   llfloatermodeluploadbase.cpp
+2026-12-06T19:15:32.2675921Z   llfloatermyscripts.cpp
+2026-12-06T19:15:32.6741197Z   llfloatermyenvironment.cpp
+2026-12-06T19:15:35.8654211Z   llfloaternamedesc.cpp
+2026-12-06T19:15:37.1717685Z   llfloaternewfeaturenotification.cpp
+2026-12-06T19:15:38.3834381Z   llfloaternotificationsconsole.cpp
+2026-12-06T19:15:38.4303754Z   llfloaternotificationstabbed.cpp
+2026-12-06T19:15:43.9334392Z   llfloaterobjectweights.cpp
+2026-12-06T19:15:44.9348036Z   llfloateropenobject.cpp
+2026-12-06T19:15:52.3476054Z   llfloatersimplesnapshot.cpp
+2026-12-06T19:15:55.0063135Z   llfloaterpathfindingcharacters.cpp
+2026-12-06T19:15:56.1017142Z   llfloaterpathfindingconsole.cpp
+2026-12-06T19:15:59.9006617Z   llfloaterpathfindinglinksets.cpp
+2026-12-06T19:16:00.6872230Z   llfloaterpathfindingobjects.cpp
+2026-12-06T19:16:06.6576210Z   llfloaterpay.cpp
+2026-12-06T19:16:09.5963219Z   llfloaterperformance.cpp
+2026-12-06T19:16:11.7400678Z   llfloaterperms.cpp
+2026-12-06T19:16:13.4436931Z   llfloaterprofile.cpp
+2026-12-06T19:16:14.3656249Z   llfloaterpreference.cpp
+2026-12-06T19:16:20.2957018Z   llfloaterpreferencesgraphicsadvanced.cpp
+2026-12-06T19:16:22.8125723Z   llfloaterpreferenceviewadvanced.cpp
+2026-12-06T19:16:24.7988305Z   llfloaterpreviewtrash.cpp
+2026-12-06T19:16:26.1133644Z   llfloaterprofiletexture.cpp
+2026-12-06T19:16:33.7612304Z   llfloaterregiondebugconsole.cpp
+2026-12-06T19:16:37.9529831Z   llfloaterregioninfo.cpp
+2026-12-06T19:16:38.3714805Z   llfloaterreporter.cpp
+2026-12-06T19:16:45.8232198Z   llfloaterregionrestarting.cpp
+2026-12-06T19:16:49.2800731Z   llfloaterregionrestartschedule.cpp
+2026-12-06T19:16:56.9853174Z   llfloatersavecamerapreset.cpp
+2026-12-06T19:16:58.2302461Z   llfloatersaveprefpreset.cpp
+2026-12-06T19:16:58.8167011Z   llfloatersceneloadstats.cpp
+2026-12-06T19:16:59.0013755Z   llfloaterscriptdebug.cpp
+2026-12-06T19:17:07.6344080Z   llfloaterscriptedprefs.cpp
+2026-12-06T19:17:11.3709173Z   llfloaterscripting.cpp
+2026-12-06T19:17:13.1480883Z   llfloaterscriptlimits.cpp
+2026-12-06T19:17:13.3570925Z   llfloatersearch.cpp
+2026-12-06T19:17:16.4528389Z   llfloatersellland.cpp
+2026-12-06T19:17:22.4924845Z   llfloatersettingscolor.cpp
+2026-12-06T19:17:24.0838225Z   llfloatersettingsdebug.cpp
+2026-12-06T19:17:26.5395150Z   llfloatersidepanelcontainer.cpp
+2026-12-06T19:17:28.0009526Z   llfloaterslapptest.cpp
+2026-12-06T19:17:29.4496587Z   llfloatersnapshot.cpp
+2026-12-06T19:17:30.7172006Z   llfloaterspellchecksettings.cpp
+2026-12-06T19:17:33.7488482Z   llfloatertelehub.cpp
+2026-12-06T19:17:34.7808923Z   llfloatertestinspectors.cpp
+2026-12-06T19:17:37.5323851Z   llfloatertestlistview.cpp
+2026-12-06T19:17:38.6268317Z   llfloatertools.cpp
+2026-12-06T19:17:41.6273406Z   llfloatertopobjects.cpp
+2026-12-06T19:17:42.2234318Z   llfloatertos.cpp
+2026-12-06T19:17:42.3196021Z   llfloatertoybox.cpp
+2026-12-06T19:17:45.9122183Z   llfloatertranslationsettings.cpp
+2026-12-06T19:17:50.7148651Z   llfloateruipreview.cpp
+2026-12-06T19:17:51.7446760Z   llfloaterurlentry.cpp
+2026-12-06T19:17:54.4367530Z   llfloatervoicevolume.cpp
+2026-12-06T19:17:57.4549286Z   llfloaterwebcontent.cpp
+2026-12-06T19:17:58.1398626Z   llfloaterwebmodal.cpp
+2026-12-06T19:18:05.5687162Z   llfloaterwhitelistentry.cpp
+2026-12-06T19:18:08.1332905Z   llfloaterwindowsize.cpp
+2026-12-06T19:18:08.6964579Z   llfloaterworldmap.cpp
+2026-12-06T19:18:13.0280185Z   llfolderviewmodelinventory.cpp
+2026-12-06T19:18:13.0280930Z   llfollowcam.cpp
+2026-12-06T19:18:15.2328308Z   llfriendcard.cpp
+2026-12-06T19:18:19.4916252Z   llflyoutcombobtn.cpp
+2026-12-06T19:18:20.0809618Z   llflycam.cpp
+2026-12-06T19:18:20.5499932Z   llgesturelistener.cpp
+2026-12-06T19:18:20.7218766Z   llgesturemgr.cpp
+2026-12-06T19:18:23.8803246Z   llgiveinventory.cpp
+2026-12-06T19:18:27.8633833Z   llglsandbox.cpp
+2026-12-06T19:18:28.7117364Z   llgltffolderitem.cpp
+2026-12-06T19:18:29.4828336Z   llgltffoldermodel.cpp
+2026-12-06T19:18:30.4472532Z   llgltfmateriallist.cpp
+2026-12-06T19:18:36.5451014Z   llgltfmaterialpreviewmgr.cpp
+2026-12-06T19:18:39.1269283Z   llgroupactions.cpp
+2026-12-06T19:18:39.3303360Z   llgroupiconctrl.cpp
+2026-12-06T19:18:43.1247279Z   llgrouplist.cpp
+2026-12-06T19:18:45.4147170Z   llgroupmgr.cpp
+2026-12-06T19:18:46.1177919Z   llhasheduniqueid.cpp
+2026-12-06T19:18:46.3834847Z   llhints.cpp
+2026-12-06T19:18:53.3741306Z   llhttpretrypolicy.cpp
+2026-12-06T19:18:54.0778398Z   llhudeffect.cpp
+2026-12-06T19:18:56.0476227Z   llhudeffectbeam.cpp
+2026-12-06T19:18:56.4553230Z   llhudeffectlookat.cpp
+2026-12-06T19:18:57.1121976Z   llhudeffectpointat.cpp
+2026-12-06T19:19:05.2492784Z   llhudeffecttrail.cpp
+2026-12-06T19:19:07.2622118Z   llhudeffectblob.cpp
+2026-12-06T19:19:08.9495568Z   llhudeffectresetskeleton.cpp
+2026-12-06T19:19:10.4992047Z   llhudicon.cpp
+2026-12-06T19:19:11.5005729Z   llhudmanager.cpp
+2026-12-06T19:19:11.7809333Z   llhudnametag.cpp
+2026-12-06T19:19:15.4744211Z   llhudobject.cpp
+2026-12-06T19:19:17.3203472Z   llhudrender.cpp
+2026-12-06T19:19:17.5255084Z   llhudtext.cpp
+2026-12-06T19:19:17.9791661Z   llhudview.cpp
+2026-12-06T19:19:18.7923753Z   llimagefiltersmanager.cpp
+2026-12-06T19:19:19.4022727Z   llimhandler.cpp
+2026-12-06T19:19:21.0598346Z   llimprocessing.cpp
+2026-12-06T19:19:22.9839904Z   llimview.cpp
+2026-12-06T19:19:25.9389600Z   llinspect.cpp
+2026-12-06T19:19:28.3002483Z   llinspectavatar.cpp
+2026-12-06T19:19:31.6163734Z   llinspectgroup.cpp
+2026-12-06T19:19:35.4464847Z   llinspectobject.cpp
+2026-12-06T19:19:36.0409556Z   llinspectremoteobject.cpp
+2026-12-06T19:19:38.0447674Z   llinspecttexture.cpp
+2026-12-06T19:19:44.3774232Z   llinspecttoast.cpp
+2026-12-06T19:19:50.7425319Z   llinventorybridge.cpp
+2026-12-06T19:19:54.3465762Z   llinventoryfilter.cpp
+2026-12-06T19:19:57.1554650Z   llinventoryfunctions.cpp
+2026-12-06T19:19:59.3596055Z   llinventorygallery.cpp
+2026-12-06T19:20:08.0433951Z   llinventorygallerymenu.cpp
+2026-12-06T19:20:33.4275016Z   llinventoryicon.cpp
+2026-12-06T19:20:34.7786529Z   llinventoryitemslist.cpp
+2026-12-06T19:20:37.2807204Z   llinventorylistener.cpp
+2026-12-06T19:20:37.4674479Z   llinventorylistitem.cpp
+2026-12-06T19:20:39.6844881Z   llinventorymodel.cpp
+2026-12-06T19:20:40.8245506Z   llinventorymodelbackgroundfetch.cpp
+2026-12-06T19:20:42.5055312Z   llinventoryobserver.cpp
+2026-12-06T19:20:44.1155197Z   llinventorypanel.cpp
+2026-12-06T19:20:51.1580876Z   lljoystickbutton.cpp
+2026-12-06T19:20:55.9993385Z   llkeyconflict.cpp
+2026-12-06T19:20:56.7880238Z   lllandmarkactions.cpp
+2026-12-06T19:20:59.8407548Z   lllandmarklist.cpp
+2026-12-06T19:21:03.7683860Z   lllegacyatmospherics.cpp
+2026-12-06T19:21:05.5951091Z   lllistcontextmenu.cpp
+2026-12-06T19:21:09.4469044Z   lllistview.cpp
+2026-12-06T19:21:14.4191397Z   lllocalbitmaps.cpp
+2026-12-06T19:21:17.5295395Z   lllocalgltfmaterials.cpp
+2026-12-06T19:21:20.2981945Z   lllocationhistory.cpp
+2026-12-06T19:21:22.0826747Z   lllocationinputctrl.cpp
+2026-12-06T19:21:22.4894947Z   lllogchat.cpp
+2026-12-06T19:21:24.2338788Z   llloginhandler.cpp
+2026-12-06T19:21:29.0517488Z   lllogininstance.cpp
+2026-12-06T19:21:33.4368762Z   llmachineid.cpp
+2026-12-06T19:21:35.6256066Z   llmanip.cpp
+2026-12-06T19:21:42.4285400Z   llmaniprotate.cpp
+2026-12-06T19:21:45.4192773Z   llmanipscale.cpp
+2026-12-06T19:21:51.3165361Z   llmaniptranslate.cpp
+2026-12-06T19:21:51.3931186Z   llfloatermarketplace.cpp
+2026-12-06T19:21:58.1175898Z   llmarketplacefunctions.cpp
+2026-12-06T19:22:00.1353798Z   llmarketplacenotifications.cpp
+2026-12-06T19:22:00.3700107Z   llmaterialeditor.cpp
+2026-12-06T19:22:01.8035901Z   llmaterialmgr.cpp
+2026-12-06T19:22:03.9213982Z   llmediactrl.cpp
+2026-12-06T19:22:13.9923114Z   llmediadataclient.cpp
+2026-12-06T19:22:23.0306071Z   llmenuoptionpathfindingrebakenavmesh.cpp
+2026-12-06T19:22:27.9876406Z   llmeshrepository.cpp
+2026-12-06T19:22:28.3940821Z   llmimetypes.cpp
+2026-12-06T19:22:28.6442758Z   llmodelpreview.cpp
+2026-12-06T19:22:30.0832884Z   llmorphview.cpp
+2026-12-06T19:22:34.1186939Z   llmoveview.cpp
+2026-12-06T19:22:39.0895766Z   llmutelist.cpp
+2026-12-06T19:22:49.9246990Z   llnamebox.cpp
+2026-12-06T19:22:56.2585864Z   llnameeditor.cpp
+2026-12-06T19:23:00.5273896Z   llnamelistctrl.cpp
+2026-12-06T19:23:04.3423142Z   llnavigationbar.cpp
+2026-12-06T19:23:05.1082126Z   llfloaterimnearbychat.cpp
+2026-12-06T19:23:10.2217780Z   llfloaterimnearbychathandler.cpp
+2026-12-06T19:23:13.8802456Z   llfloaterimnearbychatlistener.cpp
+2026-12-06T19:23:23.5637668Z   llnearbyvoicemoderation.cpp
+2026-12-06T19:23:25.3860952Z   llnetmap.cpp
+2026-12-06T19:23:25.9870077Z   llnotificationalerthandler.cpp
+2026-12-06T19:23:27.0498937Z   llnotificationgrouphandler.cpp
+2026-12-06T19:23:29.5387632Z   llnotificationhandlerutil.cpp
+2026-12-06T19:23:34.5500621Z   llnotificationhinthandler.cpp
+2026-12-06T19:23:34.7908094Z   llnotificationlistitem.cpp
+2026-12-06T19:23:37.3552207Z   llnotificationlistview.cpp
+2026-12-06T19:23:38.8040658Z   llnotificationmanager.cpp
+2026-12-06T19:23:44.2027136Z   llnotificationofferhandler.cpp
+2026-12-06T19:23:44.5614384Z   llnotificationscripthandler.cpp
+2026-12-06T19:23:46.0314160Z   llnotificationstorage.cpp
+2026-12-06T19:23:48.3457732Z   llnotificationtiphandler.cpp
+2026-12-06T19:23:49.0684603Z   lloutfitgallery.cpp
+2026-12-06T19:23:50.2563726Z   lloutfitslist.cpp
+2026-12-06T19:23:56.4326287Z   lloutfitobserver.cpp
+2026-12-06T19:23:57.1747120Z   lloutputmonitorctrl.cpp
+2026-12-06T19:24:00.0649770Z   llpanelappearancetab.cpp
+2026-12-06T19:24:02.4184999Z   llpanelavatar.cpp
+2026-12-06T19:24:04.0296589Z   llpanelavatartag.cpp
+2026-12-06T19:24:07.6149578Z   llpanelblockedlist.cpp
+2026-12-06T19:24:07.9251630Z   llpanelclassified.cpp
+2026-12-06T19:24:08.5338920Z   llpanelcontents.cpp
+2026-12-06T19:24:20.4683938Z   llpaneldirbrowser.cpp
+2026-12-06T19:24:21.9221261Z   llpaneldirclassified.cpp
+2026-12-06T19:24:24.0819810Z   llpaneldirevents.cpp
+2026-12-06T19:24:28.1386207Z   llpaneldirgroups.cpp
+2026-12-06T19:24:28.2429750Z   llpaneldirland.cpp
+2026-12-06T19:24:34.9324203Z   llpaneldirpeople.cpp
+2026-12-06T19:24:36.9899625Z   llpaneldirplaces.cpp
+2026-12-06T19:24:37.1832173Z   llpaneldirweb.cpp
+2026-12-06T19:24:38.5744428Z   llpaneleditsky.cpp
+2026-12-06T19:24:42.1090441Z   llpaneleditwater.cpp
+2026-12-06T19:24:43.6797886Z   llpaneleditwearable.cpp
+2026-12-06T19:24:47.0506114Z   llpanelemojicomplete.cpp
+2026-12-06T19:24:54.7695984Z   llpanelenvironment.cpp
+2026-12-06T19:24:55.0242417Z   llpaneleventinfo.cpp
+2026-12-06T19:24:56.0950010Z   llpanelexperiencelisteditor.cpp
+2026-12-06T19:24:58.5282199Z   llpanelexperiencelog.cpp
+2026-12-06T19:25:04.8412438Z   llpanelexperiencepicker.cpp
+2026-12-06T19:25:06.8933337Z   llpanelexperiences.cpp
+2026-12-06T19:25:16.3730197Z   llpanelface.cpp
+2026-12-06T19:25:20.4707844Z   llpanelgenerictip.cpp
+2026-12-06T19:25:21.0633237Z   llpanelgroup.cpp
+2026-12-06T19:25:21.7514733Z   llpanelgroupcreate.cpp
+2026-12-06T19:25:23.1704688Z   llpanelgroupbulk.cpp
+2026-12-06T19:25:27.7872215Z   llpanelgroupbulkban.cpp
+2026-12-06T19:25:30.3514584Z   llpanelgroupexperiences.cpp
+2026-12-06T19:25:32.1648783Z   llpanelgroupgeneral.cpp
+2026-12-06T19:25:35.8191293Z   llpanelgroupinvite.cpp
+2026-12-06T19:25:35.8399302Z   llpanelgrouplandmoney.cpp
+2026-12-06T19:25:47.7362079Z   llpanelgroupnotices.cpp
+2026-12-06T19:25:48.8935819Z   llpanelgrouproles.cpp
+2026-12-06T19:25:49.4723926Z   llpanelhome.cpp
+2026-12-06T19:25:52.5539394Z   llpanelland.cpp
+2026-12-06T19:25:56.6295091Z   llpanellandaudio.cpp
+2026-12-06T19:25:56.9175241Z   llpanellandmarkinfo.cpp
+2026-12-06T19:25:59.9196933Z   llpanellandmarks.cpp
+2026-12-06T19:26:04.4390630Z   llpanellandmedia.cpp
+2026-12-06T19:26:07.1286621Z   llpanellogin.cpp
+2026-12-06T19:26:08.5136474Z   llpanelloginlistener.cpp
+2026-12-06T19:26:13.0484092Z   llpanelmaininventory.cpp
+2026-12-06T19:26:15.6532649Z   llpanelmarketplaceinbox.cpp
+2026-12-06T19:26:20.0467112Z   llpanelmarketplaceinboxinventory.cpp
+2026-12-06T19:26:22.4411387Z   llpanelmediasettingsgeneral.cpp
+2026-12-06T19:26:27.9920625Z   llpanelmediasettingspermissions.cpp
+2026-12-06T19:26:31.9900691Z   llpanelmediasettingssecurity.cpp
+2026-12-06T19:26:37.3130133Z   llpanelnearbymedia.cpp
+2026-12-06T19:26:37.4849035Z   llpanelobject.cpp
+2026-12-06T19:26:38.4713756Z   llpanelobjectinventory.cpp
+2026-12-06T19:26:41.1618379Z   llpanelonlinestatus.cpp
+2026-12-06T19:26:41.9890244Z   llpaneloutfitedit.cpp
+2026-12-06T19:26:51.3913374Z   llpaneloutfitsinventory.cpp
+2026-12-06T19:26:59.8553469Z   llpanelpeople.cpp
+2026-12-06T19:27:00.8558269Z   llpanelpeoplemenus.cpp
+2026-12-06T19:27:02.4977260Z   llpanelpermissions.cpp
+2026-12-06T19:27:14.5991617Z   llpanelplaceinfo.cpp
+2026-12-06T19:27:16.1199846Z   llpanelplaceprofile.cpp
+2026-12-06T19:27:18.1928350Z   llpanelplaces.cpp
+2026-12-06T19:27:24.9269785Z   llpanelplacestab.cpp
+2026-12-06T19:27:26.1678219Z   llpanelpreferencegamecontrol.cpp
+2026-12-06T19:27:26.5166757Z   llpanelpresetscamerapulldown.cpp
+2026-12-06T19:27:32.8470010Z   llpanelpresetspulldown.cpp
+2026-12-06T19:27:37.2903462Z   llpanelprimmediacontrols.cpp
+2026-12-06T19:27:41.2437897Z   llpanelprofile.cpp
+2026-12-06T19:27:43.2454652Z   llpanelprofileclassifieds.cpp
+2026-12-06T19:27:45.6641963Z   llpanelprofilepicks.cpp
+2026-12-06T19:27:55.2111189Z   llpanelsnapshot.cpp
+2026-12-06T19:27:57.6187715Z   llpanelsnapshotinventory.cpp
+2026-12-06T19:28:04.9514757Z   llpanelsnapshotlocal.cpp
+2026-12-06T19:28:08.3848544Z   llpanelsnapshotoptions.cpp
+2026-12-06T19:28:08.7924882Z   llpanelsnapshotpostcard.cpp
+2026-12-06T19:28:11.9345516Z   llpanelsnapshotprofile.cpp
+2026-12-06T19:28:13.2111031Z   llpanelteleporthistory.cpp
+2026-12-06T19:28:13.3464316Z   llpaneltiptoast.cpp
+2026-12-06T19:28:14.7705881Z   llpaneltopinfobar.cpp
+2026-12-06T19:28:15.2924976Z   llpanelpulldown.cpp
+2026-12-06T19:28:15.4440037Z   llpanelvoicedevicesettings.cpp
+2026-12-06T19:28:22.4661441Z   llpanelvolume.cpp
+2026-12-06T19:28:26.8436622Z   llpanelvolumepulldown.cpp
+2026-12-06T19:28:27.7359192Z   llpanelwearing.cpp
+2026-12-06T19:28:30.5959931Z   llparcelselection.cpp
+2026-12-06T19:28:31.1893027Z   llparticipantlist.cpp
+2026-12-06T19:28:34.3954237Z   llpatchvertexarray.cpp
+2026-12-06T19:28:34.8174594Z   llpathfindingcharacter.cpp
+2026-12-06T19:28:35.1558626Z   llpathfindingcharacterlist.cpp
+2026-12-06T19:28:35.8611691Z   llpathfindinglinkset.cpp
+2026-12-06T19:28:36.4849907Z   llpathfindinglinksetlist.cpp
+2026-12-06T19:28:37.1523364Z   llpathfindingmanager.cpp
+2026-12-06T19:28:37.3506874Z   llpathfindingnavmesh.cpp
+2026-12-06T19:28:40.4744420Z   llpathfindingnavmeshstatus.cpp
+2026-12-06T19:28:40.8063320Z   llpathfindingnavmeshzone.cpp
+2026-12-06T19:28:41.3259471Z   llpathfindingobject.cpp
+2026-12-06T19:28:44.4254681Z   llpathfindingobjectlist.cpp
+2026-12-06T19:28:45.4954300Z   llpathfindingpathtool.cpp
+2026-12-06T19:28:45.7457714Z   llpbrterrainfeatures.cpp
+2026-12-06T19:28:48.8882334Z   llperfstats.cpp
+2026-12-06T19:28:50.5242484Z   llpersistentnotificationstorage.cpp
+2026-12-06T19:28:51.3184443Z   llphysicsmotion.cpp
+2026-12-06T19:28:56.7786820Z   llphysicsshapebuilderutil.cpp
+2026-12-06T19:28:57.2003563Z   llpipelinelistener.cpp
+2026-12-06T19:28:57.6502589Z   llplacesinventorybridge.cpp
+2026-12-06T19:29:00.3525288Z   llplacesinventorypanel.cpp
+2026-12-06T19:29:02.3677099Z   llplacesfolderview.cpp
+2026-12-06T19:29:04.0187271Z   llpopupview.cpp
+2026-12-06T19:29:06.5281392Z   llpostcard.cpp
+2026-12-06T19:29:07.7074431Z   llpresetsmanager.cpp
+2026-12-06T19:29:07.7209134Z   llpreview.cpp
+2026-12-06T19:29:07.8622137Z   llpreviewanim.cpp
+2026-12-06T19:29:09.5994983Z   llpreviewgesture.cpp
+2026-12-06T19:29:18.6895338Z   llpublishedobjectmgr.cpp
+2026-12-06T19:29:18.7938007Z   llpreviewnotecard.cpp
+2026-12-06T19:29:18.9155296Z   llpreviewscript.cpp
+2026-12-06T19:29:20.3430661Z   llpreviewsound.cpp
+2026-12-06T19:29:21.8714603Z   llpreviewtexture.cpp
+2026-12-06T19:29:30.6751560Z   llproductinforequest.cpp
+2026-12-06T19:29:32.4121988Z   llprogressview.cpp
+2026-12-06T19:29:33.3966763Z   llrecentpeople.cpp
+2026-12-06T19:29:36.2628901Z   llreflectionmap.cpp
+2026-12-06T19:29:36.5468562Z   llreflectionmapmanager.cpp
+2026-12-06T19:29:47.3769877Z   llheroprobemanager.cpp
+2026-12-06T19:29:50.2862926Z   llregioninfomodel.cpp
+2026-12-06T19:29:50.7817528Z   llregionposition.cpp
+2026-12-06T19:29:54.1017363Z   llremoteparcelrequest.cpp
+2026-12-06T19:29:58.5511540Z   llsaveoutfitcombobtn.cpp
+2026-12-06T19:30:02.6670660Z   llscenemonitor.cpp
+2026-12-06T19:30:04.3181582Z   llsceneview.cpp
+2026-12-06T19:30:04.6311902Z   llscreenchannel.cpp
+2026-12-06T19:30:05.2932536Z   llscripteditor.cpp
+2026-12-06T19:30:11.6039266Z   llscripteditorws.cpp
+2026-12-06T19:30:17.4515954Z   llscriptfloater.cpp
+2026-12-06T19:30:18.1441103Z   llscrollingpanelparam.cpp
+2026-12-06T19:30:19.3856534Z   llscrollingpanelparambase.cpp
+2026-12-06T19:30:29.0688403Z   llsculptidsize.cpp
+2026-12-06T19:30:30.1735039Z   llsearchableui.cpp
+2026-12-06T19:30:33.1230014Z   llsearchcombobox.cpp
+2026-12-06T19:30:33.3216108Z   llsearchhistory.cpp
+2026-12-06T19:30:35.0258504Z   llsecapi.cpp
+2026-12-06T19:30:36.6678071Z   llsechandler_basic.cpp
+2026-12-06T19:30:43.1399731Z   llselectmgr.cpp
+2026-12-06T19:30:44.1402099Z   llsetkeybinddialog.cpp
+2026-12-06T19:30:47.4456830Z   llsettingspicker.cpp
+2026-12-06T19:30:49.1856533Z   llsettingsvo.cpp
+2026-12-06T19:30:49.2430895Z   llshareavatarhandler.cpp
+2026-12-06T19:30:49.6376455Z   llsidepanelappearance.cpp
+2026-12-06T19:30:59.6132822Z   llsidepanelinventory.cpp
+2026-12-06T19:31:10.8301196Z   llsidepanelinventorysubpanel.cpp
+2026-12-06T19:31:11.2747701Z   llsidepaneliteminfo.cpp
+2026-12-06T19:31:14.5273603Z   llsidepaneltaskinfo.cpp
+2026-12-06T19:31:22.0158139Z   llsidetraypanelcontainer.cpp
+2026-12-06T19:31:25.7684914Z   llskinningutil.cpp
+2026-12-06T19:31:26.8627474Z   llsky.cpp
+2026-12-06T19:31:27.0658209Z   llslurl.cpp
+2026-12-06T19:31:29.3962473Z   llsnapshotlivepreview.cpp
+2026-12-06T19:31:33.0093148Z   llspatialpartition.cpp
+2026-12-06T19:31:34.1460625Z   llstatslistener.cpp
+2026-12-06T19:31:36.8032700Z   llspeakers.cpp
+2026-12-06T19:31:37.1682224Z   llspeakingindicatormanager.cpp
+2026-12-06T19:31:39.5335619Z   llsplitbutton.cpp
+2026-12-06T19:31:46.1291306Z   llsprite.cpp
+2026-12-06T19:31:46.3326028Z   llstartup.cpp
+2026-12-06T19:31:47.3583015Z   llstartuplistener.cpp
+2026-12-06T19:31:47.5293528Z   llstatusbar.cpp
+2026-12-06T19:31:48.2593558Z   llstylemap.cpp
+2026-12-06T19:31:49.1769613Z   llsurface.cpp
+2026-12-06T19:31:55.0533997Z   llsurfacepatch.cpp
+2026-12-06T19:31:59.2487734Z   llsyntaxid.cpp
+2026-12-06T19:32:05.1040079Z   llsyswellitem.cpp
+2026-12-06T19:32:06.5431531Z   llsyswellwindow.cpp
+2026-12-06T19:32:09.1228385Z   llteleporthistory.cpp
+2026-12-06T19:32:10.3219036Z   llteleporthistorystorage.cpp
+2026-12-06T19:32:14.5628660Z   llterrainpaintmap.cpp
+2026-12-06T19:32:17.8202306Z   lltexturecache.cpp
+2026-12-06T19:32:25.2466762Z   lltexturectrl.cpp
+2026-12-06T19:32:27.2343973Z   lltexturefetch.cpp
+2026-12-06T19:32:29.9951231Z   lltextureinfo.cpp
+2026-12-06T19:32:46.2782790Z   lltextureinfodetails.cpp
+2026-12-06T19:32:46.6569456Z   lltexturestats.cpp
+2026-12-06T19:32:47.2173824Z   lltextureview.cpp
+2026-12-06T19:32:53.8787065Z   llthumbnailctrl.cpp
+2026-12-06T19:32:54.6165992Z   lltinygltfhelper.cpp
+2026-12-06T19:32:58.0862827Z   lltoast.cpp
+2026-12-06T19:32:58.8324729Z   lltoastalertpanel.cpp
+2026-12-06T19:32:58.9363538Z   lltoastgroupnotifypanel.cpp
+2026-12-06T19:32:59.1035211Z   lltoastimpanel.cpp
+2026-12-06T19:33:06.6242363Z   lltoastnotifypanel.cpp
+2026-12-06T19:33:06.8272247Z   lltoastpanel.cpp
+2026-12-06T19:33:07.0306626Z   lltoastscripttextbox.cpp
+2026-12-06T19:33:08.2695402Z   lltoastscriptquestion.cpp
+2026-12-06T19:33:09.8765482Z   lltool.cpp
+2026-12-06T19:33:10.8624550Z   lltoolbarview.cpp
+2026-12-06T19:33:12.8492236Z   lltoolbrush.cpp
+2026-12-06T19:33:18.3538062Z   lltoolcomp.cpp
+2026-12-06T19:33:20.9222707Z   lltooldraganddrop.cpp
+2026-12-06T19:33:21.5542691Z   lltoolface.cpp
+2026-12-06T19:33:23.7596466Z   lltoolfocus.cpp
+2026-12-06T19:33:23.9401069Z   lltoolgrab.cpp
+2026-12-06T19:33:26.9785538Z   lltoolgun.cpp
+2026-12-06T19:33:29.4578028Z   lltoolindividual.cpp
+2026-12-06T19:33:30.8711591Z   lltoolmgr.cpp
+2026-12-06T19:33:34.6679340Z   lltoolmorph.cpp
+2026-12-06T19:33:35.2363350Z   lltoolobjpicker.cpp
+2026-12-06T19:33:39.9849285Z   lltoolpie.cpp
+2026-12-06T19:33:44.5203928Z   lltoolpipette.cpp
+2026-12-06T19:33:48.3667789Z   lltoolplacer.cpp
+2026-12-06T19:33:49.0554153Z   lltoolselect.cpp
+2026-12-06T19:33:49.6197939Z   lltoolselectland.cpp
+2026-12-06T19:33:51.4476210Z   lltoolselectrect.cpp
+2026-12-06T19:33:52.6728501Z   lltracker.cpp
+2026-12-06T19:34:00.4858898Z   lltrackpicker.cpp
+2026-12-06T19:34:00.8920869Z   lltransientdockablefloater.cpp
+2026-12-06T19:34:01.2128649Z   lltransientfloatermgr.cpp
+2026-12-06T19:34:04.9889011Z   lltranslate.cpp
+2026-12-06T19:34:06.0056643Z   lluiavatar.cpp
+2026-12-06T19:34:06.1840456Z   lluilistener.cpp
+2026-12-06T19:34:10.5095160Z   lluploaddialog.cpp
+2026-12-06T19:34:11.3538864Z   llurl.cpp
+2026-12-06T19:34:11.5422364Z   llurldispatcher.cpp
+2026-12-06T19:34:13.8190605Z   llurldispatcherlistener.cpp
+2026-12-06T19:34:14.4933198Z   llurlfloaterdispatchhandler.cpp
+2026-12-06T19:34:14.5335424Z   llurlhistory.cpp
+2026-12-06T19:34:15.1274328Z   llurllineeditorctrl.cpp
+2026-12-06T19:34:15.7946488Z   llurlwhitelist.cpp
+2026-12-06T19:34:16.4137677Z   llversioninfo.cpp
+2026-12-06T19:34:18.1128252Z   llvvmquery.cpp
+2026-12-06T19:34:23.2557034Z   llviewchildren.cpp
+2026-12-06T19:34:23.4538338Z   llviewerassetstats.cpp
+2026-12-06T19:34:23.6279929Z   llviewerassetstorage.cpp
+2026-12-06T19:34:23.9715204Z   llviewerassettype.cpp
+2026-12-06T19:34:25.3116525Z   llviewerassetupload.cpp
+2026-12-06T19:34:25.6797712Z   llviewerattachmenu.cpp
+2026-12-06T19:34:33.5427137Z   llvieweraudio.cpp
+2026-12-06T19:34:36.2650302Z   llviewercamera.cpp
+2026-12-06T19:34:38.1503904Z   llviewerchat.cpp
+2026-12-06T19:34:40.1874134Z   llviewercontrol.cpp
+2026-12-06T19:34:50.5400446Z   llviewercontrollistener.cpp
+2026-12-06T19:34:51.0870188Z   llviewerdisplay.cpp
+2026-12-06T19:34:51.8137686Z   llviewerdisplayname.cpp
+2026-12-06T19:34:52.3812468Z   llviewerfloaterreg.cpp
+2026-12-06T19:35:03.7874386Z   llviewerfoldertype.cpp
+2026-12-06T19:35:06.3062238Z   llviewergenericmessage.cpp
+2026-12-06T19:35:06.9266037Z   llviewergesture.cpp
+2026-12-06T19:35:08.1530626Z   llviewerhelp.cpp
+2026-12-06T19:35:10.3331947Z   llviewerhelputil.cpp
+2026-12-06T19:35:11.0331648Z   llviewerhome.cpp
+2026-12-06T19:35:11.7536950Z   llviewerinventory.cpp
+2026-12-06T19:35:15.0177379Z   llviewerjoint.cpp
+2026-12-06T19:35:17.0894734Z   llviewerjointattachment.cpp
+2026-12-06T19:35:20.2421272Z   llviewerjointmesh.cpp
+2026-12-06T19:35:23.3593048Z   llviewerjoystick.cpp
+2026-12-06T19:35:23.5591498Z   llviewerinput.cpp
+2026-12-06T19:35:26.3819005Z   llviewerlayer.cpp
+2026-12-06T19:35:26.4324807Z   llviewermedia.cpp
+2026-12-06T19:35:29.1901748Z   llviewermedia_streamingaudio.cpp
+2026-12-06T19:35:29.9362463Z   llviewermediafocus.cpp
+2026-12-06T19:35:34.4016599Z   llviewermenu.cpp
+2026-12-06T19:35:39.4056255Z   llviewermenufile.cpp
+2026-12-06T19:35:44.5803467Z   llviewermessage.cpp
+2026-12-06T19:35:52.1061743Z   llviewernetwork.cpp
+2026-12-06T19:35:56.0446832Z   llviewerobject.cpp
+2026-12-06T19:36:03.4294489Z   llviewerobjectlist.cpp
+2026-12-06T19:36:33.5973867Z   llvieweroctree.cpp
+2026-12-06T19:36:34.1443366Z   llviewerparcelaskplay.cpp
+2026-12-06T19:36:39.0873518Z   llviewerparcelmedia.cpp
+2026-12-06T19:36:40.0478525Z   llviewerparcelmediaautoplay.cpp
+2026-12-06T19:36:41.4640572Z   llviewerparcelmgr.cpp
+2026-12-06T19:36:46.2489947Z   llviewerparceloverlay.cpp
+2026-12-06T19:36:49.0935497Z   llviewerpartsim.cpp
+2026-12-06T19:36:50.4861551Z   llviewerpartsource.cpp
+2026-12-06T19:36:59.7879413Z   llviewerregion.cpp
+2026-12-06T19:37:02.3522716Z   llviewershadermgr.cpp
+2026-12-06T19:37:02.5550622Z   llviewerstats.cpp
+2026-12-06T19:37:05.4047296Z   llviewerstatsrecorder.cpp
+2026-12-06T19:37:15.1810244Z   llviewertexlayer.cpp
+2026-12-06T19:37:20.3535185Z   llviewertexteditor.cpp
+2026-12-06T19:37:28.0192261Z   llviewertexture.cpp
+2026-12-06T19:37:30.2393227Z   llviewertextureanim.cpp
+2026-12-06T19:37:35.0093444Z   llviewertexturelist.cpp
+2026-12-06T19:37:35.5490420Z   llviewerthrottle.cpp
+2026-12-06T19:37:38.6513105Z   llviewerwearable.cpp
+2026-12-06T19:37:38.7761621Z   llviewerwindow.cpp
+2026-12-06T19:37:45.8460576Z   llviewerwindowlistener.cpp
+2026-12-06T19:37:47.2726892Z   llvlcomposition.cpp
+2026-12-06T19:37:51.4546560Z   llvlmanager.cpp
+2026-12-06T19:37:54.4510207Z   llvoavatar.cpp
+2026-12-06T19:37:59.6496279Z   llvoavatarself.cpp
+2026-12-06T19:38:00.3766770Z   llvocache.cpp
+2026-12-06T19:38:22.1284801Z   llvograss.cpp
+2026-12-06T19:38:31.0449043Z   llvoicecallhandler.cpp
+2026-12-06T19:38:31.3076263Z   llvoicechannel.cpp
+2026-12-06T19:38:32.8865895Z   llvoiceclient.cpp
+2026-12-06T19:38:40.0965688Z   llvoicevisualizer.cpp
+2026-12-06T19:38:42.3635009Z   llvoinventorylistener.cpp
+2026-12-06T19:38:42.8949353Z   llvopartgroup.cpp
+2026-12-06T19:38:43.1605917Z   llvosky.cpp
+2026-12-06T19:38:43.3308783Z   llvosurfacepatch.cpp
+2026-12-06T19:38:45.5275411Z   llvotree.cpp
+2026-12-06T19:38:52.1050197Z   llvovolume.cpp
+2026-12-06T19:38:52.4528207Z   llvowater.cpp
+2026-12-06T19:38:54.3991730Z   llvowlsky.cpp
+2026-12-06T19:38:56.0766992Z   llwearableitemslist.cpp
+2026-12-06T19:39:00.7753061Z   llwearablelist.cpp
+2026-12-06T19:39:02.8406382Z   llweb.cpp
+2026-12-06T19:39:14.4857681Z   llwebprofile.cpp
+2026-12-06T19:39:15.3099993Z   llwind.cpp
+2026-12-06T19:39:15.5882995Z   llwindowlistener.cpp
+2026-12-06T19:39:20.9834534Z   llwlhandlers.cpp
+2026-12-06T19:39:23.4882464Z   llworld.cpp
+2026-12-06T19:39:24.6257453Z   llworldmap.cpp
+2026-12-06T19:39:24.6498949Z   llworldmapmessage.cpp
+2026-12-06T19:39:26.8686904Z   llworldmipmap.cpp
+2026-12-06T19:39:27.0094941Z   llworldmapview.cpp
+2026-12-06T19:39:27.2536296Z   llxmlrpclistener.cpp
+2026-12-06T19:39:27.7044531Z   llxmlrpctransaction.cpp
+2026-12-06T19:39:29.7684831Z   noise.cpp
+2026-12-06T19:39:29.9711020Z   pipeline.cpp
+2026-12-06T19:39:30.0706386Z   llvoicewebrtc.cpp
+2026-12-06T19:39:34.3437683Z   llappviewerwin32.cpp
+2026-12-06T19:39:38.7148716Z   llvelopack.cpp
+2026-12-06T19:39:40.2963725Z   llwindebug.cpp
+2026-12-06T19:40:03.2846774Z ERROR: building configuration {'configure': {'command': None, 'options': ['-G', 'Visual Studio 17 2022', '-A', 'x64', '-DUNATTENDED:BOOL=ON', '-DINSTALL_PROPRIETARY=FALSE', '-DUSE_KDU=FALSE', '-DUSE_OPENAL:BOOL=ON'], 'arguments': ['..\\indra'], 'filters': None}, 'build': {'command': 'cmake', 'options': ['--build', '.', '--config', 'Release', '--parallel', '4'], 'arguments': None, 'filters': None}, 'default': False, 'name': 'ReleaseOS'} returned 1
+2026-12-06T19:40:03.2849548Z For more information: try re-running your command with --verbose or --debug
+2026-12-06T19:40:03.3638206Z ##[error]Process completed with exit code 1.
+2026-12-06T19:40:03.4368610Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T19:40:03.4369033Z with:
+2026-12-06T19:40:03.4369334Z   name: viewer-windows-build-logs
+2026-12-06T19:40:03.4369822Z   path: viewer/configure.log
+viewer/build.log
+viewer/build-vc170-64/CMakeFiles/*.log
+
+2026-12-06T19:40:03.4370335Z   if-no-files-found: ignore
+2026-12-06T19:40:03.4370636Z   compression-level: 6
+2026-12-06T19:40:03.4370901Z   overwrite: false
+2026-12-06T19:40:03.4371167Z   include-hidden-files: false
+2026-12-06T19:40:03.4371447Z env:
+2026-12-06T19:40:03.4371689Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T19:40:03.4371996Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T19:40:03.4372299Z   AUTOBUILD_VSVER: 170
+2026-12-06T19:40:03.4372806Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T19:40:03.4373586Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T19:40:03.4374209Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T19:40:03.4374582Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T19:40:03.4375098Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-06T19:40:03.4375618Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T19:40:03.4376074Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T19:40:03.4376529Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T19:40:03.4376927Z ##[endgroup]
+2026-12-06T19:40:04.0093537Z (node:5192) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T19:40:04.0094717Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T19:40:04.0215996Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-06T19:40:04.0219797Z The least common ancestor is D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer. This will be the root directory of the artifact
+2026-12-06T19:40:04.0220854Z With the provided path, there will be 2 files uploaded
+2026-12-06T19:40:04.0226227Z Artifact name is valid!
+2026-12-06T19:40:04.0228969Z Root directory input is valid!
+2026-12-06T19:40:04.4789397Z Beginning upload of artifact content to blob storage
+2026-12-06T19:40:04.5221015Z (node:5192) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T19:40:04.8183813Z Uploaded bytes 13182
+2026-12-06T19:40:04.8986333Z Finished uploading artifact content to blob storage!
+2026-12-06T19:40:04.8999947Z SHA256 digest of uploaded artifact zip is e9f98eaf3df8474f75953470d5e7dc8c4dcdf2262f059213209c622489c8134b
+2026-12-06T19:40:04.9001059Z Finalizing artifact upload
+2026-12-06T19:40:05.2982735Z Artifact viewer-windows-build-logs.zip successfully finalized. Artifact ID 16006041205
+2026-12-06T19:40:05.2984003Z Artifact viewer-windows-build-logs has been successfully uploaded! Final size is 13182 bytes. Artifact ID is 16006041205
+2026-12-06T19:40:05.2997337Z Artifact download URL: https://github.com/danggiatri6-spec/SL-Miniature-Viewer/actions/runs/47687995704/artifacts/16006041205
+2026-12-06T19:40:05.3436653Z Post job cleanup.
+2026-12-06T19:40:05.5312479Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T19:40:05.6177427Z git version 2.56.1.windows.1
+2026-12-06T19:40:05.6241642Z Temporarily overriding HOME='D:\a\_temp\082dc112-e065-4585-b825-e3ff88533170' before making global git config changes
+2026-12-06T19:40:05.6243058Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T19:40:05.6253150Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template
+2026-12-06T19:40:05.6611553Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T19:40:05.6908728Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T19:40:06.1925136Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T19:40:06.2177546Z http.https://github.com/.extraheader
+2026-12-06T19:40:06.2212038Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T19:40:06.2500642Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T19:40:06.7347521Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T19:40:06.7635769Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T19:40:07.2355495Z Post job cleanup.
+2026-12-06T19:40:07.4292538Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T19:40:07.4558576Z git version 2.56.1.windows.1
+2026-12-06T19:40:07.4616762Z Temporarily overriding HOME='D:\a\_temp\3cd25aed-198a-4e1e-8772-ab1b7848325b' before making global git config changes
+2026-12-06T19:40:07.4617672Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T19:40:07.4628297Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables
+2026-12-06T19:40:07.4924077Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T19:40:07.5211594Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T19:40:07.9878956Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T19:40:08.0133717Z http.https://github.com/.extraheader
+2026-12-06T19:40:08.0167170Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T19:40:08.0457998Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T19:40:08.4881792Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T19:40:08.5164045Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T19:40:09.0072270Z Post job cleanup.
+2026-12-06T19:40:09.1961263Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T19:40:09.2236442Z git version 2.56.1.windows.1
+2026-12-06T19:40:09.2295380Z Temporarily overriding HOME='D:\a\_temp\dcc5e183-3657-4883-8a06-f7a5734f21d2' before making global git config changes
+2026-12-06T19:40:09.2296121Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T19:40:09.2306580Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer
+2026-12-06T19:40:09.2604014Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T19:40:09.2887106Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T19:40:09.7596384Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T19:40:09.7851597Z http.https://github.com/.extraheader
+2026-12-06T19:40:09.7887751Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T19:40:09.8180263Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T19:40:10.2878293Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T19:40:10.3167608Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T19:40:10.8111203Z Post job cleanup.
+2026-12-06T19:40:10.9971366Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T19:40:11.0244417Z git version 2.56.1.windows.1
+2026-12-06T19:40:11.0303975Z Temporarily overriding HOME='D:\a\_temp\ded28562-30c4-4e16-babd-6c3dc25db655' before making global git config changes
+2026-12-06T19:40:11.0305284Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T19:40:11.0315007Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec
+2026-12-06T19:40:11.0609035Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T19:40:11.0893815Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T19:40:11.5745662Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T19:40:11.5997266Z http.https://github.com/.extraheader
+2026-12-06T19:40:11.6037854Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T19:40:11.6320173Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T19:40:12.0748304Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T19:40:12.1035184Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T19:40:12.5618562Z Cleaning up orphan processes
+2026-12-06T19:40:12.6010781Z Terminate orphan process: pid (7864) (vctip)
+2026-12-06T19:40:12.6141587Z Terminate orphan process: pid (3744) (MSBuild)
+2026-12-06T19:40:12.6277123Z Terminate orphan process: pid (7340) (MSBuild)
+2026-12-06T19:40:12.6398480Z Terminate orphan process: pid (5408) (MSBuild)
+2026-12-06T19:40:12.6593447Z Terminate orphan process: pid (3400) (conhost)
+2026-12-06T19:40:12.7870207Z Terminate orphan process: pid (4204) (mspdbsrv)
+2026-12-06T19:40:12.8145748Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

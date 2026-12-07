@@ -1,0 +1,630 @@
+﻿ï»¿2026-12-06T18:01:43.0751788Z Current runner version: '2.338.2'
+2026-12-06T18:01:43.0786584Z ##[group]Runner Image Provisioner
+2026-12-06T18:01:43.0787927Z Hosted Compute Agent
+2026-12-06T18:01:43.0789176Z Version: 20261111.635
+2026-12-06T18:01:43.0790206Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T18:01:43.0791391Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T18:01:43.0792496Z Worker ID: {4b400a3e-edcd-444c-bbe3-d902bd6d7938}
+2026-12-06T18:01:43.0793619Z Region: northcentralus
+2026-12-06T18:01:43.0794482Z Cloud: Azure
+2026-12-06T18:01:43.0795395Z ##[endgroup]
+2026-12-06T18:01:43.0797389Z ##[group]Operating System
+2026-12-06T18:01:43.0798480Z Microsoft Windows Server 2022
+2026-12-06T18:01:43.0799413Z 10.0.20348
+2026-12-06T18:01:43.0800172Z Datacenter
+2026-12-06T18:01:43.0801282Z ##[endgroup]
+2026-12-06T18:01:43.0802091Z ##[group]Runner Image
+2026-12-06T18:01:43.0803164Z Image: windows-2022
+2026-12-06T18:01:43.0804074Z Version: 20261129.381.1
+2026-12-06T18:01:43.0806534Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-06T18:01:43.0809308Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-06T18:01:43.0810838Z ##[endgroup]
+2026-12-06T18:01:43.0812793Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T18:01:43.0815301Z Contents: read
+2026-12-06T18:01:43.0816244Z Metadata: read
+2026-12-06T18:01:43.0817108Z Packages: read
+2026-12-06T18:01:43.0817954Z ##[endgroup]
+2026-12-06T18:01:43.0820790Z Secret source: Actions
+2026-12-06T18:01:43.0822164Z Cache mode: write
+2026-12-06T18:01:43.0823297Z Prepare workflow directory
+2026-12-06T18:01:43.1447489Z Prepare all required actions
+2026-12-06T18:01:43.1524360Z Getting action download info
+2026-12-06T18:01:43.3576870Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T18:01:43.4981122Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-06T18:01:43.6467600Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T18:01:43.7876136Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T18:01:44.1597480Z Complete job name: build-viewer-windows
+2026-12-06T18:01:44.3410921Z ##[group]Run actions/checkout@v4
+2026-12-06T18:01:44.3412315Z with:
+2026-12-06T18:01:44.3412873Z   path: spec
+2026-12-06T18:01:44.3413538Z   repository: danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:01:44.3418699Z   token: ***
+2026-12-06T18:01:44.3419268Z   ssh-strict: true
+2026-12-06T18:01:44.3419718Z   ssh-user: git
+2026-12-06T18:01:44.3420188Z   persist-credentials: true
+2026-12-06T18:01:44.3420714Z   clean: true
+2026-12-06T18:01:44.3421170Z   sparse-checkout-cone-mode: true
+2026-12-06T18:01:44.3421716Z   fetch-depth: 1
+2026-12-06T18:01:44.3422159Z   fetch-tags: false
+2026-12-06T18:01:44.3422639Z   show-progress: true
+2026-12-06T18:01:44.3423145Z   lfs: false
+2026-12-06T18:01:44.3423575Z   submodules: false
+2026-12-06T18:01:44.3424037Z   set-safe-directory: true
+2026-12-06T18:01:44.3424570Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:01:44.3425325Z env:
+2026-12-06T18:01:44.3425764Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:01:44.3426323Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:01:44.3426883Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:01:44.3427788Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:01:44.3429170Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:01:44.3430169Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:01:44.3430682Z ##[endgroup]
+2026-12-06T18:01:44.4881543Z Syncing repository: danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:01:44.4883674Z ##[group]Getting Git version info
+2026-12-06T18:01:44.4884551Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec'
+2026-12-06T18:01:44.5841394Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:01:44.9489784Z git version 2.56.1.windows.1
+2026-12-06T18:01:44.9536332Z ##[endgroup]
+2026-12-06T18:01:44.9554370Z Temporarily overriding HOME='D:\a\_temp\6073f608-6499-433c-b65b-fce245117e61' before making global git config changes
+2026-12-06T18:01:44.9556427Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:01:44.9565507Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec
+2026-12-06T18:01:45.0321749Z ##[group]Initializing the repository
+2026-12-06T18:01:45.0333309Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec
+2026-12-06T18:01:45.1275765Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/spec/.git/
+2026-12-06T18:01:45.1327806Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:01:45.2049362Z ##[endgroup]
+2026-12-06T18:01:45.2052310Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:01:45.2058818Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:01:45.2369794Z ##[endgroup]
+2026-12-06T18:01:45.2372825Z ##[group]Setting up auth
+2026-12-06T18:01:45.2382061Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:01:45.2706859Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:01:46.8019301Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:01:46.8309136Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:01:47.3000784Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:01:47.3318528Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:01:47.8177237Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:01:47.8513095Z ##[endgroup]
+2026-12-06T18:01:47.8514021Z ##[group]Fetching the repository
+2026-12-06T18:01:47.8527165Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0b09586f2035be40281dbe13e057ef6f9f97cf50:refs/remotes/pull/1/merge
+2026-12-06T18:01:48.9336215Z From https://github.com/danggiatri6-spec/SL-Miniature-Viewer
+2026-12-06T18:01:48.9338039Z  * [new ref]         0b09586f2035be40281dbe13e057ef6f9f97cf50 -> pull/1/merge
+2026-12-06T18:01:48.9375176Z ##[endgroup]
+2026-12-06T18:01:48.9375577Z ##[group]Determining the checkout info
+2026-12-06T18:01:48.9378810Z ##[endgroup]
+2026-12-06T18:01:48.9391816Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:01:48.9884320Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:01:49.0184891Z ##[group]Checking out the ref
+2026-12-06T18:01:49.0193607Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/1/merge
+2026-12-06T18:01:49.0837906Z Note: switching to 'refs/remotes/pull/1/merge'.
+2026-12-06T18:01:49.0838466Z 
+2026-12-06T18:01:49.0838729Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T18:01:49.0839361Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T18:01:49.0841624Z state without impacting any branches by switching back to a branch.
+2026-12-06T18:01:49.0841942Z 
+2026-12-06T18:01:49.0842139Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T18:01:49.0842642Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T18:01:49.0842966Z 
+2026-12-06T18:01:49.0843088Z   git switch -c <new-branch-name>
+2026-12-06T18:01:49.0843282Z 
+2026-12-06T18:01:49.0843385Z Or undo this operation with:
+2026-12-06T18:01:49.0843639Z 
+2026-12-06T18:01:49.0843736Z   git switch -
+2026-12-06T18:01:49.0843862Z 
+2026-12-06T18:01:49.0844082Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T18:01:49.0844412Z 
+2026-12-06T18:01:49.0844782Z HEAD is now at 0b09586 Merge d30f13c6843b7b98393006dc7500d96dd48d2bd6 into a859cfe5f399cac6aec4bb836ad1dd25dcd1d234
+2026-12-06T18:01:49.0947444Z ##[endgroup]
+2026-12-06T18:01:49.1370277Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:01:49.1645716Z 0b09586f2035be40281dbe13e057ef6f9f97cf50
+2026-12-06T18:01:49.2058889Z ##[group]Run actions/checkout@v4
+2026-12-06T18:01:49.2059230Z with:
+2026-12-06T18:01:49.2059434Z   repository: secondlife/viewer
+2026-12-06T18:01:49.2059704Z   ref: dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:01:49.2059974Z   path: viewer
+2026-12-06T18:01:49.2062370Z   token: ***
+2026-12-06T18:01:49.2062563Z   ssh-strict: true
+2026-12-06T18:01:49.2062748Z   ssh-user: git
+2026-12-06T18:01:49.2062945Z   persist-credentials: true
+2026-12-06T18:01:49.2063160Z   clean: true
+2026-12-06T18:01:49.2063347Z   sparse-checkout-cone-mode: true
+2026-12-06T18:01:49.2063576Z   fetch-depth: 1
+2026-12-06T18:01:49.2063754Z   fetch-tags: false
+2026-12-06T18:01:49.2063938Z   show-progress: true
+2026-12-06T18:01:49.2064125Z   lfs: false
+2026-12-06T18:01:49.2064294Z   submodules: false
+2026-12-06T18:01:49.2064476Z   set-safe-directory: true
+2026-12-06T18:01:49.2064697Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:01:49.2064951Z env:
+2026-12-06T18:01:49.2065158Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:01:49.2065371Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:01:49.2065603Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:01:49.2066031Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:01:49.2066730Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:01:49.2067202Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:01:49.2067414Z ##[endgroup]
+2026-12-06T18:01:49.3177008Z Syncing repository: secondlife/viewer
+2026-12-06T18:01:49.3186219Z ##[group]Getting Git version info
+2026-12-06T18:01:49.3187018Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer'
+2026-12-06T18:01:49.4079829Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:01:49.4362581Z git version 2.56.1.windows.1
+2026-12-06T18:01:49.4403950Z ##[endgroup]
+2026-12-06T18:01:49.4420767Z Temporarily overriding HOME='D:\a\_temp\ae6e9302-8779-4c18-9cd6-b5807de6b44c' before making global git config changes
+2026-12-06T18:01:49.4421827Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:01:49.4431878Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer
+2026-12-06T18:01:49.4730882Z ##[group]Initializing the repository
+2026-12-06T18:01:49.4740387Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer
+2026-12-06T18:01:49.5080593Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/.git/
+2026-12-06T18:01:49.5121137Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/secondlife/viewer
+2026-12-06T18:01:49.5441051Z ##[endgroup]
+2026-12-06T18:01:49.5441951Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:01:49.5450962Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:01:49.5761390Z ##[endgroup]
+2026-12-06T18:01:49.5761856Z ##[group]Setting up auth
+2026-12-06T18:01:49.5774767Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:01:49.6090661Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:01:50.1649848Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:01:50.1985632Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:01:50.7079111Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:01:50.7404318Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:01:51.3106237Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:01:51.3442777Z ##[endgroup]
+2026-12-06T18:01:51.3443397Z ##[group]Fetching the repository
+2026-12-06T18:01:51.3456368Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:01:54.6107646Z From https://github.com/secondlife/viewer
+2026-12-06T18:01:54.6108336Z  * branch            dafb28b207a4c0f96235a3789f289d5c843025a2 -> FETCH_HEAD
+2026-12-06T18:01:54.6142409Z ##[endgroup]
+2026-12-06T18:01:54.6142958Z ##[group]Determining the checkout info
+2026-12-06T18:01:54.6146232Z ##[endgroup]
+2026-12-06T18:01:54.6157490Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:01:54.6496599Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:01:54.6795224Z ##[group]Checking out the ref
+2026-12-06T18:01:54.6805249Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:01:55.7246465Z Updating files:  46% (4412/9447)
+2026-12-06T18:01:55.7419336Z Updating files:  47% (4441/9447)
+2026-12-06T18:01:55.7584654Z Updating files:  48% (4535/9447)
+2026-12-06T18:01:55.7763703Z Updating files:  49% (4630/9447)
+2026-12-06T18:01:55.7943570Z Updating files:  50% (4724/9447)
+2026-12-06T18:01:55.8098335Z Updating files:  51% (4818/9447)
+2026-12-06T18:01:55.8261983Z Updating files:  52% (4913/9447)
+2026-12-06T18:01:55.8436713Z Updating files:  53% (5007/9447)
+2026-12-06T18:01:55.8628730Z Updating files:  54% (5102/9447)
+2026-12-06T18:01:55.8801278Z Updating files:  55% (5196/9447)
+2026-12-06T18:01:55.8979666Z Updating files:  56% (5291/9447)
+2026-12-06T18:01:55.9162587Z Updating files:  57% (5385/9447)
+2026-12-06T18:01:55.9337761Z Updating files:  58% (5480/9447)
+2026-12-06T18:01:55.9507109Z Updating files:  59% (5574/9447)
+2026-12-06T18:01:55.9668841Z Updating files:  60% (5669/9447)
+2026-12-06T18:01:55.9829563Z Updating files:  61% (5763/9447)
+2026-12-06T18:01:55.9980017Z Updating files:  62% (5858/9447)
+2026-12-06T18:01:56.0138529Z Updating files:  63% (5952/9447)
+2026-12-06T18:01:56.0312880Z Updating files:  64% (6047/9447)
+2026-12-06T18:01:56.0473781Z Updating files:  65% (6141/9447)
+2026-12-06T18:01:56.0627969Z Updating files:  66% (6236/9447)
+2026-12-06T18:01:56.0778721Z Updating files:  67% (6330/9447)
+2026-12-06T18:01:56.0947625Z Updating files:  68% (6424/9447)
+2026-12-06T18:01:56.1105405Z Updating files:  69% (6519/9447)
+2026-12-06T18:01:56.1264799Z Updating files:  70% (6613/9447)
+2026-12-06T18:01:56.1409816Z Updating files:  71% (6708/9447)
+2026-12-06T18:01:56.1563931Z Updating files:  72% (6802/9447)
+2026-12-06T18:01:56.1738391Z Updating files:  73% (6897/9447)
+2026-12-06T18:01:56.1902090Z Updating files:  74% (6991/9447)
+2026-12-06T18:01:56.2048510Z Updating files:  75% (7086/9447)
+2026-12-06T18:01:56.2209678Z Updating files:  76% (7180/9447)
+2026-12-06T18:01:56.2383593Z Updating files:  77% (7275/9447)
+2026-12-06T18:01:56.2681345Z Updating files:  78% (7369/9447)
+2026-12-06T18:01:56.2963724Z Updating files:  79% (7464/9447)
+2026-12-06T18:01:56.3116788Z Updating files:  80% (7558/9447)
+2026-12-06T18:01:56.3274325Z Updating files:  81% (7653/9447)
+2026-12-06T18:01:56.3437100Z Updating files:  82% (7747/9447)
+2026-12-06T18:01:56.3596064Z Updating files:  83% (7842/9447)
+2026-12-06T18:01:56.3746602Z Updating files:  84% (7936/9447)
+2026-12-06T18:01:56.3901819Z Updating files:  85% (8030/9447)
+2026-12-06T18:01:56.4066537Z Updating files:  86% (8125/9447)
+2026-12-06T18:01:56.4230652Z Updating files:  87% (8219/9447)
+2026-12-06T18:01:56.4378984Z Updating files:  88% (8314/9447)
+2026-12-06T18:01:56.4553345Z Updating files:  89% (8408/9447)
+2026-12-06T18:01:56.4717613Z Updating files:  90% (8503/9447)
+2026-12-06T18:01:56.4879409Z Updating files:  91% (8597/9447)
+2026-12-06T18:01:56.5033904Z Updating files:  92% (8692/9447)
+2026-12-06T18:01:56.5182313Z Updating files:  93% (8786/9447)
+2026-12-06T18:01:56.5344087Z Updating files:  94% (8881/9447)
+2026-12-06T18:01:56.5510833Z Updating files:  95% (8975/9447)
+2026-12-06T18:01:56.5666397Z Updating files:  96% (9070/9447)
+2026-12-06T18:01:56.5820431Z Updating files:  97% (9164/9447)
+2026-12-06T18:01:56.5974213Z Updating files:  98% (9259/9447)
+2026-12-06T18:01:56.6186483Z Updating files:  99% (9353/9447)
+2026-12-06T18:01:56.6186911Z Updating files: 100% (9447/9447)
+2026-12-06T18:01:56.6187171Z Updating files: 100% (9447/9447), done.
+2026-12-06T18:01:56.6361356Z Note: switching to 'dafb28b207a4c0f96235a3789f289d5c843025a2'.
+2026-12-06T18:01:56.6361950Z 
+2026-12-06T18:01:56.6362357Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T18:01:56.6363404Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T18:01:56.6364317Z state without impacting any branches by switching back to a branch.
+2026-12-06T18:01:56.6364816Z 
+2026-12-06T18:01:56.6365143Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T18:01:56.6365923Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T18:01:56.6366396Z 
+2026-12-06T18:01:56.6366559Z   git switch -c <new-branch-name>
+2026-12-06T18:01:56.6366855Z 
+2026-12-06T18:01:56.6367004Z Or undo this operation with:
+2026-12-06T18:01:56.6399586Z 
+2026-12-06T18:01:56.6399772Z   git switch -
+2026-12-06T18:01:56.6399994Z 
+2026-12-06T18:01:56.6400362Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T18:01:56.6401017Z 
+2026-12-06T18:01:56.6401438Z HEAD is now at dafb28b Add per-axis response curve option to Game Control preferences (#6792)
+2026-12-06T18:01:56.6451329Z ##[endgroup]
+2026-12-06T18:01:56.6775745Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:01:56.7054624Z dafb28b207a4c0f96235a3789f289d5c843025a2
+2026-12-06T18:01:56.7405708Z ##[group]Run actions/checkout@v4
+2026-12-06T18:01:56.7406021Z with:
+2026-12-06T18:01:56.7406228Z   repository: secondlife/build-variables
+2026-12-06T18:01:56.7406490Z   ref: master
+2026-12-06T18:01:56.7406676Z   path: viewer/.build-variables
+2026-12-06T18:01:56.7409094Z   token: ***
+2026-12-06T18:01:56.7409289Z   ssh-strict: true
+2026-12-06T18:01:56.7409475Z   ssh-user: git
+2026-12-06T18:01:56.7409659Z   persist-credentials: true
+2026-12-06T18:01:56.7409869Z   clean: true
+2026-12-06T18:01:56.7410058Z   sparse-checkout-cone-mode: true
+2026-12-06T18:01:56.7410285Z   fetch-depth: 1
+2026-12-06T18:01:56.7410462Z   fetch-tags: false
+2026-12-06T18:01:56.7410644Z   show-progress: true
+2026-12-06T18:01:56.7411643Z   lfs: false
+2026-12-06T18:01:56.7411820Z   submodules: false
+2026-12-06T18:01:56.7412015Z   set-safe-directory: true
+2026-12-06T18:01:56.7412253Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:01:56.7412477Z env:
+2026-12-06T18:01:56.7412685Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:01:56.7412910Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:01:56.7413146Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:01:56.7413572Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:01:56.7414269Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:01:56.7414734Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:01:56.7414954Z ##[endgroup]
+2026-12-06T18:01:56.8504882Z Syncing repository: secondlife/build-variables
+2026-12-06T18:01:56.8513859Z ##[group]Getting Git version info
+2026-12-06T18:01:56.8514791Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables'
+2026-12-06T18:01:56.9682419Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:01:56.9962299Z git version 2.56.1.windows.1
+2026-12-06T18:01:57.0006683Z ##[endgroup]
+2026-12-06T18:01:57.0023728Z Temporarily overriding HOME='D:\a\_temp\66519b21-7031-4f6e-9294-337fc5b0a15d' before making global git config changes
+2026-12-06T18:01:57.0024581Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:01:57.0035654Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables
+2026-12-06T18:01:57.0353178Z ##[group]Initializing the repository
+2026-12-06T18:01:57.0364228Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables
+2026-12-06T18:01:57.0712331Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/.build-variables/.git/
+2026-12-06T18:01:57.0754619Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/secondlife/build-variables
+2026-12-06T18:01:57.1091151Z ##[endgroup]
+2026-12-06T18:01:57.1091794Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:01:57.1103862Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:01:57.1552110Z ##[endgroup]
+2026-12-06T18:01:57.1552474Z ##[group]Setting up auth
+2026-12-06T18:01:57.1572372Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:01:57.1888965Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:01:57.6799486Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:01:57.7107942Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:01:58.2173246Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:01:58.2465959Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:01:58.7356961Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:01:58.7668801Z ##[endgroup]
+2026-12-06T18:01:58.7669361Z ##[group]Fetching the repository
+2026-12-06T18:01:58.7684280Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/master*:refs/remotes/origin/master* +refs/tags/master*:refs/tags/master*
+2026-12-06T18:01:59.1514421Z From https://github.com/secondlife/build-variables
+2026-12-06T18:01:59.1515026Z  * [new branch]      master     -> origin/master
+2026-12-06T18:01:59.1550987Z ##[endgroup]
+2026-12-06T18:01:59.1551480Z ##[group]Determining the checkout info
+2026-12-06T18:01:59.1562623Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/master
+2026-12-06T18:01:59.1958568Z   origin/master
+2026-12-06T18:01:59.1991733Z ##[endgroup]
+2026-12-06T18:01:59.2002291Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:01:59.2335538Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:01:59.2632166Z ##[group]Checking out the ref
+2026-12-06T18:01:59.2641355Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B master refs/remotes/origin/master
+2026-12-06T18:01:59.3046426Z Reset branch 'master'
+2026-12-06T18:01:59.3060089Z branch 'master' set up to track 'origin/master'.
+2026-12-06T18:01:59.3099046Z ##[endgroup]
+2026-12-06T18:01:59.3419272Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:01:59.3680871Z f8fad0dbbf6c821e1ae6e254e1ed203e93815a94
+2026-12-06T18:01:59.4004987Z ##[group]Run actions/checkout@v4
+2026-12-06T18:01:59.4005284Z with:
+2026-12-06T18:01:59.4005510Z   repository: secondlife/master-message-template
+2026-12-06T18:01:59.4005820Z   path: viewer/.master-message-template
+2026-12-06T18:01:59.4008257Z   token: ***
+2026-12-06T18:01:59.4008443Z   ssh-strict: true
+2026-12-06T18:01:59.4008622Z   ssh-user: git
+2026-12-06T18:01:59.4008810Z   persist-credentials: true
+2026-12-06T18:01:59.4009019Z   clean: true
+2026-12-06T18:01:59.4009206Z   sparse-checkout-cone-mode: true
+2026-12-06T18:01:59.4009434Z   fetch-depth: 1
+2026-12-06T18:01:59.4009606Z   fetch-tags: false
+2026-12-06T18:01:59.4009790Z   show-progress: true
+2026-12-06T18:01:59.4009978Z   lfs: false
+2026-12-06T18:01:59.4010138Z   submodules: false
+2026-12-06T18:01:59.4010337Z   set-safe-directory: true
+2026-12-06T18:01:59.4010556Z   allow-unsafe-pr-checkout: false
+2026-12-06T18:01:59.4010777Z env:
+2026-12-06T18:01:59.4010934Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:01:59.4011178Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:01:59.4011413Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:01:59.4011843Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:01:59.4012531Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:01:59.4012992Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:01:59.4013198Z ##[endgroup]
+2026-12-06T18:01:59.5099950Z Syncing repository: secondlife/master-message-template
+2026-12-06T18:01:59.5108871Z ##[group]Getting Git version info
+2026-12-06T18:01:59.5109682Z Working directory is 'D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template'
+2026-12-06T18:01:59.5981100Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:01:59.6260296Z git version 2.56.1.windows.1
+2026-12-06T18:01:59.6298822Z ##[endgroup]
+2026-12-06T18:01:59.6315751Z Temporarily overriding HOME='D:\a\_temp\2c0ee1a2-b165-4ce3-8ed3-7213d733de03' before making global git config changes
+2026-12-06T18:01:59.6316542Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:01:59.6327123Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template
+2026-12-06T18:01:59.6631625Z ##[group]Initializing the repository
+2026-12-06T18:01:59.6649723Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template
+2026-12-06T18:01:59.7004696Z Initialized empty Git repository in D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/.master-message-template/.git/
+2026-12-06T18:01:59.7047412Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/secondlife/master-message-template
+2026-12-06T18:01:59.7378030Z ##[endgroup]
+2026-12-06T18:01:59.7378451Z ##[group]Disabling automatic garbage collection
+2026-12-06T18:01:59.7395184Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T18:01:59.7855744Z ##[endgroup]
+2026-12-06T18:01:59.7856089Z ##[group]Setting up auth
+2026-12-06T18:01:59.7869406Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:01:59.8189932Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:02:00.3306374Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:02:00.3610354Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:02:00.8635385Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:02:00.8953955Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:02:01.3952007Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T18:02:01.4250882Z ##[endgroup]
+2026-12-06T18:02:01.4251294Z ##[group]Determining the default branch
+2026-12-06T18:02:01.4255095Z Retrieving the default branch name
+2026-12-06T18:02:01.8122552Z Default branch 'master'
+2026-12-06T18:02:01.8123320Z ##[endgroup]
+2026-12-06T18:02:01.8123877Z ##[group]Fetching the repository
+2026-12-06T18:02:01.8135540Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/master:refs/remotes/origin/master
+2026-12-06T18:02:02.2706029Z From https://github.com/secondlife/master-message-template
+2026-12-06T18:02:02.2706904Z  * [new branch]      master     -> origin/master
+2026-12-06T18:02:02.2733596Z ##[endgroup]
+2026-12-06T18:02:02.2733964Z ##[group]Determining the checkout info
+2026-12-06T18:02:02.2736260Z ##[endgroup]
+2026-12-06T18:02:02.2745166Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T18:02:02.3062948Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T18:02:02.3351474Z ##[group]Checking out the ref
+2026-12-06T18:02:02.3361040Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B master refs/remotes/origin/master
+2026-12-06T18:02:02.3760040Z Reset branch 'master'
+2026-12-06T18:02:02.3773808Z branch 'master' set up to track 'origin/master'.
+2026-12-06T18:02:02.3805552Z ##[endgroup]
+2026-12-06T18:02:02.4124818Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T18:02:02.4403286Z 9e1954e67f9ff99e0a6335457cda92a9f84a02a1
+2026-12-06T18:02:02.4773230Z ##[group]Run python spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer
+2026-12-06T18:02:02.4774020Z [36;1mpython spec/scripts/verify_patch.py --repo-root spec --viewer-dir viewer[0m
+2026-12-06T18:02:02.4774542Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T18:02:02.4774859Z [36;1mcd viewer[0m
+2026-12-06T18:02:02.4775257Z [36;1mgit apply --ignore-whitespace ..\spec\patches\secondlife-viewer-hybridworld.patch[0m
+2026-12-06T18:02:02.4775764Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T18:02:02.4776223Z [36;1mCopy-Item -Recurse -Force ..\spec\hybridworld indra\newview\hybridworld[0m
+2026-12-06T18:02:02.5032033Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T18:02:02.5032797Z env:
+2026-12-06T18:02:02.5033034Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:02:02.5033723Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:02:02.5034434Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:02:02.5035525Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:02:02.5036670Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:02:02.5037376Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:02:02.5037673Z ##[endgroup]
+2026-12-06T18:02:03.8177458Z Verified BOM-free patch and 23 referenced hybridworld files.
+2026-12-06T18:02:03.8177980Z Verified git apply --check passed cleanly on viewer-dir.
+2026-12-06T18:02:04.1350842Z ##[group]Run actions/cache@v4
+2026-12-06T18:02:04.1351157Z with:
+2026-12-06T18:02:04.1351362Z   path: viewer/.autobuild-installables
+2026-12-06T18:02:04.1351842Z   key: windows-64-ReleaseOS-da77e093e6f9293f4cd0f3c7159a429a247ad530753eb1c0db7a40c111b32776
+2026-12-06T18:02:04.1352374Z   restore-keys: windows-64-ReleaseOS-
+
+2026-12-06T18:02:04.1352655Z   enableCrossOsArchive: false
+2026-12-06T18:02:04.1352883Z   fail-on-cache-miss: false
+2026-12-06T18:02:04.1353095Z   lookup-only: false
+2026-12-06T18:02:04.1353282Z   save-always: false
+2026-12-06T18:02:04.1353459Z env:
+2026-12-06T18:02:04.1353629Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:02:04.1353841Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:02:04.1354073Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:02:04.1354503Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:02:04.1355251Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:02:04.1355741Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:02:04.1355955Z ##[endgroup]
+2026-12-06T18:02:04.2702632Z (node:4856) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T18:02:04.2703692Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T18:02:04.5805079Z Cache not found for input keys: windows-64-ReleaseOS-da77e093e6f9293f4cd0f3c7159a429a247ad530753eb1c0db7a40c111b32776, windows-64-ReleaseOS-
+2026-12-06T18:02:04.6080963Z ##[group]Run actions/setup-python@v5
+2026-12-06T18:02:04.6081327Z with:
+2026-12-06T18:02:04.6081517Z   python-version: 3.11
+2026-12-06T18:02:04.6081740Z   check-latest: false
+2026-12-06T18:02:04.6084105Z   token: ***
+2026-12-06T18:02:04.6084307Z   update-environment: true
+2026-12-06T18:02:04.6084528Z   allow-prereleases: false
+2026-12-06T18:02:04.6084732Z   freethreaded: false
+2026-12-06T18:02:04.6084910Z env:
+2026-12-06T18:02:04.6085070Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:02:04.6085287Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:02:04.6085529Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:02:04.6085983Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:02:04.6086742Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:02:04.6087223Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:02:04.6087436Z ##[endgroup]
+2026-12-06T18:02:04.7838388Z ##[group]Installed versions
+2026-12-06T18:02:04.8059401Z (node:3952) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T18:02:04.8060192Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T18:02:04.8061378Z Successfully set up CPython (3.11.9)
+2026-12-06T18:02:04.8062155Z ##[endgroup]
+2026-12-06T18:02:04.8291765Z ##[group]Run pip install autobuild llsd
+2026-12-06T18:02:04.8292135Z [36;1mpip install autobuild llsd[0m
+2026-12-06T18:02:04.8379462Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T18:02:04.8379803Z env:
+2026-12-06T18:02:04.8380791Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:02:04.8381030Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:02:04.8381277Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:02:04.8381723Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:02:04.8382433Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:02:04.8382904Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:02:04.8383203Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:04.8383657Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-06T18:02:04.8384167Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:04.8384555Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:04.8384939Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:04.8385247Z ##[endgroup]
+2026-12-06T18:02:10.0655951Z Collecting autobuild
+2026-12-06T18:02:10.2355379Z   Downloading autobuild-3.10.2-py3-none-any.whl.metadata (3.5 kB)
+2026-12-06T18:02:10.2991933Z Collecting llsd
+2026-12-06T18:02:10.3057878Z   Downloading llsd-1.2.4-py3-none-any.whl.metadata (2.1 kB)
+2026-12-06T18:02:10.3629694Z Collecting pydot (from autobuild)
+2026-12-06T18:02:10.3704685Z   Downloading pydot-4.0.1-py3-none-any.whl.metadata (11 kB)
+2026-12-06T18:02:10.5906692Z Collecting pyzstd==0.18.0 (from autobuild)
+2026-12-06T18:02:10.5970859Z   Downloading pyzstd-0.18.0-cp311-cp311-win_amd64.whl.metadata (2.6 kB)
+2026-12-06T18:02:10.6578242Z Collecting typing-extensions>=4.13.2 (from pyzstd==0.18.0->autobuild)
+2026-12-06T18:02:10.6624487Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-06T18:02:10.7304458Z Collecting pyparsing>=3.1.0 (from pydot->autobuild)
+2026-12-06T18:02:10.7349704Z   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+2026-12-06T18:02:10.7700383Z Downloading autobuild-3.10.2-py3-none-any.whl (88 kB)
+2026-12-06T18:02:10.8466933Z Downloading pyzstd-0.18.0-cp311-cp311-win_amd64.whl (249 kB)
+2026-12-06T18:02:10.8924593Z Downloading llsd-1.2.4-py3-none-any.whl (22 kB)
+2026-12-06T18:02:10.9188450Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-06T18:02:10.9440117Z Downloading pydot-4.0.1-py3-none-any.whl (37 kB)
+2026-12-06T18:02:10.9732433Z Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+2026-12-06T18:02:11.3505512Z Installing collected packages: llsd, typing-extensions, pyparsing, pyzstd, pydot, autobuild
+2026-12-06T18:02:11.9081200Z 
+2026-12-06T18:02:11.9094461Z Successfully installed autobuild-3.10.2 llsd-1.2.4 pydot-4.0.1 pyparsing-3.3.3 pyzstd-0.18.0 typing-extensions-4.16.0
+2026-12-06T18:02:12.0758367Z ##[group]Run cd viewer
+2026-12-06T18:02:12.0758684Z [36;1mcd viewer[0m
+2026-12-06T18:02:12.0759150Z [36;1mautobuild configure -c ReleaseOS -- -DENABLE_SIGNING:BOOL=FALSE 2>&1 | Tee-Object -FilePath configure.log[0m
+2026-12-06T18:02:12.0759693Z [36;1mexit $LASTEXITCODE[0m
+2026-12-06T18:02:12.0799612Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T18:02:12.0799959Z env:
+2026-12-06T18:02:12.0800231Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:02:12.0800556Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:02:12.0800888Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:02:12.0801399Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:02:12.0802191Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:02:12.0802754Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:02:12.0803208Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:12.0803733Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-06T18:02:12.0864815Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:12.0865276Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:12.0865914Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:12.0866236Z ##[endgroup]
+2026-12-06T18:02:12.7658720Z [31;1mWarning: no --id argument or AUTOBUILD_BUILD_ID environment variable specified;[0m
+2026-12-06T18:02:12.7673531Z [31;1m    using a value from the UTC date and time (263401802), which may not be unique[0m
+2026-12-06T18:02:19.0057458Z  'C:\Program Files\CMake\bin\cmake.exe' '-DCMAKE_BUILD_TYPE:STRING=Release' '-DADDRESS_SIZE:STRING=64' '-DROOT_PROJECT_NAME:STRING=SecondLife' '-DINSTALL_PROPRIETARY=FALSE' '-G' 'Visual Studio 17 2022' '-A' 'x64' '-DUNATTENDED:BOOL=ON' '-DINSTALL_PROPRIETARY=FALSE' '-DUSE_KDU=FALSE' '-DUSE_OPENAL:BOOL=ON' '-DENABLE_SIGNING:' 'BOOL=FALSE' '..\indra'
+2026-12-06T18:02:19.7010826Z [31;1mCMake Warning:[0m
+2026-12-06T18:02:19.7020051Z [31;1m  Ignoring extra path from command line:[0m
+2026-12-06T18:02:19.7035558Z [31;1m[0m
+2026-12-06T18:02:19.7044667Z [31;1m   "D:/a/SL-Miniature-Viewer/SL-Miniature-Viewer/viewer/build-vc170-64/BOOL=FALSE"[0m
+2026-12-06T18:02:19.7052285Z [31;1m[0m
+2026-12-06T18:02:19.7059821Z [31;1m[0m
+2026-12-06T18:02:19.7069964Z [31;1mCMake Error: Parse error in command line argument: ENABLE_SIGNING:[0m
+2026-12-06T18:02:19.7078109Z [31;1m Should be: VAR:type=value[0m
+2026-12-06T18:02:19.7085793Z [31;1m[0m
+2026-12-06T18:02:19.7094079Z [31;1mCMake Error: Run 'cmake --help' for all supported options.[0m
+2026-12-06T18:02:19.7405407Z [31;1mERROR: default configuration returned 1[0m
+2026-12-06T18:02:19.7414518Z [31;1mFor more information: try re-running your command with --verbose or --debug[0m
+2026-12-06T18:02:19.8019486Z ##[error]Process completed with exit code 1.
+2026-12-06T18:02:19.8207595Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T18:02:19.8207922Z with:
+2026-12-06T18:02:19.8208114Z   name: viewer-windows-build-logs
+2026-12-06T18:02:19.8208525Z   path: viewer/configure.log
+viewer/build.log
+viewer/build-vc170-64/CMakeFiles/*.log
+
+2026-12-06T18:02:19.8208965Z   if-no-files-found: ignore
+2026-12-06T18:02:19.8209177Z   compression-level: 6
+2026-12-06T18:02:19.8209363Z   overwrite: false
+2026-12-06T18:02:19.8209548Z   include-hidden-files: false
+2026-12-06T18:02:19.8209749Z env:
+2026-12-06T18:02:19.8209908Z   AUTOBUILD_ADDRSIZE: 64
+2026-12-06T18:02:19.8210120Z   AUTOBUILD_CONFIGURATION: ReleaseOS
+2026-12-06T18:02:19.8210351Z   AUTOBUILD_VSVER: 170
+2026-12-06T18:02:19.8210774Z   AUTOBUILD_INSTALLABLE_CACHE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.autobuild-installables
+2026-12-06T18:02:19.8211463Z   AUTOBUILD_VARIABLES_FILE: D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables\variables
+2026-12-06T18:02:19.8211956Z   LL_SKIP_REQUIRE_SYSROOT: 1
+2026-12-06T18:02:19.8212247Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:19.8212676Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-06T18:02:19.8213118Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:19.8213504Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:19.8213881Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-06T18:02:19.8214189Z ##[endgroup]
+2026-12-06T18:02:20.0131788Z (node:3916) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T18:02:20.0132655Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T18:02:20.0203066Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-06T18:02:20.0208430Z The least common ancestor is D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer. This will be the root directory of the artifact
+2026-12-06T18:02:20.0209600Z With the provided path, there will be 1 file uploaded
+2026-12-06T18:02:20.0217433Z Artifact name is valid!
+2026-12-06T18:02:20.0219846Z Root directory input is valid!
+2026-12-06T18:02:20.2981728Z Beginning upload of artifact content to blob storage
+2026-12-06T18:02:20.3196713Z (node:3916) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T18:02:20.4116149Z Uploaded bytes 719
+2026-12-06T18:02:20.4444362Z Finished uploading artifact content to blob storage!
+2026-12-06T18:02:20.4445918Z SHA256 digest of uploaded artifact zip is 7e4aad6fa3afb6572edfafd9ddd607c6f47fc303cdfc6b3cbe74fabe541f654f
+2026-12-06T18:02:20.4447896Z Finalizing artifact upload
+2026-12-06T18:02:20.7858669Z Artifact viewer-windows-build-logs.zip successfully finalized. Artifact ID 16000988077
+2026-12-06T18:02:20.7860300Z Artifact viewer-windows-build-logs has been successfully uploaded! Final size is 719 bytes. Artifact ID is 16000988077
+2026-12-06T18:02:20.7869291Z Artifact download URL: https://github.com/danggiatri6-spec/SL-Miniature-Viewer/actions/runs/47682672536/artifacts/16000988077
+2026-12-06T18:02:20.8171408Z Post job cleanup.
+2026-12-06T18:02:21.0395092Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:02:21.0741163Z git version 2.56.1.windows.1
+2026-12-06T18:02:21.0814520Z Temporarily overriding HOME='D:\a\_temp\101e7616-0743-4263-8d02-f50b0ed65984' before making global git config changes
+2026-12-06T18:02:21.0815850Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:02:21.0831154Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.master-message-template
+2026-12-06T18:02:21.1176621Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:02:21.1509327Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:02:21.6680270Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:02:21.6937318Z http.https://github.com/.extraheader
+2026-12-06T18:02:21.6970631Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T18:02:21.7269250Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:02:22.2163530Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:02:22.2455249Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:02:22.7775912Z Post job cleanup.
+2026-12-06T18:02:22.9855772Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:02:23.0130835Z git version 2.56.1.windows.1
+2026-12-06T18:02:23.0192772Z Temporarily overriding HOME='D:\a\_temp\671858da-539c-43a3-95b1-3114eb0b6612' before making global git config changes
+2026-12-06T18:02:23.0194100Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:02:23.0205152Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer\.build-variables
+2026-12-06T18:02:23.0514897Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:02:23.0826762Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:02:23.5471994Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:02:23.5731205Z http.https://github.com/.extraheader
+2026-12-06T18:02:23.5767257Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T18:02:23.6070464Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:02:24.1087936Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:02:24.1384351Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:02:24.6717796Z Post job cleanup.
+2026-12-06T18:02:24.8677091Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:02:24.8954520Z git version 2.56.1.windows.1
+2026-12-06T18:02:24.9018940Z Temporarily overriding HOME='D:\a\_temp\c333509c-0068-4456-bc21-6a06df46f93f' before making global git config changes
+2026-12-06T18:02:24.9020247Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:02:24.9031437Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\viewer
+2026-12-06T18:02:24.9350547Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:02:24.9760344Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:02:25.4431900Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:02:25.4702608Z http.https://github.com/.extraheader
+2026-12-06T18:02:25.4740618Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T18:02:25.5055249Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:02:25.9783130Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:02:26.0099261Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:02:26.5193848Z Post job cleanup.
+2026-12-06T18:02:26.7161380Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T18:02:26.7437379Z git version 2.56.1.windows.1
+2026-12-06T18:02:26.7497230Z Temporarily overriding HOME='D:\a\_temp\5401545a-1a65-409d-9d40-11f293654d5f' before making global git config changes
+2026-12-06T18:02:26.7498218Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T18:02:26.7509674Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\SL-Miniature-Viewer\SL-Miniature-Viewer\spec
+2026-12-06T18:02:26.7810777Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T18:02:26.8115318Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T18:02:27.3374374Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T18:02:27.3638350Z http.https://github.com/.extraheader
+2026-12-06T18:02:27.3676105Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T18:02:27.3982530Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T18:02:27.8683601Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T18:02:27.8990685Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T18:02:28.4065096Z Cleaning up orphan processes
+2026-12-06T18:02:28.4164170Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

@@ -20,7 +20,17 @@
 
 **Otherlife 是产品，UVW 是长期技术平台。** Otherlife 可以逐步采用成熟的 UVW 模块，但 UVW 不应成为只服务 Otherlife 的专用引擎。Otherlife 也不能永久依赖 SL 登录或 SL Viewer 才能运行。
 
-详细原则、职责边界、阶段路线和跨项目接口要求见 [Otherlife 与 UVW 战略定位](docs/OTHERLIFE_UVW_STRATEGIC_POSITIONING.md)。当前完整产品/技术基线以 [核心规划总纲](docs/CORE_DEVELOPMENT_BLUEPRINT.md) 为准。
+## 仓库目录结构（代码与上游补丁分离）
+
+- `hybridworld/` — 可插拔底层基础设施模块（`IWorldSceneProvider`、`ILocomotionProvider`、`ISyncProvider`、`HybridWorldController`、`HybridWorldState`、`HybridWorldRenderAdapter`、`HybridWorldPresentationAdapter`、`HybridWorldInputRouter`、`HybridWorldSyncProtocol`、`HybridWorldSyncClient` 及 CMake 独立单元测试）
+- `patches/` — 针对官方 `secondlife/viewer`（固定基线 `dafb28b207a4c0f96235a3789f289d5c843025a2`）的最小化渲染与输入 Hook 补丁（`secondlife-viewer-hybridworld.patch`）
+- `services/otherlife_sync/` — 实验性本地 WebSocket 状态同步服务端与双客户端自动化测试
+- `docs/` — 源码调研、构建基线、开发状态与测试矩阵
+- `.github/workflows/ci.yml` — Windows 自动化 C++ 核心测试与双端同步 CI
+
+> **方向说明**：当前聚焦于 **SL Hybrid Viewer 底层兼容与可插拔扩展能力**（保留 SL 原生 Avatar/社交与安全回退），不将特定产品（如 Otherlife）、房间式空间、glTF 唯一格式或最终物理规则提前写死。
+
+### 文档导航（单一事实来源）当前完整产品/技术基线以 [核心规划总纲](docs/CORE_DEVELOPMENT_BLUEPRINT.md) 为准。
 
 ---
 
