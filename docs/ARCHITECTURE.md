@@ -203,3 +203,23 @@ MVP 使用受限的预设交互组件与 JSON Schema；后续再评估 Luau 或 
 本文件描述 Viewer 内部的 SL/Otherlife 技术边界。完整的双模客户端、身份绑定、土地权限、跨世界资产、Web/PWA、PC Companion 与移动端路线，统一以 [Otherlife 核心系统架构规范](OTHERLIFE_CORE_ARCHITECTURE_SPEC.md) 为准。
 
 新增架构条款不得覆盖当前 PC M0–M4 的范围约束。Dummy Region、LSL 自动土地管理、真正 Headless、手机端接收 SL 衍生资产等均为待验证或禁止默认实施的事项。具体审计任务见 [Otherlife 架构落地与可行性验证任务](ANTIGRAVITY_TASK_OTHERLIFE_ARCHITECTURE.md)。
+
+
+---
+
+## 11. Otherlife 世界模型：独立世界，不设全球地图（PROPOSED）
+
+Otherlife 的平台级世界模型不是一张全球地图。每一个空间都是独立世界，拥有独立的世界边界、地形、环境、内容和坐标系。平台不要求不同世界在地理上相邻，也不要求共享统一地图坐标。
+
+- 每个世界可拥有自己的局部地图/导航/编辑器；局部地图只服务于该世界。
+- 跨世界访问通过 Otherlife 世界目录、访问权限和 World Gateway 完成，属于会话/场景切换，而不是地图上的连续移动。
+- Resident 与 Commercial 都是独立世界类型。Resident 可从景观模板生成私人世界；Commercial 可自由设计商业世界。模板复用基础资产或生成规则，不意味着用户共享同一个世界实例。
+- 世界定义、用户内容、世界 ID、地址和权限持久保存；运行实例可按需加载、休眠、恢复和卸载。
+- 多个世界可以共享计算集群，但必须按 world_id 隔离场景状态、成员、对象、权限、聊天/交互频道和持久化数据。
+- Resident 升级 Commercial 时保留世界 ID、地址、资产实例和成员关系，只调整功能权限与资源配额。
+
+### Viewer/Runtime 接口影响
+
+Viewer 不应假设 Otherlife 场景来自一个平台级连续地形。进入目标世界时，Runtime 必须接收明确的 world_id、世界局部坐标系、场景配置和会话权限；离开时释放该世界的临时运行资源。跨世界传送由 Gateway/客户端会话层处理，不应通过修改一个全局地图坐标来模拟。
+
+本节是目标架构约束，不表示当前 HybridWorld 模块已经实现世界目录、Gateway、多世界调度或持久化服务。
