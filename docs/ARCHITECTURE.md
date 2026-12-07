@@ -223,3 +223,16 @@ Otherlife 的平台级世界模型不是一张全球地图。每一个空间都�
 Viewer 不应假设 Otherlife 场景来自一个平台级连续地形。进入目标世界时，Runtime 必须接收明确的 world_id、世界局部坐标系、场景配置和会话权限；离开时释放该世界的临时运行资源。跨世界传送由 Gateway/客户端会话层处理，不应通过修改一个全局地图坐标来模拟。
 
 本节是目标架构约束，不表示当前 HybridWorld 模块已经实现世界目录、Gateway、多世界调度或持久化服务。
+
+
+## 12. Resident 可改造土地与环境渲染边界（PROPOSED）
+
+Viewer/Runtime 必须区分用户可编辑的真实场景数据与不可编辑的视觉背景：
+- Editable Land 中的地形、植被、建筑和装饰必须由可持久化的场景数据驱动。
+- GPU Instancing、LOD、Impostor 和合并网格可以优化大量植被的绘制，但不得破坏单实例身份、选择、权限检查、编辑和持久化能力。
+- Environment Instances（平台生成的树木、草地、花卉等）应与 User World Objects 的 prim/对象配额分开统计；仍需单独监控 GPU、显存、CPU、Draw Calls、物理和存储成本。
+- Protected Landscape 必须执行受保护区域和对象权限；Background Environment（全景图/视频、程序化天空等）是不可编辑的表现层，不得作为可改造土地的替代品。
+- Ocean 可采用 360°背景与近景 3D 水面融合；Forest/Grassland 的可改造区域必须保留真实植被深度、视差和编辑能力。
+- 背景球/全景层应与摄像机平移保持适当关系，并与场景地平线、光照和遮挡正确合成；不得将背景视频当作可碰撞、可探索或可编辑几何。
+
+上述条款是目标架构，不代表当前 Viewer 已实现环境实例编辑、地形编辑、权限持久化或全景视频解码。详细产品决策见 [Otherlife 核心系统架构规范](OTHERLIFE_CORE_ARCHITECTURE_SPEC.md) 第 17 节。
