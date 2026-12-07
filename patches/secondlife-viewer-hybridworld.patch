@@ -273,7 +273,7 @@ index 8755120..0dc5b09 100644
  
      // If the face is more than 90% transparent, then don't update the Depth buffer for Dof
 diff --git a/indra/newview/lldrawpoolpbropaque.cpp b/indra/newview/lldrawpoolpbropaque.cpp
-index 07f8ccb..0135c66 100644
+index 07f8ccb..a2fbfb8 100644
 --- a/indra/newview/lldrawpoolpbropaque.cpp
 +++ b/indra/newview/lldrawpoolpbropaque.cpp
 @@ -31,6 +31,7 @@
@@ -284,17 +284,6 @@ index 07f8ccb..0135c66 100644
  
  LLDrawPoolGLTFPBR::LLDrawPoolGLTFPBR(U32 type) :
      LLRenderPass(type)
-@@ -57,6 +58,10 @@ void LLDrawPoolGLTFPBR::renderDeferred(S32 pass)
-     if (mRenderType == LLPipeline::RENDER_TYPE_PASS_GLTF_PBR_ALPHA_MASK)
-     {
-         LL::GLTFSceneManager::instance().renderOpaque();
-+        if (hybridworld::HybridWorldController::instance().isActive())
-+        {
-+            hybridworld::HybridWorldController::instance().scene().renderOpaque();
-+        }
-     }
- 
-     gDeferredPBROpaqueProgram.bind();
 diff --git a/indra/newview/llviewerinput.cpp b/indra/newview/llviewerinput.cpp
 index 5ab14dc..638d2f1 100644
 --- a/indra/newview/llviewerinput.cpp
@@ -383,7 +372,7 @@ index 5a2dd7c..eba106a 100644
      bool voice_enabled = (visualizers_in_calls || LLVoiceClient::getInstance()->inProximalChannel()) &&
                           LLVoiceClient::getInstance()->getVoiceEnabled(mID);
 diff --git a/indra/newview/pipeline.cpp b/indra/newview/pipeline.cpp
-index 0992c71..11e093f 100644
+index 0992c71..efe96dd 100644
 --- a/indra/newview/pipeline.cpp
 +++ b/indra/newview/pipeline.cpp
 @@ -63,6 +63,8 @@
@@ -481,3 +470,18 @@ index 0992c71..11e093f 100644
                  {
                      sCull->pushAlphaGroup(group);
                  }
+@@ -4131,6 +4159,14 @@ void LLPipeline::renderGeomDeferred(LLCamera& camera, bool do_occlusion)
+         gGL.matrixMode(LLRender::MM_MODELVIEW);
+         gGL.loadMatrix(gGLModelView);
+ 
++        if (hybridworld::HybridWorldController::instance().isActive())
++        {
++            LLVertexBuffer::unbind();
++            hybridworld::HybridWorldController::instance().scene().renderOpaque();
++            LLVertexBuffer::unbind();
++            stop_glerror();
++        }
++
+         gGL.setColorMask(true, false);
+ 
+     } // Tracy ZoneScoped

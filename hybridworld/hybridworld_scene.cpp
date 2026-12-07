@@ -68,6 +68,28 @@ bool HybridWorldScene::loadScene(const std::string& file_path, bool convert_y_up
     }
     gDebugProgram.bind();
     asset->updateTransforms();
+    for (auto& mesh : asset->mMeshes)
+    {
+        for (auto& primitive : mesh.mPrimitives)
+        {
+            if (primitive.mVertexBuffer.isNull() &&
+                primitive.getVertexCount() > 0 &&
+                primitive.getIndexCount() > 0 &&
+                primitive.mAttributeMask != 0)
+            {
+                LLPointer<LLVertexBuffer> vb = new LLVertexBuffer(primitive.mAttributeMask);
+                if (vb->allocateBuffer(primitive.getVertexCount(), primitive.getIndexCount()))
+                {
+                    vb->setBuffer();
+                    primitive.mVertexOffset = 0;
+                    primitive.mIndexOffset = 0;
+                    primitive.upload(vb);
+                    vb->unmapBuffer();
+                    vb->unbind();
+                }
+            }
+        }
+    }
     mAsset = std::move(asset);
 #endif
 
@@ -97,7 +119,8 @@ void renderAssetPrimitives(LL::GLTF::Asset& asset, bool convert_y_up_to_z_up, bo
         base_variant |= LLGLSLShader::GLTFVariant::UNLIT;
     }
 
-    if (gGLTFPBRMetallicRoughnessProgram.mGLTFVariants.size() <= base_variant)
+    const bool use_gltf_shader = (gGLTFPBRMetallicRoughnessProgram.mGLTFVariants.size() > base_variant);
+    if (!use_gltf_shader && want_alpha)
     {
         return;
     }
@@ -140,27 +163,36 @@ void renderAssetPrimitives(LL::GLTF::Asset& asset, bool convert_y_up_to_z_up, bo
                 continue;
             }
 
-            U8 variant = static_cast<U8>(base_variant | (primitive.mShaderVariant & LLGLSLShader::GLTFVariant::MULTI_UV));
-            if (gGLTFPBRMetallicRoughnessProgram.mGLTFVariants.size() <= variant)
+            if (use_gltf_shader)
             {
-                variant = base_variant;
-            }
+                U8 variant = static_cast<U8>(base_variant | (primitive.mShaderVariant & LLGLSLShader::GLTFVariant::MULTI_UV));
+                if (gGLTFPBRMetallicRoughnessProgram.mGLTFVariants.size() <= variant)
+                {
+                    variant = base_variant;
+                }
 
-            if (!shader_bound || bound_variant != variant)
+                if (!shader_bound || bound_variant != variant)
+                {
+                    if (!want_alpha)
+                    {
+                        gGLTFPBRMetallicRoughnessProgram.bind(variant);
+                    }
+                    else
+                    {
+                        gPipeline.bindDeferredShader(gGLTFPBRMetallicRoughnessProgram.mGLTFVariants[variant]);
+                    }
+                    glBindBufferBase(GL_UNIFORM_BUFFER, LLGLSLShader::UB_GLTF_NODES, asset.mNodesUBO);
+                    glBindBufferBase(GL_UNIFORM_BUFFER, LLGLSLShader::UB_GLTF_MATERIALS, asset.mMaterialsUBO);
+                    gGL.syncMatrices();
+                    shader_bound = true;
+                    bound_variant = variant;
+                }
+            }
+            else if (!shader_bound)
             {
-                if (!want_alpha)
-                {
-                    gGLTFPBRMetallicRoughnessProgram.bind(variant);
-                }
-                else
-                {
-                    gPipeline.bindDeferredShader(gGLTFPBRMetallicRoughnessProgram.mGLTFVariants[variant]);
-                }
-                glBindBufferBase(GL_UNIFORM_BUFFER, LLGLSLShader::UB_GLTF_NODES, asset.mNodesUBO);
-                glBindBufferBase(GL_UNIFORM_BUFFER, LLGLSLShader::UB_GLTF_MATERIALS, asset.mMaterialsUBO);
+                gDebugProgram.bind();
                 gGL.syncMatrices();
                 shader_bound = true;
-                bound_variant = variant;
             }
 
             const S32 mat_id = primitive.mMaterial;
@@ -169,11 +201,18 @@ void renderAssetPrimitives(LL::GLTF::Asset& asset, bool convert_y_up_to_z_up, bo
                 : false;
             LLGLDisable cull_face(double_sided ? GL_CULL_FACE : 0);
 
-            LLFetchedGLTFMaterial::sDefault.bind();
-            if (LLGLSLShader::sCurBoundShaderPtr)
+            if (use_gltf_shader)
             {
-                LLGLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::GLTF_MATERIAL_ID, mat_id);
-                LLGLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::GLTF_NODE_ID, static_cast<S32>(node_idx));
+                LLFetchedGLTFMaterial::sDefault.bind();
+                if (LLGLSLShader::sCurBoundShaderPtr)
+                {
+                    LLGLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::GLTF_MATERIAL_ID, mat_id);
+                    LLGLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::GLTF_NODE_ID, static_cast<S32>(node_idx));
+                }
+            }
+            else
+            {
+                gGL.diffuseColor4f(0.2f, 0.55f, 0.85f, 1.0f);
             }
 
             primitive.mVertexBuffer->setBuffer();
