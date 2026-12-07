@@ -14,3 +14,23 @@
 | G06 | Dual-Coordinate & Locomotion | Move locally in experimental mode; verify SL anchor untouched | Avatar + attachments + camera + name tag move smoothly in local scene; no rubber-banding; chat focus blocks movement | **FAIL (Blocked by G05 Avatar Offset Bug)** (`spawn_pos={0,0,0}` in `llappviewer.cpp` moved `LLVOAvatar` root away from camera so self avatar was invisible/far away during `TRUE` mode) |
 | G07 | Experimental Mode Exit & Fallback | Exit mode manually / via Teleport / Region crossing / Disconnect | Native SL Terrain/Water/Sky/Objects, camera, and input restore cleanly with no GPU leak or crash | **PASS (Windows 10)** (Verified 3x `Entered` <-> `Exited HybridWorld mode` cycles in PID `12460` via `HybridWorldEnabled` toggle with no crash, plus `onTeleportOrRegionChange()` on crossing into `Amydria`) |
 | G08 | Multi-Client Sync | Launch 2 GUI Viewer instances connected to localhost sync server | Both GUI Viewers see each other's position/rotation/motion state; disconnect removes peer cleanly | **NOT TESTED** (Earlier run logged `Started HybridWorld sync to 127.0.0.1:8765`, but 2-Viewer GUI sync not yet run) |
+
+## HybridWorld Input Regression (Code Updated; Runtime Pending)
+
+The Viewer branch `hybridworld-dev` now contains input-routing changes that are **not yet locally compiled or GUI-verified**:
+
+- HybridWorld consumes W/A/S/D and the arrow keys, preventing the same held key from dispatching the native SL movement binding.
+- E and Page Up request jump; Shift requests run.
+- Space follows the default SL `stop_moving` behavior and clears the HybridWorld movement state; it is not mapped to jump.
+- Window deactivation clears held HybridWorld movement state in case a key-up event is lost.
+- UI/chat focus is expected to block HybridWorld movement.
+
+Required runtime checks before marking these items PASS:
+
+1. Hold each movement key and confirm only the HybridWorld avatar moves.
+2. Test E, Page Up, Shift, and Space independently.
+3. Type W/A/S/D and arrow-key characters in chat/editable UI; the avatar must not move.
+4. Hold a movement key, Alt-Tab away, return, and confirm movement has stopped.
+5. Exit HybridWorld and confirm native SL controls work normally.
+
+**Evidence rule:** source changes and CI compilation do not count as GUI acceptance. Keep G04–G08 statuses unchanged until the above checks are performed on the target Windows build.
