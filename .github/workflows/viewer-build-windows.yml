@@ -87,12 +87,17 @@ jobs:
           autobuild build -c ReleaseOS --no-configure 2>&1 | tee build.log
           exit ${PIPESTATUS[0]}
 
-      - name: Upload Viewer Installer Artifact
+      - name: Upload Viewer Runtime Artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: sl-hybrid-viewer-win64-setup
-          path: viewer/build-vc170-64/**/Second_Life_*_Setup.exe
+          name: sl-hybrid-viewer-win64-release
+          path: |
+            viewer/build-vc170-64/newview/Release/**
+            !viewer/build-vc170-64/newview/Release/**/*.lib
+            !viewer/build-vc170-64/newview/Release/**/*.exp
+            !viewer/build-vc170-64/newview/Release/**/*.pdb
+            !viewer/build-vc170-64/newview/Release/**/*.ilk
           if-no-files-found: error
 
       - name: Upload Build Logs
