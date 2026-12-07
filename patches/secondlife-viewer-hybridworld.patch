@@ -250,7 +250,7 @@ index eb7578e..c418007 100644
      }
  
 diff --git a/indra/newview/lldrawpoolalpha.cpp b/indra/newview/lldrawpoolalpha.cpp
-index 8755120..0dc5b09 100644
+index 8755120..b0fd55f 100644
 --- a/indra/newview/lldrawpoolalpha.cpp
 +++ b/indra/newview/lldrawpoolalpha.cpp
 @@ -43,6 +43,7 @@
@@ -261,17 +261,6 @@ index 8755120..0dc5b09 100644
  #include "llviewershadermgr.h"
  #include "llviewerregion.h"
  #include "lldrawpoolwater.h"
-@@ -259,6 +260,10 @@ void LLDrawPoolAlpha::forwardRender(bool rigged)
-         LL::GLTFSceneManager::instance().render(false, true);
-         LL::GLTFSceneManager::instance().render(false, false, true);
-         LL::GLTFSceneManager::instance().render(false, true, true);
-+        if (hybridworld::HybridWorldController::instance().isActive())
-+        {
-+            hybridworld::HybridWorldController::instance().scene().renderAlpha();
-+        }
-     }
- 
-     // If the face is more than 90% transparent, then don't update the Depth buffer for Dof
 diff --git a/indra/newview/lldrawpoolpbropaque.cpp b/indra/newview/lldrawpoolpbropaque.cpp
 index 07f8ccb..a2fbfb8 100644
 --- a/indra/newview/lldrawpoolpbropaque.cpp
@@ -372,7 +361,7 @@ index 5a2dd7c..eba106a 100644
      bool voice_enabled = (visualizers_in_calls || LLVoiceClient::getInstance()->inProximalChannel()) &&
                           LLVoiceClient::getInstance()->getVoiceEnabled(mID);
 diff --git a/indra/newview/pipeline.cpp b/indra/newview/pipeline.cpp
-index 0992c71..efe96dd 100644
+index 0992c71..391de37 100644
 --- a/indra/newview/pipeline.cpp
 +++ b/indra/newview/pipeline.cpp
 @@ -63,6 +63,8 @@
@@ -485,3 +474,21 @@ index 0992c71..efe96dd 100644
          gGL.setColorMask(true, false);
  
      } // Tracy ZoneScoped
+@@ -4211,6 +4247,17 @@ void LLPipeline::renderGeomPostDeferred(LLCamera& camera)
+         { // do atmospherics against depth buffer before rendering alpha
+             doAtmospherics();
+             done_atmospherics = true;
++            if (!LLPipeline::sRenderingHUDs && !gCubeSnapshot &&
++                hybridworld::HybridWorldController::instance().isActive())
++            {
++                gGLLastMatrix = NULL;
++                gGL.matrixMode(LLRender::MM_MODELVIEW);
++                gGL.loadMatrix(gGLModelView);
++                LLVertexBuffer::unbind();
++                hybridworld::HybridWorldController::instance().scene().renderAlpha();
++                LLVertexBuffer::unbind();
++                stop_glerror();
++            }
+         }
+ 
+         if (cur_type >= water_haze_pass && !done_water_haze)
