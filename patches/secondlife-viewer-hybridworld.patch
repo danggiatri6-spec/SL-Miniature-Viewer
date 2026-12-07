@@ -184,7 +184,7 @@ index eb7578e..048be6e 100644
      gAgentAvatarp = NULL;
  
      LLNotifications::instance().clear();
-@@ -5641,6 +5643,60 @@ void LLAppViewer::idle()
+@@ -5641,6 +5643,62 @@ void LLAppViewer::idle()
          {
              gObjectList.update(gAgent);
              LL::GLTFSceneManager::instance().update();
@@ -199,7 +199,9 @@ index eb7578e..048be6e 100644
 +                    {
 +                        const std::string scene_path = gSavedSettings.getString("HybridWorldScenePath");
 +                        std::string hw_err;
-+                        if (hw.enterHybridWorld(scene_path, gAgent.getID().asString(), { 0.f, 0.f, 0.f }, hw_err))
++                        const LLVector3 agent_pos = gAgent.getPositionAgent();
++                        const hybridworld::HWVec3 spawn_pos{ agent_pos.mV[VX], agent_pos.mV[VY], agent_pos.mV[VZ] };
++                        if (hw.enterHybridWorld(scene_path, gAgent.getID().asString(), spawn_pos, hw_err))
 +                        {
 +                            LL_INFOS("HybridWorld") << "Entered HybridWorld mode, scene=" << scene_path << LL_ENDL;
 +                            if (gSavedSettings.getBOOL("HybridWorldSyncEnabled"))
