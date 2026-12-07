@@ -406,3 +406,12 @@ Otherlife 的定位是用户创造并持续发展的世界，不是平台包办�
 MVP 优先交付用户上传、预览、调整和自由替换；随后再增加 AI 生成接入、环境编辑器、协作创作和创作者市场。AI 生成内容须通过全景投影、接缝、时间稳定性、循环和性能验证。背景仍是不可交互的视觉层，不可替代真实可编辑土地。
 
 详细产品原则和验收要求见 `OTHERLIFE_CORE_ARCHITECTURE_SPEC.md` 第 17.8–17.9 节。
+
+
+### Otherlife 客户端性能预算与大型世界渲染（PROPOSED）
+
+Otherlife 的世界可以远大于 SL 用户入口所在的小块土地，但世界面积不得线性转化为客户端渲染负担。Viewer 必须按视点与可见性分区加载，使用 LOD/HLOD、视锥剔除、GPU Instancing、远景简化、缓存上限和自适应质量控制。SL 场景与 Otherlife 场景保持独立数据和生命周期，尽可能共用 Viewer 图形基础设施，不把 Otherlife 内容转换为 SL Prim。
+
+性能预算按低/中/高设备分档，并以同一 Viewer 的 SL-only 基线计算 Otherlife 增量开销。首轮暂定目标分别为 30/45/60 FPS；对应增量预算、三角形、Draw Calls、显存、Avatar 和测试口径均以 [Otherlife 客户端性能预算与大型世界渲染规范](OTHERLIFE_CLIENT_PERFORMANCE_BUDGET.md) 为准。所有数字都是待真实设备校准的工程假设，不是当前性能声明或 SLA。
+
+必须建立 Ocean、Forest、Commercial City、Avatar Gathering、Streaming Stress、Long Session 和 Enter/Exit Recovery 基准测试；性能仪表化、按需加载、资源释放和低档回退属于发布前验收项。详细规则见独立性能规范。
