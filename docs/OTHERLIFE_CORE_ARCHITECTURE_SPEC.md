@@ -524,3 +524,22 @@ GPU Instancing、合并网格、LOD 和 Impostor 是渲染优化，不是免除�
 - AI 生成服务不可用或用户不使用 AI 时，世界创建、背景替换和资产导入仍然可用。
 
 本节确立创作者优先的产品方向，不表示当前 Viewer/Runtime 已实现全景导入、编辑器、AI 生成或市场功能。
+
+
+---
+
+## 18. 客户端性能预算与大型世界渲染（PROPOSED / PERFORMANCE BASELINE）
+
+**核心要求：Otherlife 世界规模不得直接决定客户端计算负担。** Viewer 只加载和绘制当前视点附近、可见且需要高精度表现的内容；大型世界必须通过空间分区、流式加载、LOD/HLOD、视锥剔除、GPU Instancing、资源预算和自适应质量控制实现。
+
+- SL 与 Otherlife 保持独立场景图、坐标、对象归属和生命周期；尽可能复用 Viewer 的 GPU、网格/纹理资源、材质和绘制基础设施。不得将 Otherlife 世界转换成 SL Region/Prim 来绕过限制。
+- 场景采用近景活动区、中景、远景和不可交互背景四级表现。远景可使用 HLOD、Impostor、合并网格或低成本全景；可编辑土地必须保留真实场景数据、视差、实例选择和持久化能力。
+- 世界按空间分区加载。进入时优先加载出生点及邻近区域，随后按移动方向预取；离开视距后降级并在安全时卸载。下载、解码、网格构建和 GPU 上传不得造成主渲染线程长时间阻塞。
+- 分别统计 Otherlife 增量 CPU/GPU 帧时间、可见三角形、Draw Calls、显存、进程内存、Avatar、动态光源、物理、网络和缓存；必须与相同 SL Viewer/场景的 SL-only 基线对照。
+- 建立低/中/高三档设备质量策略，允许动态降低 LOD、植被密度、阴影、纹理、视频分辨率、远端 Avatar 动画频率和非必要特效。低档设备仍须保持基本导航、交互和多人状态显示。
+- Ocean 的全景视频不是免费资源，必须测量视频解码、GPU 上传、显存和带宽，并提供静态全景/低分辨率/关闭视频的回退。Forest/Grassland 的可编辑植被可使用 GPU Instancing，但必须保留单实例 ID、选择、编辑和持久化。
+- 必须建立 Ocean、Forest、Commercial City、Avatar Gathering、Streaming Stress、60 分钟 Long Session 和 Enter/Exit Recovery 基准场景；记录设备、Viewer commit、P50/P95/P99 帧时间、CPU/GPU 时间、显存峰值、Draw Calls、可见三角形和日志。
+
+首轮暂定增量预算（相对同一 SL-only Viewer 基线，非整机总预算，须真实设备校准）：低档目标 30 FPS / 33.3ms、300k 可见三角形、500 Draw Calls、512MB Otherlife 增量显存；中档 45 FPS / 22.2ms、800k、1,000、1GB；高档 60 FPS / 16.7ms、1.5M、2,000、2GB。以上是待验证工程假设，不是已测性能、硬件保证或 SLA。Avatar 数、动态光源和具体降级策略见独立性能规范。
+
+完整预算表、测量口径、测试矩阵、资源流式加载、视频/植被专项要求和阶段路线见 [Otherlife 客户端性能预算与大型世界渲染规范](OTHERLIFE_CLIENT_PERFORMANCE_BUDGET.md)。本文和该规范均为目标设计，不表示当前 Viewer 已实现相关优化或达到目标指标。
