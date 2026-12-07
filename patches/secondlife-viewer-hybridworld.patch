@@ -39,6 +39,71 @@ index 77291ef..89f1252 100644
      groupchatlistener.h
      gltf/asset.h
      gltf/accessor.h
+diff --git a/indra/newview/app_settings/settings.xml b/indra/newview/app_settings/settings.xml
+index 5eccf4d..efc7f8f 100644
+--- a/indra/newview/app_settings/settings.xml
++++ b/indra/newview/app_settings/settings.xml
+@@ -16836,5 +16836,60 @@
+       <key>Value</key>
+       <integer>1</integer>
+     </map>
++    <key>HybridWorldEnabled</key>
++    <map>
++      <key>Comment</key>
++      <string>Enable experimental HybridWorld local scene presentation mode.</string>
++      <key>Persist</key>
++      <integer>0</integer>
++      <key>Type</key>
++      <string>Boolean</string>
++      <key>Value</key>
++      <integer>0</integer>
++    </map>
++    <key>HybridWorldScenePath</key>
++    <map>
++      <key>Comment</key>
++      <string>Path to local glTF/GLB scene file for HybridWorld mode.</string>
++      <key>Persist</key>
++      <integer>1</integer>
++      <key>Type</key>
++      <string>String</string>
++      <key>Value</key>
++      <string></string>
++    </map>
++    <key>HybridWorldSyncEnabled</key>
++    <map>
++      <key>Comment</key>
++      <string>Enable WebSocket pose sync when entering HybridWorld mode.</string>
++      <key>Persist</key>
++      <integer>0</integer>
++      <key>Type</key>
++      <string>Boolean</string>
++      <key>Value</key>
++      <integer>0</integer>
++    </map>
++    <key>HybridWorldSyncHost</key>
++    <map>
++      <key>Comment</key>
++      <string>HybridWorld sync server host.</string>
++      <key>Persist</key>
++      <integer>1</integer>
++      <key>Type</key>
++      <string>String</string>
++      <key>Value</key>
++      <string>127.0.0.1</string>
++    </map>
++    <key>HybridWorldSyncPort</key>
++    <map>
++      <key>Comment</key>
++      <string>HybridWorld sync server port.</string>
++      <key>Persist</key>
++      <integer>1</integer>
++      <key>Type</key>
++      <string>S32</string>
++      <key>Value</key>
++      <integer>8765</integer>
++    </map>
+ </map>
+ </llsd>
 diff --git a/indra/newview/gltfscenemanager.cpp b/indra/newview/gltfscenemanager.cpp
 index ac452b3..f69bc90 100644
 --- a/indra/newview/gltfscenemanager.cpp
@@ -100,7 +165,7 @@ index 417c884..214ff18 100644
          LL_INFOS("AgentLocation","Teleport") << "Moving agent into region: handle " << regionp->getHandle()
                                               << " id " << regionp->getRegionID()
 diff --git a/indra/newview/llappviewer.cpp b/indra/newview/llappviewer.cpp
-index eb7578e..b40ade5 100644
+index eb7578e..048be6e 100644
 --- a/indra/newview/llappviewer.cpp
 +++ b/indra/newview/llappviewer.cpp
 @@ -253,6 +253,7 @@
@@ -119,10 +184,57 @@ index eb7578e..b40ade5 100644
      gAgentAvatarp = NULL;
  
      LLNotifications::instance().clear();
-@@ -5641,6 +5643,13 @@ void LLAppViewer::idle()
+@@ -5641,6 +5643,60 @@ void LLAppViewer::idle()
          {
              gObjectList.update(gAgent);
              LL::GLTFSceneManager::instance().update();
++            if (LLStartUp::getStartupState() >= STATE_STARTED)
++            {
++                static bool sPrevHybridEnabled = false;
++                const bool hybrid_enabled = gSavedSettings.getBOOL("HybridWorldEnabled");
++                auto& hw = hybridworld::HybridWorldController::instance();
++                if (hybrid_enabled && !hw.isActive())
++                {
++                    if (!sPrevHybridEnabled)
++                    {
++                        const std::string scene_path = gSavedSettings.getString("HybridWorldScenePath");
++                        std::string hw_err;
++                        if (hw.enterHybridWorld(scene_path, gAgent.getID().asString(), { 0.f, 0.f, 0.f }, hw_err))
++                        {
++                            LL_INFOS("HybridWorld") << "Entered HybridWorld mode, scene=" << scene_path << LL_ENDL;
++                            if (gSavedSettings.getBOOL("HybridWorldSyncEnabled"))
++                            {
++                                const std::string sync_host = gSavedSettings.getString("HybridWorldSyncHost");
++                                const S32 sync_port = gSavedSettings.getS32("HybridWorldSyncPort");
++                                if (!hw.startSync(sync_host, static_cast<uint16_t>(sync_port)))
++                                {
++                                    LL_WARNS("HybridWorld") << "Failed to start HybridWorld sync to " << sync_host << ":" << sync_port << LL_ENDL;
++                                }
++                                else
++                                {
++                                    LL_INFOS("HybridWorld") << "Started HybridWorld sync to " << sync_host << ":" << sync_port << LL_ENDL;
++                                }
++                            }
++                        }
++                        else
++                        {
++                            LL_WARNS("HybridWorld") << "Failed to enter HybridWorld mode: " << hw_err << LL_ENDL;
++                            gSavedSettings.setBOOL("HybridWorldEnabled", FALSE);
++                        }
++                    }
++                    else
++                    {
++                        gSavedSettings.setBOOL("HybridWorldEnabled", FALSE);
++                    }
++                }
++                else if (!hybrid_enabled && hw.isActive())
++                {
++                    hw.stopSync();
++                    hw.exitHybridWorld();
++                    LL_INFOS("HybridWorld") << "Exited HybridWorld mode" << LL_ENDL;
++                }
++                sPrevHybridEnabled = hybrid_enabled && hw.isActive();
++            }
 +            if (hybridworld::HybridWorldController::instance().isActive())
 +            {
 +                static LLFrameTimer sHybridFrameTimer;
